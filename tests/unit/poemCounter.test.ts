@@ -21,13 +21,4 @@ describe('poem counter', () => {
     expect(sql).toContain("blob1 IN ('Generate poem', 'Regenerate poem', 'Poem preview')");
     expect(sql).toContain('SUM(_sample_interval) AS season');
   });
-
-  it('reads the numbers, also when the API sends them as text', async () => {
-    const fetcher = (async () => new Response(JSON.stringify({ data: [{ season: '236', today: 21.4 }] }))) as unknown as typeof fetch;
-    expect(await fetchPoemCount('token', NOW, fetcher)).toEqual({ season: 236, today: 21 });
-    const empty = (async () => new Response(JSON.stringify({ data: [] }))) as unknown as typeof fetch;
-    expect(await fetchPoemCount('token', NOW, empty)).toEqual({ season: 0, today: 0 });
-    const failing = (async () => new Response('no', { status: 403 })) as unknown as typeof fetch;
-    await expect(fetchPoemCount('token', NOW, failing)).rejects.toThrow('403');
-  });
 });

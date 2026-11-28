@@ -8,7 +8,7 @@ export default {
   hero: {
     question: "Can't get ChatGPT to rhyme?",
     answer: 'SintGPT writes your Sinterklaas poem in about a minute.',
-    subtitle: 'A personal poem that really rhymes, in about a minute. Your first poem is free.',
+    subtitle: 'A personal poem that really rhymes, in about a minute.',
     cta: 'Start rhyming',
     moreInfo: 'How does it work?',
     photoAlt: 'Sinterklaas winks and taps his temple',
@@ -19,7 +19,6 @@ export default {
       roast: 'Sinterklaas in pixel sunglasses and a gold chain',
     },
     photoCaption: 'Even Sinterklaas finds rhyming hard sometimes.',
-    note: 'Your first poem is free. After that, a one-time {gezinPrice} covers poems for the whole family, or €3.99 buys 3 poems.',
   },
   counter: {
     before: 'Sinterklaas has written',

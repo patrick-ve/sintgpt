@@ -1573,10 +1573,6 @@ useHead({
 
           <!-- Real poem count (design A, 28 Nov 2026). Below both buttons, also on phones. -->
           <PoemCounter />
-
-          <p class="text-base text-[#f7e6c0]">
-            {{ t('hero.note', { gezinPrice: gezinPriceText(locale) }) }}
-          </p>
         </div>
 
         <figure class="flex-[1_1_400px] lg:flex-none min-w-0 max-w-[300px] sm:max-w-[500px] lg:max-w-none mx-auto flex flex-col gap-3 lg:gap-2">

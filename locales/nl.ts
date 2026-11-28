@@ -8,7 +8,7 @@ export default {
   hero: {
     question: 'Wil het rijmen met ChatGPT maar niet lukken?',
     answer: 'SintGPT schrijft je sinterklaasgedicht in ongeveer een minuut.',
-    subtitle: 'Een persoonlijk gedicht dat echt rijmt, in ongeveer een minuut. Je eerste gedicht is gratis.',
+    subtitle: 'Een persoonlijk gedicht dat echt rijmt, in ongeveer een minuut.',
     cta: 'Begin met rijmen',
     moreInfo: 'Hoe werkt het?',
     photoAlt: 'Sinterklaas wijst met een knipoog naar zijn slaap',
@@ -20,7 +20,6 @@ export default {
       roast: 'Sinterklaas met een pixelzonnebril en een gouden ketting',
     },
     photoCaption: 'Ook de Sint rijmt niet altijd vanzelf.',
-    note: 'Je eerste gedicht is gratis. Daarna schrijf je voor eenmalig {gezinPrice} gedichten voor het hele gezin, of 3 gedichten voor €3,99.',
   },
   // The poem counter in the hero (components/PoemCounter.vue): new poems,
   // rewrites and poems written before payment this season.
