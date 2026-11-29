@@ -408,8 +408,10 @@ function surveyState(): string | null {
   }
 }
 
-// The Sinterklaasprijs of Gezin (TIER_SALES): a free visitor sees it once per
-// browser after a copy, in the place of the survey offer, never both.
+// The Sinterklaasprijs of Gezin (TIER_SALES): a free visitor sees it under
+// each finished poem, also one that came back after a reload, until they open
+// or dismiss it. Only 7 of 50 poems were copied (29 Nov 2026), so it does not
+// wait for a copy. The survey offer never shows next to it.
 const SALE_OFFER_KEY = 'sintgpt-sale-offer';
 const saleOffer = ref(false);
 const gezinSale = computed(() => (mounted.value && !isPaid.value && !paymentsUnavailable.value && tiersOnSale.value.includes('gezin') ? activeSale('gezin') : null));
@@ -430,6 +432,12 @@ function offerSale(): boolean {
   track('Sale offer', { detail: 'shown' });
   return true;
 }
+
+// A poem that was on screen before the sale was known: the stored free poem
+// after a reload, or the answer of /api/payment/status after the poem.
+watch(gezinSale, (sale) => {
+  if (sale && poem.value && !isLoading.value) offerSale();
+});
 
 function closeSaleOffer(how: 'opened' | 'dismissed') {
   saleOffer.value = false;
@@ -708,6 +716,7 @@ const runGeneration = async (request: PoemFormData, regenerate = false, hint?: s
       detail: freeRewrite ? 'free rewrite' : regenerate ? (hint ? 'rewrite hint' : 'rewrite') : 'new',
       value: historyEntries.value.length,
     });
+    offerSale();
     if (hint) closeHint();
 
     // Save trial poem for unpaid users so it persists across page refreshes

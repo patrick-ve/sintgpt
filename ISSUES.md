@@ -696,7 +696,9 @@ Owner steps:
   checkout with the discount). Built: `TIER_SALES`, `activeSale` and `currentPriceCents` in
   `utils/pricingTiers.ts` (the sale ends by date, without a deploy); the Gezin
   card of the payment window, one line in the preview, and a card under
-  "Kopieer gedicht" once per browser (event `Sale offer`). `create-checkout`
+  "Kopieer gedicht" (event `Sale offer`). Since the evening of 29 Nov the card
+  shows under each finished free poem, not only after a copy: 7 of 50 poems
+  were copied that day. Live as `60d336bb`. `create-checkout`
   adds the Dodo discount to a Gezin checkout.
 - Dodo (live business `bus_0NrUOZUWrAz7AYEqANsEb`): discount `SINT2026`
   (`dsc_0Nt14dXnoMGPrIHkjOF6B`), flat, only for the Gezin product
