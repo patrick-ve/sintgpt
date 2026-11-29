@@ -56,7 +56,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#40](#40-analytics-review-27-november) | High | Analytics review: single poem, English page, form offers | Built 27 Nov; measure from 28 Nov |
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
-| [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Built 29 Nov; Dodo product price open (owner) |
+| [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo product price open (owner) |
 
 ## Open
 
@@ -692,7 +692,8 @@ Owner steps:
   pakjesavond, with the usual €6,99 struck through; after 5 December Gezin
   costs €6,99 again. Before this the rule was "never a struck-through price"
   (#34): it now holds for anything that is not a real sale.
-- Built 29 Nov: `TIER_SALES`, `activeSale` and `currentPriceCents` in
+- Live 29 Nov 2026 (`c78ec793`, commit `f2157b1`; Dodo accepts a Gezin
+  checkout with the discount). Built: `TIER_SALES`, `activeSale` and `currentPriceCents` in
   `utils/pricingTiers.ts` (the sale ends by date, without a deploy); the Gezin
   card of the payment window, one line in the preview, and a card under
   "Kopieer gedicht" once per browser (event `Sale offer`). `create-checkout`
