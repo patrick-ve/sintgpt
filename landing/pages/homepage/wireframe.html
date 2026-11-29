@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>homepage · Lo-fi wireframe</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --ink-soft: #3a3a3a;
+      --ink-mute: #6b6b6b;
+      --line: #d9d9d9;
+      --line-soft: #efefef;
+      --paper: #ffffff;
+      --bg-alt: #f6f6f6;
+      --ph-a: #e4e4e4;
+      --ph-b: #f2f2f2;
+      --todo-bg: #fff4b8;
+      --todo-line: #e0c400;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sections */
+    section { padding: 96px 24px; }
+    section.tight { padding: 28px 24px; }
+    section.alt { background: var(--bg-alt); }
+    section.dark { background: var(--ink); color: var(--paper); }
+    section.dark .muted, section.dark .label, section.dark .next-to { color: #cfcfcf; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .container-md { max-width: 860px; margin: 0 auto; }
+    .container-sm { max-width: 640px; margin: 0 auto; }
+    .center { text-align: center; }
+    .muted { color: var(--ink-mute); }
+    .stack > * + * { margin-top: 12px; }
+    .stack-lg > * + * { margin-top: 24px; }
+    .head { margin: 0 auto 48px; max-width: 760px; }
+    .head .lede { margin-top: 12px; }
+
+    /* Section label: number, name and layout, so the student can match it to the prototype */
+    .label {
+      display: block;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a3a3a3;
+      margin-bottom: 10px;
+    }
+
+    /* Type */
+    h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.015em; }
+    h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; }
+    h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; }
+    h3 { font-size: 18px; line-height: 1.3; }
+    p { margin: 0; }
+    .lede { font-size: 19px; color: var(--ink-soft); }
+    section.dark .lede { color: #d6d6d6; }
+    .body { color: var(--ink-soft); }
+    .small { font-size: 15px; color: var(--ink-soft); }
+    .statement { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; max-width: 820px; margin: 0 auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    section.dark .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .link { color: var(--ink); font-weight: 600; text-decoration: underline; font-size: 15px; }
+    section.dark .link { color: var(--paper); }
+    .cta-row { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; }
+    .cta-row.centered { justify-content: center; }
+    .next-to { font-size: 14px; color: var(--ink-mute); }
+
+    /* Visual placeholders: the label is the prototype's Visual line */
+    .ph {
+      position: relative;
+      background: repeating-linear-gradient(45deg, var(--ph-a), var(--ph-a) 10px, var(--ph-b) 10px, var(--ph-b) 20px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+    .ph span {
+      max-width: 260px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px dashed var(--ink-mute);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .r-21-9 { aspect-ratio: 21 / 9; }
+    .r-16-10 { aspect-ratio: 16 / 10; }
+    .r-4-3 { aspect-ratio: 4 / 3; }
+    .r-3-4 { aspect-ratio: 3 / 4; }
+    .r-1-1 { aspect-ratio: 1 / 1; }
+    .ph-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--line); flex: none; }
+    .ph-logo { height: 28px; width: 104px; background: var(--line); border-radius: 4px; }
+    .ph-avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--line); flex: none; }
+
+    /* Hero visual: the main visual, with up to two proof badges on top of it */
+    .hero-visual { position: relative; }
+    .badge {
+      position: absolute;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 220px;
+      text-align: left;
+    }
+    .badge.tr { top: 24px; right: -16px; }
+    .badge.bl { bottom: 24px; left: -16px; }
+
+    /* TODO notes from the prototype */
+    .todo {
+      background: var(--todo-bg);
+      border: 1px solid var(--todo-line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #4a4000;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .todo::before { content: "TODO: "; font-weight: 700; }
+
+    /* Layout helpers */
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .split.flip > :first-child { order: 2; }
+    .split.hero { grid-template-columns: 5fr 7fr; gap: 48px; }
+    .split.chapter { grid-template-columns: 5fr 7fr; gap: 48px; }
+    .points { margin: 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink-soft); }
+    .points li { padding-left: 22px; position: relative; }
+    .points li + li { margin-top: 8px; }
+    .points li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--paper); }
+    .card > .ph { margin: -8px -8px 16px; }
+    .num { font-size: 13px; font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-mute); }
+    .stat { font-size: clamp(36px, 4vw, 52px); font-weight: 700; line-height: 1; }
+
+    /* Bento: a 6-column grid; cards span 3 (half) or 2 (third) columns */
+    .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+    .bento > .half { grid-column: span 3; }
+    .bento > .third { grid-column: span 2; }
+    .bento > .wide { grid-column: span 4; }
+    .bento > .full { grid-column: span 6; }
+
+    /* Nav and footer */
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--ink-soft); }
+    .logo { font-weight: 800; letter-spacing: -0.02em; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: var(--ink-mute); }
+
+    /* Strips */
+    .strip { display: flex; justify-content: center; align-items: center; gap: 16px 40px; flex-wrap: wrap; }
+    .promise { font-weight: 600; font-size: 15px; }
+    .promise::before { content: "✓ "; }
+
+    /* Timeline */
+    .timeline > div { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .timeline > div + div { margin-top: 48px; }
+    .timeline > div.flip > :first-child { order: 2; }
+
+    /* Comparison */
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute); }
+    .col-with { background: var(--bg-alt); font-weight: 600; }
+    .compare-card ul { list-style: none; margin: 16px 0 0; padding: 0; }
+    .compare-card li { padding-left: 28px; position: relative; }
+    .compare-card li + li { margin-top: 12px; }
+    .compare-card li::before { position: absolute; left: 0; font-weight: 700; }
+    .compare-card.with { border: 2px solid var(--ink); }
+    .compare-card.with li::before { content: "✓"; }
+    .compare-card.without { background: var(--bg-alt); color: var(--ink-mute); }
+    .compare-card.without li::before { content: "✗"; }
+
+    /* Pricing */
+    .tier { display: flex; flex-direction: column; gap: 12px; }
+    .tier.featured { border: 2px solid var(--ink); }
+    .price { font-size: 40px; font-weight: 700; line-height: 1; }
+    .tier ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 15px; }
+    .tier .btn { margin-top: auto; text-align: center; }
+
+    /* FAQ */
+    details { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    details + details { margin-top: 12px; }
+    summary { cursor: pointer; padding: 18px 22px; font-weight: 600; }
+    details .answer { padding: 0 22px 18px; color: var(--ink-soft); }
+    .qa h3 { font-size: 17px; }
+    .qa p { margin-top: 8px; color: var(--ink-soft); }
+
+    @media (max-width: 880px) {
+      section { padding: 64px 20px; }
+      .g2, .g3, .split, .split.hero, .split.chapter, .timeline > div { grid-template-columns: 1fr; }
+      .g4, .g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento { grid-template-columns: 1fr; }
+      .bento > .half, .bento > .third, .bento > .wide, .bento > .full { grid-column: auto; }
+      .split { gap: 32px; }
+      .split.flip > :first-child, .timeline > div.flip > :first-child { order: 0; }
+      .nav-links { display: none; }
+      .badge.tr { right: 8px; }
+      .badge.bl { left: 8px; }
+      table { font-size: 14px; }
+      th, td { padding: 10px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. Nav -->
+<section class="tight">
+  <div class="container nav">
+    <div class="logo">SintGPT</div>
+    <div class="nav-links"><span>Hoe werkt het</span><span>Prijzen</span><span>Vragen</span></div>
+    <a href="#poem-form" class="btn">Begin met rijmen</a>
+  </div>
+</section>
+
+<!-- 2. Hero -->
+<section>
+  <div class="container split hero">
+    <div class="stack-lg">
+      <span class="label">02 · Hero · split</span>
+      <h1>Een grappig sinterklaasgedicht maken, ook als je niet kunt dichten</h1>
+      <p class="lede">Vertel de Sint wat je weet: de hobby, de vaste gewoonte, dat ene verhaal van vorig jaar. Na ongeveer een minuut lees je een gedicht op rijm dat over die ene persoon gaat.</p>
+      <div>
+        <ul class="points">
+          <li>Zes stijlen, van Grappig tot Roast</li>
+          <li>Elke regel kun je zelf nog veranderen</li>
+          <li>Kopiëren, delen of printen als PDF</li>
+        </ul>
+      </div>
+      <div class="cta-row">
+        <a href="#poem-form" class="btn">Begin met rijmen</a>
+        <a href="/voorbeelden" class="link">Bekijk alle voorbeelden</a>
+      </div>
+      <p class="next-to">Je eerste gedicht is gratis. Geen account nodig.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="ph r-1-1"><span>An example poem as a sheet, large</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. Poem form (added section, after Hero). The live form: its texts are the on-screen strings of 29 Nov 2026. -->
+<section id="poem-form">
+  <div class="container">
+    <div class="center stack head">
+      <span class="label">17 · Poem form · how it works · cards</span>
+      <h2>Schrijf je sinterklaasgedicht in drie stappen</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ph r-4-3"><span>Form card 1: name and present</span></div>
+        <div class="num">STEP 1</div>
+        <h3 style="margin-top: 4px;">Voor wie is het?</h3>
+        <p class="small" style="margin-top: 6px;">Naam ontvanger (verplicht) · Sinterklaascadeau · 'Noem het cadeau' of 'Houd het geheim'</p>
+      </div>
+      <div class="card">
+        <div class="ph r-4-3"><span>Form card 2: the weetjes field</span></div>
+        <div class="num">STEP 2</div>
+        <h3 style="margin-top: 4px;">Wat maakt hen bijzonder?</h3>
+        <p class="small" style="margin-top: 6px;">Leuke weetjes over de ontvanger · 'Hoe meer je vertelt, hoe persoonlijker het gedicht.'</p>
+      </div>
+      <div class="card">
+        <div class="ph r-4-3"><span>Form card 3: styles, rhyme scheme, length, the button</span></div>
+        <div class="num">STEP 3</div>
+        <h3 style="margin-top: 4px;">Hoe moet het klinken?</h3>
+        <p class="small" style="margin-top: 6px;">Gedichtstijl: Grappig, Roast, Pikant, Klassiek, Ironisch, Ouderwets · Rijmschema: AABB, ABAB, ABBA, Limerick · Taal: Nederlands, Engels · Aantal regels: 8 tot 40 · Aanhef en ondertekening · Knop: 'Schrijf mijn gedicht' · Naast de knop: '1 gratis gedicht over. Klaar in ongeveer een minuut.'</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Trust line -->
+<section class="tight">
+  <div class="container center stack">
+    <span class="label">03 · Trust line · strip</span>
+    <p class="small"><strong>De helft van de gedichten stond er binnen 54 seconden. Gemeten van 24 tot en met 29 november 2026.</strong></p>
+  </div>
+</section>
+
+<!-- 6. How it works -->
+<section>
+  <div class="container">
+    <div class="center stack head">
+      <span class="label">06 · How it works · timeline</span>
+      <h2>Van lootje tot pakjesavond</h2>
+    </div>
+    <div class="timeline">
+      <div>
+        <div class="stack">
+          <div class="num">STEP 1</div>
+          <h3>Jij vertelt wat je weet</h3>
+          <p class="body">De naam, het cadeau en je weetjes. Dat opa elke merel in de tuin Henk noemt, bijvoorbeeld. Rijmen hoeft niet, dat doet de Sint.</p>
+        </div>
+        <div class="ph r-16-10"><span>The weetjes field, filled in</span></div>
+      </div>
+      <div class="flip">
+        <div class="stack">
+          <div class="num">STEP 2</div>
+          <h3>De Sint schrijft, jij leest mee</h3>
+          <p class="body">Na ongeveer een minuut staat het gedicht er. Zit een regel niet lekker? Verander hem zelf, of zeg wat er anders moet.</p>
+          <div class="todo">needs screen: the finished poem on the page, with "Kopieer gedicht", "Pas aan" and "Zeg wat er anders moet"</div>
+        </div>
+        <div class="ph r-16-10"><span>The finished poem with its buttons</span></div>
+      </div>
+      <div>
+        <div class="stack">
+          <div class="num">STEP 3</div>
+          <h3>Het gedicht gaat mee met het cadeau</h3>
+          <p class="body">Kopieer het, print het als PDF of stuur het door. Op pakjesavond hoeft alleen nog iemand het voor te lezen.</p>
+        </div>
+        <div class="ph r-16-10"><span>The four PDF designs side by side</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Promise strip -->
+<section class="tight alt" style="padding-top: 48px; padding-bottom: 48px;">
+  <div class="container">
+    <span class="label center">07 · Promise strip · cards</span>
+    <div class="grid g4">
+      <div class="card" style="display: flex; gap: 12px; align-items: center;">
+        <div class="ph-icon"></div>
+        <div>
+          <strong style="font-size: 15px;">Geen account, geen e-mailadres</strong>
+          <p class="small">Je vult het formulier in en leest je gedicht. Meer vragen we niet.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 12px; align-items: center;">
+        <div class="ph-icon"></div>
+        <div>
+          <strong style="font-size: 15px;">Je eerste gedicht is gratis</strong>
+          <p class="small">Elke 24 uur schrijft de Sint er één voor niets.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 12px; align-items: center;">
+        <div class="ph-icon"></div>
+        <div>
+          <strong style="font-size: 15px;">Eerst lezen, dan betalen</strong>
+          <p class="small">Van een volgend gedicht lees je de eerste strofe voordat je iets betaalt.</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 12px; align-items: center;">
+        <div class="ph-icon"></div>
+        <div>
+          <strong style="font-size: 15px;">Je gedichten blijven bij jou</strong>
+          <p class="small">Ze staan op je eigen apparaat, de laatste 50. Niet in een account.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Features -->
+<section>
+  <div class="container">
+    <div class="center stack head">
+      <span class="label">08 · Features · chapters</span>
+      <h2>Wat er in het gedicht komt, en wat je ermee doet</h2>
+    </div>
+    <div class="split chapter" style="margin-bottom: 96px;">
+      <div class="stack">
+        <span class="num">01 · Persoonlijk gedicht</span>
+        <h3 style="font-size: 26px;">Dit wist de Sint. En dit maakte hij ervan.</h3>
+        <p class="body">Elk voorbeeld staat naast de weetjes waar het uit kwam. Zo zie je wat er met jouw zinnen gebeurt voordat je er één typt.</p>
+        <ul class="points">
+          <li>Hobby's, gewoontes en anekdotes: wat jij invult, komt terug in de regels.</li>
+          <li>Schrijf gerust veel: bij 63% van de gedichten in november 2026 kreeg de Sint een flinke lap tekst mee.</li>
+        </ul>
+      </div>
+      <div class="ph r-4-3"><span>"Dit wist de Sint" next to the poem</span></div>
+    </div>
+    <div class="split chapter flip" style="margin-bottom: 96px;">
+      <div class="stack">
+        <span class="num">02 · Zes stijlen</span>
+        <h3 style="font-size: 26px;">Lief voor oma, lekker venijn voor je zwager</h3>
+        <p class="body">Grappig, Klassiek, Ironisch, Ouderwets, Pikant of Roast. Jij kent de familie, dus jij bepaalt hoe ver de Sint mag gaan.</p>
+        <ul class="points">
+          <li>Rijmschema en lengte: AABB, ABAB, ABBA of een limerick, van 8 tot 40 regels.</li>
+          <li>Aanhef en ondertekening: 'Lieve' met de naam erboven en 'Van Sint &amp; Piet' eronder. Of zet ze uit.</li>
+          <li>Nederlands of Engels, voor de schoonfamilie uit het buitenland.</li>
+        </ul>
+      </div>
+      <div class="ph r-4-3"><span>The six style buttons, Grappig chosen</span></div>
+    </div>
+    <div class="split chapter" style="margin-bottom: 96px;">
+      <div class="stack">
+        <span class="num">03 · Pas het gedicht zelf aan</span>
+        <h3 style="font-size: 26px;">Daarna maak je hem zelf nóg leuker</h3>
+        <p class="body">De Sint schrijft een eerste versie, en jij maakt hem af.</p>
+        <ul class="points">
+          <li>Pas het gedicht zelf aan: verander een woord of een hele regel, direct in het gedicht.</li>
+          <li>Herschrijf met een wens: zeg wat er anders moet, bijvoorbeeld korter of grappiger, en de Sint schrijft het opnieuw.</li>
+        </ul>
+        <div class="todo">needs screen: a poem with "Pas aan" open (proof.md: Missing, claim 6)</div>
+        <div class="todo">needs screen: the wish field "Zeg wat er anders moet" with the chips (proof.md: Missing, claim 6)</div>
+      </div>
+      <div class="ph r-4-3"><span>A poem line being changed with "Pas aan"</span></div>
+    </div>
+    <div class="split chapter flip" style="margin-bottom: 96px;">
+      <div class="stack">
+        <span class="num">04 · Opslaan als PDF</span>
+        <h3 style="font-size: 26px;">Op het papier staat alleen jouw gedicht</h3>
+        <p class="body">Geen logo, geen sitenaam. Kies perkament, pakjesavond, cadeaupapier of een schoolschrift en leg het bij het cadeau.</p>
+        <ul class="points">
+          <li>Kopieer gedicht: de titel en de strofen blijven heel in Word en Google Docs.</li>
+          <li>Deel gedicht: met een korte link, via WhatsApp of per e-mail.</li>
+        </ul>
+      </div>
+      <div class="ph r-4-3"><span>The four PDF designs, one poem each</span></div>
+    </div>
+    <div class="cta-row centered">
+      <a href="#poem-form" class="btn">Begin met rijmen</a>
+      <span class="next-to">Je eerste gedicht is gratis. Geen account nodig.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Showcase -->
+<section class="alt">
+  <div class="container">
+    <div class="center stack head">
+      <span class="label">09 · Showcase · before-after</span>
+      <h2>ChatGPT of de Sint: welke zou jij voorlezen?</h2>
+      <p class="lede">Links het gedicht van ChatGPT, rechts dat van de Sint. Ze kregen precies hetzelfde verzoek, in zes stijlen.</p>
+    </div>
+    <div class="container-md stack-lg">
+      <div class="ph r-16-10"><span>ChatGPT's poem and SintGPT's poem, side by side</span></div>
+      <p class="muted" style="font-size: 14px;">Het verzoek: een grappig gedicht voor Opa Kees. Hij krijgt een verrekijker, kijkt elke ochtend naar de vogels en noemt elke merel Henk. Opa Kees is verzonnen, de gedichten zijn echt.</p>
+      <p class="muted" style="font-size: 14px;">Waar het gedicht van ChatGPT vandaan komt: we vroegen het op 10 november 2026 aan het model achter de gratis versie van ChatGPT, met alleen het verzoek dat erboven staat. Aan het antwoord veranderden we niets. Per stijl vroegen we het vijf keer. Hier staat de zwakste van de vijf.</p>
+      <p class="muted" style="font-size: 14px;">Wij zijn niet de enigen die het zien. In een test van ai/blik (11 november 2026, zes gratis chatbots, één poging elk) rijmden bij ChatGPT vijf van de acht regelparen. En een AI-onderzoeker van de Universiteit Twente legde in november 2025 uit waarom ChatGPT vaak niet goed rijmt.</p>
+      <div class="cta-row centered">
+        <a href="/voorbeelden" class="link">Bekijk alle voorbeelden</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Comparison -->
+<section>
+  <div class="container-md">
+    <div class="center stack head">
+      <span class="label">11 · Comparison · table</span>
+      <h2>Je weet precies wat je wilt zeggen, maar het wil niet rijmen.</h2>
+    </div>
+    <table>
+      <thead>
+        <tr><th></th><th class="col-with">Met SintGPT</th><th>Zonder</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Beginnen</td><td class="col-with">Je vult in wat je weet. De eerste regel is niet jouw probleem.</td><td>Een leeg vel, en dan toch maar "Sint zat te denken".</td></tr>
+        <tr><td>De avond ervoor</td><td class="col-with">Ongeveer een minuut wachten, en het ligt bij het cadeau.</td><td>Zelf schrijven, met een rijmwoordenboek open en de klok in beeld.</td></tr>
+        <tr><td>Over wie het gaat</td><td class="col-with">Over opa en zijn merel Henk.</td><td>Een standaardgedicht van internet, waar je alleen de naam in verandert.</td></tr>
+        <tr><td>Een chatbot vragen</td><td class="col-with">Eén formulier met drie vragen.</td><td>Je moet zelf bedenken hoe je het vraagt, en het nog eens vragen als het niet lukt.</td></tr>
+        <tr><td>Een gedichtenmaker op internet</td><td class="col-with">Geen account en geen e-mailadres.</td><td>Vaak eerst je e-mailadres of een account.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 13. Pricing -->
+<section>
+  <div class="container">
+    <div class="center stack head">
+      <span class="label">13 · Pricing · tiers</span>
+      <h2>Het eerste gedicht krijg je van de Sint</h2>
+      <p class="lede">Meer nodig? Dan betaal je één keer, zonder abonnement. Alle prijzen zijn inclusief btw.</p>
+    </div>
+    <div class="grid g5">
+      <div class="card tier">
+        <h3>Gratis</h3>
+        <div class="price">€0</div>
+        <ul>
+          <li>1 gedicht per 24 uur</li>
+          <li>1 keer herschrijven met een wens</li>
+          <li>Kopiëren, delen en opslaan als PDF</li>
+        </ul>
+        <a href="#poem-form" class="btn">Begin met rijmen</a>
+        <span class="next-to">Geen account nodig.</span>
+      </div>
+      <div class="card tier">
+        <h3>1 gedicht</h3>
+        <div class="price">€1,99</div>
+        <p class="muted">één keer</p>
+        <ul>
+          <li>1 gedicht, te gebruiken tot pakjesavond</li>
+          <li>Zonder herschrijven</li>
+        </ul>
+      </div>
+      <div class="card tier">
+        <h3>3 gedichten</h3>
+        <div class="price">€3,99</div>
+        <p class="muted">één keer</p>
+        <ul>
+          <li>3 gedichten, te gebruiken tot pakjesavond</li>
+          <li>Zonder herschrijven</li>
+        </ul>
+      </div>
+      <div class="card tier featured">
+        <h3>Gezin</h3>
+        <div class="price">€4,99</div>
+        <p class="muted">één keer</p>
+        <ul>
+          <li>Gedichten voor het hele gezin, 365 dagen lang</li>
+          <li>Herschrijven met een wens hoort erbij</li>
+          <li>Maximaal 100 gedichten per dag</li>
+        </ul>
+        <p class="small">Aanbevolen. Voor €1 meer dan 3 gedichten schrijf je voor het hele gezin.</p>
+      </div>
+      <div class="card tier">
+        <h3>Hele familie</h3>
+        <div class="price">€12,99</div>
+        <p class="muted">één keer</p>
+        <ul>
+          <li>Geldig tot en met pakjesavond volgend jaar</li>
+          <li>Herschrijven met een wens hoort erbij</li>
+          <li>2 extra PDF-ontwerpen (goudfolie en stoomboot) en surprise-ideeën</li>
+          <li>Maximaal 100 gedichten per dag</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container-md center stack" style="margin-top: 32px;">
+      <p class="small">Betalen doe je pas na je gratis gedicht, met iDEAL of creditcard. Van een nieuw gedicht lees je eerst de eerste strofe.</p>
+      <p class="small">Goed om vooraf te weten: je krijgt geen geld terug, want het herroepingsrecht vervalt direct na de aankoop. En er is geen account: je toegang hoort bij de browser waarin je betaalt. Op een ander apparaat zet je hem terug met je betalings-ID.</p>
+    </div>
+    <div class="cta-row centered" style="margin-top: 32px;">
+      <a href="/voorbeelden" class="link">Bekijk alle voorbeelden</a>
+    </div>
+  </div>
+</section>
+
+<!-- 14. FAQ -->
+<section class="alt">
+  <div class="container-md">
+    <div class="center head">
+      <span class="label">14 · FAQ · accordion</span>
+      <h2>Vragen voor je begint</h2>
+    </div>
+    <details open>
+      <summary>Hoe maak ik een sinterklaasgedicht?</summary>
+      <div class="answer">
+        <ol>
+          <li>Schrijf op wat je over de persoon weet: een hobby, een vaste gewoonte, een verhaal dat de hele familie kent.</li>
+          <li>Kies de toon. Lief, grappig of met venijn?</li>
+          <li>Rijm het zelf, of laat het de Sint doen: vul het formulier in en lees na ongeveer een minuut je gedicht.</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Kan AI een goed sinterklaasgedicht schrijven?</summary>
+      <div class="answer">Ja, als je iets te vertellen hebt. De Sint op deze site is AI, en hij weet alleen wat jij invult. Hoe meer je vertelt, hoe meer regels over die ene persoon gaan. Bekijk de voorbeelden, met ernaast wat de schrijver invulde, en oordeel zelf.</div>
+    </details>
+    <details>
+      <summary>Is het gratis?</summary>
+      <div class="answer">Het eerste gedicht wel: 1 gedicht per 24 uur, zonder account. Wil je er meer, dan betaal je één keer, vanaf €1,99.</div>
+    </details>
+    <details>
+      <summary>Merkt iemand dat ik het niet zelf heb geschreven?</summary>
+      <div class="answer">Dat kunnen we je niet beloven. Wat helpt: het gedicht gaat over jouw weetjes, dus over dingen die alleen iemand uit de familie weet. Verander daarna een paar regels in je eigen woorden. En print de PDF, want daar staat geen sitenaam op. Een gedeelde link opent wel op sintgpt.com.</div>
+    </details>
+    <details>
+      <summary>Is het dan nog wel mijn eigen gedicht?</summary>
+      <div class="answer">Daar denkt niet iedereen hetzelfde over. In een peiling van Radar (1.479 mensen, december 2025) schreef 45% het gedicht helemaal zelf, gebruikte 21% een rijmwoordenboek of hulp van familie, vroeg 17% AI om hulp en liet 12% AI het hele gedicht schrijven. Wij vinden dat een goed gedicht voortkomt uit hoe goed je iemand kent, niet uit hoe goed je kunt rijmen. De weetjes zijn van jou, en het laatste woord ook.</div>
+    </details>
+    <details>
+      <summary>Hoe lang duurt het?</summary>
+      <div class="answer">Ongeveer een minuut. Van 24 tot en met 29 november 2026 stond de helft van de gedichten er binnen 54 seconden en 89% binnen anderhalve minuut. 1 op de 10 duurde langer dan 99 seconden.</div>
+    </details>
+    <details>
+      <summary>Hoe lang moet een sinterklaasgedicht zijn?</summary>
+      <div class="answer">Lang genoeg voor twee of drie rake weetjes, kort genoeg om voor te lezen. Hier kies je zelf, van 8 tot 40 regels. Meer tips staan in <a href="/blog/kort-sinterklaasgedicht" class="link">Een kort sinterklaasgedicht schrijven</a>.</div>
+    </details>
+    <details>
+      <summary>Hoe begin je een sinterklaasgedicht?</summary>
+      <div class="answer">Niet met "Sint zat te denken". Begin met iets wat alleen over deze persoon gaat. Voorbeelden staan bij de <a href="/blog/sinterklaasgedicht-beginnen-en-afsluiten" class="link">openingszinnen en slotzinnen</a>.</div>
+    </details>
+    <details>
+      <summary>Heb ik een account of e-mailadres nodig?</summary>
+      <div class="answer">Nee. Je vult het formulier in en leest je gedicht. Je gedichten blijven op je eigen apparaat staan, de laatste 50.</div>
+    </details>
+    <details>
+      <summary>Wat gebeurt er met wat ik invul?</summary>
+      <div class="answer">Je gedichten staan alleen op je eigen apparaat. Deel je een gedicht met een korte link, dan werkt die link 90 dagen. Is je gratis gedicht op, dan bewaart de Sint een nieuw gedicht 2 uur, zodat je het na het betalen kunt lezen. De rest staat in de <a href="/privacy" class="link">privacyverklaring</a>.
+        <div class="todo">needs fact: what the server does with the name and the weetjes after the poem is written. It is not in features.md or product.md.</div>
+      </div>
+    </details>
+    <details>
+      <summary>Ik heb betaald en zit nu op een ander apparaat. Wat nu?</summary>
+      <div class="answer">Je toegang hoort bij de browser waarin je betaalde. Met je betalings-ID zet je hem terug in een andere browser.</div>
+    </details>
+  </div>
+</section>
+
+<!-- 15. Final CTA -->
+<section class="dark">
+  <div class="container split">
+    <div class="stack-lg">
+      <span class="label">15 · Final CTA · banner</span>
+      <h2>Jij de weetjes, de Sint het rijm</h2>
+      <div class="cta-row">
+        <a href="#poem-form" class="btn">Begin met rijmen</a>
+      </div>
+      <p class="next-to">Je eerste gedicht is gratis. Geen account nodig.</p>
+    </div>
+    <div class="ph r-4-3"><span>A finished poem on perkament paper</span></div>
+  </div>
+</section>
+
+<!-- 16. Footer -->
+<section class="tight" style="border-top: 1px solid var(--line-soft);">
+  <div class="container stack">
+    <div class="logo">SintGPT</div>
+    <div class="footer-links"><span>Bekijk alle voorbeelden</span><span>Lootjes trekken</span><span>Blog</span><span>Sinterklaas poem (English)</span><span>Contact</span><span>Privacy</span><span>Voorwaarden</span></div>
+  </div>
+</section>
+
+</body>
+</html>

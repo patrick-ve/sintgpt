@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SintGPT · pick your sections</title>
+  <style>
+    :root {
+      --ink: #3d0716; --muted: #5c4a3d; --bg: #fbf3e2; --surface: #fffbee; --line: #d9c596;
+      --red: #8b1538; --gold: #d4a853; --gold-light: #f4cd60; --gold-text: #7a5c16;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+    main { max-width: 920px; margin: 0 auto; padding: 40px 20px 120px; }
+    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; color: var(--red); }
+    h2 { font-size: 21px; margin: 0; color: var(--red); }
+    p { margin: 0; }
+    .intro { color: var(--muted); max-width: 62ch; }
+    .intro + .intro { margin-top: 8px; }
+    .done { margin: 24px 0 8px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+    .done a, .round a.open { color: var(--red); font-weight: 600; }
+    .round { margin-top: 20px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .round-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+    .num { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
+    .variants { margin-top: 14px; display: grid; gap: 10px; }
+    label.variant { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+    label.variant:has(input:checked) { border: 2px solid var(--red); padding: 11px 13px; }
+    label.variant input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--red); }
+    .variant strong { display: block; }
+    .variant span.desc { color: var(--muted); font-size: 15px; }
+    .rec { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--gold-light); color: var(--ink); font-size: 12px; font-weight: 700; vertical-align: 2px; }
+    .why { margin-top: 12px; font-size: 15px; }
+    .know { margin-top: 10px; padding-left: 18px; font-size: 15px; color: var(--muted); }
+    .know li + li { margin-top: 4px; }
+    textarea { width: 100%; min-height: 54px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: #fbf1dc; padding: 12px 20px; }
+    .bar-in { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+    .bar button { background: var(--gold-light); color: var(--ink); border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+    .bar small { opacity: 0.85; }
+    pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; margin: 12px 0 0; }
+    .cross { margin-top: 20px; padding: 18px 22px; border: 1px dashed var(--gold); border-radius: 16px; }
+    .cross ul { margin: 8px 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pick your sections</h1>
+  <p class="intro">Six rounds are ready. For each round, open the three versions, pick one here, and add notes if you have them. Then press "Copy my picks" and paste the text in the chat. Rough notes are fine, and you can mix versions ("B, with the table of A").</p>
+  <p class="intro">Each designer saw only the page up to the promise strip. So some sections can fit a little less well. We fix that when we look at the full page.</p>
+
+  <div class="done">On your page already: the top, the poem form, How it works and the promise strip. <a href="../../design.html" target="_blank">Open the page so far</a></div>
+
+  <section class="round" data-round="Features">
+    <div class="round-head"><div><div class="num">Round 5 of 10</div><h2>Features</h2></div><a class="open" href="08-features.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="features" value="A" /><span><strong>A. Chapters in turn <span class="rec">recommended</span></strong><span class="desc">Four open chapters on plain cream. Text and picture swap sides, and each picture has its own shape. The simplest on a phone.</span></span></label>
+      <label class="variant"><input type="radio" name="features" value="B" /><span><strong>B. Big, two small, big</strong><span class="desc">Four cards: chapter 01 wide, 02 and 03 side by side, 04 wide. The shortest version, but close to the shape of How it works.</span></span></label>
+      <label class="variant"><input type="radio" name="features" value="C" /><span><strong>C. Contents page</strong><span class="desc">A list "Inhoud" stays in view on the left, like the Sint's book. The chapters read down the right. On a phone the list is hidden.</span></span></label>
+    </div>
+    <p class="why"><strong>Why A:</strong> the book, the finale panel and the ribbon above all have a frame. The page needs one section without a frame.</p>
+    <ul class="know">
+      <li>New words: A and C add the names "Cadeaupapier" and "Schoolschrift" under two sheets. C adds the label "Inhoud".</li>
+      <li>Chapter 04 shows two large sheets, not the row of four again.</li>
+      <li>Chapter 03 has a calm placeholder: its two screenshots do not exist yet.</li>
+      <li>The chapter number stands in the small label ("01 · Persoonlijk gedicht"), not before the headline.</li>
+    </ul>
+    <textarea placeholder="Notes for Features (optional)"></textarea>
+  </section>
+
+  <section class="round" data-round="Showcase">
+    <div class="round-head"><div><div class="num">Round 6 of 10</div><h2>Showcase: ChatGPT and the Sint</h2></div><a class="open" href="09-showcase.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="showcase" value="A" /><span><strong>A. Side by side, the notes under the pair</strong><span class="desc">The six style tabs, then the two poems at the same size. Under them the three paragraphs in one row, with the source note in the middle in a gold frame.</span></span></label>
+      <label class="variant"><input type="radio" name="showcase" value="B" /><span><strong>B. One request, two answers <span class="rec">recommended</span></strong><span class="desc">The request is a lootje card at the top. A dashed gold fork runs from it to both poems. The source note hangs directly under the ChatGPT poem.</span></span></label>
+      <label class="variant"><input type="radio" name="showcase" value="C" /><span><strong>C. The rules first, then the poems on the table</strong><span class="desc">A lighter band. The headline left, the three paragraphs right. Then both sheets lie slightly turned, with a gold "of" seal between them.</span></span></label>
+    </div>
+    <p class="why"><strong>Why B:</strong> the picture shows that the comparison is fair. "Hier staat de zwakste van de vijf." is right under the ChatGPT poem, so each reader of that poem sees it.</p>
+    <ul class="know">
+      <li>The two poems are the real texts from your code, word for word. The wavy lines are the same five lines as on the live page.</li>
+      <li>New words: the column labels "ChatGPT" and "SintGPT", the title "Gedicht voor Opa Kees", the label "Grappig" and the six style names, all as on the live section. C adds "of".</li>
+      <li>The SintGPT poem has a red first letter, as your brand says. The live section has none.</li>
+      <li>On a phone the ChatGPT poem comes first. The line "Links … rechts …" is then not exactly true.</li>
+    </ul>
+    <textarea placeholder="Notes for Showcase (optional)"></textarea>
+  </section>
+
+  <section class="round" data-round="Comparison">
+    <div class="round-head"><div><div class="num">Round 7 of 10</div><h2>Comparison</h2></div><a class="open" href="11-comparison.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="comparison" value="A" /><span><strong>A. One wide table, the headline on top</strong><span class="desc">Close to the wireframe. The headline centred, then one table with gold rules and a light gold column for "Met SintGPT".</span></span></label>
+      <label class="variant"><input type="radio" name="comparison" value="B" /><span><strong>B. The headline left and in view <span class="rec">recommended</span></strong><span class="desc">Your line is the large anchor on the left and stays in view. On the right a table with no box, only gold rules, on a lighter band.</span></span></label>
+      <label class="variant"><input type="radio" name="comparison" value="C" /><span><strong>C. One page of the Sint's book</strong><span class="desc">One centred page in the gold frame. In each row the "Zonder" line stands above the "Met SintGPT" line, from the problem to the answer.</span></span></label>
+    </div>
+    <p class="why"><strong>Why B:</strong> this is the one place where the page says the customer's problem out loud. B gives your line the most room.</p>
+    <ul class="know">
+      <li>No visible new words. On a phone each row becomes a small block with both answers under each other.</li>
+      <li>C puts "Zonder" first in each row. The words stay the same.</li>
+      <li>B stands on a lighter band. See "Two things across the rounds" below.</li>
+    </ul>
+    <textarea placeholder="Notes for Comparison (optional)"></textarea>
+  </section>
+
+  <section class="round" data-round="Pricing">
+    <div class="round-head"><div><div class="num">Round 8 of 10</div><h2>Pricing</h2></div><a class="open" href="13-pricing.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="pricing" value="A" /><span><strong>A. Free plan first, then four prices</strong><span class="desc">The free plan is a wide banner with the only button. Under it the four paid plans in one row. Gezin stands a step higher, with the red border.</span></span></label>
+      <label class="variant"><input type="radio" name="pricing" value="B" /><span><strong>B. Price list next to the free plan <span class="rec">recommended</span></strong><span class="desc">On a lighter band: the free plan with its button and the two notes on the left. The paid plans on the right as a quiet price list: name, a dotted gold line, the price.</span></span></label>
+      <label class="variant"><input type="radio" name="pricing" value="C" /><span><strong>C. A gift voucher from the Sint</strong><span class="desc">The free plan is a cadeaubon with a stub that shows "€0". Under it three cards with Gezin in the middle, and "1 gedicht" as a quiet row, as in the app.</span></span></label>
+    </div>
+    <p class="why"><strong>Why B:</strong> it is the calmest step after a full table, and the free poem clearly wins the section. Nothing on the paid side asks for a click.</p>
+    <ul class="know">
+      <li>New words: the small label "Na je gratis gedicht" above the paid plans, in all three versions.</li>
+      <li>Only the free plan has a button. No struck-through price, no "meest gekozen", no timer.</li>
+      <li>In C the plans are not in price order: "1 gedicht" comes last.</li>
+      <li>B stands on a lighter band. See "Two things across the rounds" below.</li>
+    </ul>
+    <textarea placeholder="Notes for Pricing (optional)"></textarea>
+  </section>
+
+  <section class="round" data-round="FAQ">
+    <div class="round-head"><div><div class="num">Round 9 of 10</div><h2>FAQ</h2></div><a class="open" href="14-faq.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="faq" value="A" /><span><strong>A. One column of rows</strong><span class="desc">The accordion of the wireframe: 11 rows in one narrow column, in the order of the prototype. Each row has a round red arrow.</span></span></label>
+      <label class="variant"><input type="radio" name="faq" value="B" /><span><strong>B. Grouped by worry <span class="rec">recommended</span></strong><span class="desc">The headline and a small list of groups stay in view on the left. On the right four short panels: Het gedicht, Eigen werk, Betalen, Privacy.</span></span></label>
+      <label class="variant"><input type="radio" name="faq" value="C" /><span><strong>C. Two columns on one book page</strong><span class="desc">All 11 questions in the gold frame, in two columns with a gold fold between them. Thin rules, no cards.</span></span></label>
+    </div>
+    <p class="why"><strong>Why B:</strong> it does not read as one more stack of cream cards. The two questions that no other site answers get a group of their own, "Eigen werk".</p>
+    <ul class="know">
+      <li>New words in B: the four group names "Het gedicht", "Eigen werk", "Betalen", "Privacy".</li>
+      <li>B changes the order: "Is het gratis?", "Hoe lang duurt het?" and "Ik heb betaald…" move into their groups.</li>
+      <li>C would be the third gold frame on the page.</li>
+      <li>All answers are in the page for search engines, also when a row is closed.</li>
+    </ul>
+    <textarea placeholder="Notes for FAQ (optional)"></textarea>
+  </section>
+
+  <section class="round" data-round="Final CTA and footer">
+    <div class="round-head"><div><div class="num">Round 10 of 10</div><h2>The final call and the footer</h2></div><a class="open" href="15-final-cta.html" target="_blank">Open the three versions →</a></div>
+    <div class="variants">
+      <label class="variant"><input type="radio" name="final" value="A" /><span><strong>A. The sheet comes back in</strong><span class="desc">The hero, mirrored: the poem on the left, rising over the top edge of the dark band. The footer is the lower part of the same band, with the links in one row.</span></span></label>
+      <label class="variant"><input type="radio" name="final" value="B" /><span><strong>B. The back cover of the book <span class="rec">recommended</span></strong><span class="desc">A dark panel on cream with the thin gold frame. The headline splits around the poem: "Jij de weetjes," left, "de Sint het rijm" right. Then a cream step and the dark footer.</span></span></label>
+      <label class="variant"><input type="radio" name="final" value="C" /><span><strong>C. The poem goes into the book</strong><span class="desc">Everything centred in one full band. The poem is large enough to read and slides behind the footer.</span></span></label>
+    </div>
+    <p class="why"><strong>Why B:</strong> your page has an open book (the form) and a framed ribbon. B closes that same book. It is centred, so it does not copy the hero.</p>
+    <ul class="know">
+      <li>No new visible words.</li>
+      <li>In B the dark band is a panel on cream, not the full width. A and C keep the full band.</li>
+      <li>The stand-in poem is in the style Ouderwets. Step 11 makes the real visual.</li>
+      <li>An idea for step 11: show the Sint himself here, in the arch. So far the page shows him only as a small round photo.</li>
+    </ul>
+    <textarea placeholder="Notes for the final call and the footer (optional)"></textarea>
+  </section>
+
+  <div class="cross">
+    <strong>Two things across the rounds</strong>
+    <ul>
+      <li><strong>Two lighter bands can touch.</strong> Comparison B and Pricing B both stand on a lighter band, and they are neighbours. If you pick both, I put one of them on plain cream. Tell me if you have a preference.</li>
+      <li><strong>New words need your yes.</strong> A pick is a yes for the new words of that version, unless your note says no.</li>
+    </ul>
+  </div>
+
+  <pre id="out" aria-live="polite">Pick a version in each round. Your picks show here.</pre>
+</main>
+
+<div class="bar"><div class="bar-in">
+  <small id="count">0 of 6 picked</small>
+  <button type="button" id="copy">Copy my picks</button>
+</div></div>
+
+<script>
+  (function () {
+    var rounds = Array.prototype.slice.call(document.querySelectorAll('.round'));
+    var out = document.getElementById('out');
+    var count = document.getElementById('count');
+    var KEY = 'sintgpt-design-picks';
+    function text() {
+      var lines = [], picked = 0;
+      rounds.forEach(function (r) {
+        var c = r.querySelector('input:checked');
+        var n = r.querySelector('textarea').value.trim();
+        if (c) picked++;
+        lines.push(r.dataset.round + ': ' + (c ? c.value : '(no pick yet)') + (n ? '. Notes: ' + n : ''));
+      });
+      count.textContent = picked + ' of 6 picked';
+      return lines.join('\n');
+    }
+    function save() {
+      var state = rounds.map(function (r) {
+        var c = r.querySelector('input:checked');
+        return { pick: c ? c.value : '', notes: r.querySelector('textarea').value };
+      });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      out.textContent = text();
+    }
+    try {
+      var state = JSON.parse(localStorage.getItem(KEY) || '[]');
+      rounds.forEach(function (r, i) {
+        if (!state[i]) return;
+        if (state[i].pick) { var el = r.querySelector('input[value="' + state[i].pick + '"]'); if (el) el.checked = true; }
+        r.querySelector('textarea').value = state[i].notes || '';
+      });
+    } catch (e) {}
+    document.addEventListener('input', save);
+    document.addEventListener('change', save);
+    document.getElementById('copy').addEventListener('click', function () {
+      var t = text(), btn = this;
+      function done() { btn.textContent = 'Copied. Paste it in the chat.'; setTimeout(function () { btn.textContent = 'Copy my picks'; }, 2500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { out.focus(); }); }
+      else { var s = window.getSelection(), r = document.createRange(); r.selectNodeContents(out); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
+    });
+    out.textContent = text();
+  })();
+</script>
+</body>
+</html>

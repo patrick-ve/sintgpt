@@ -33,3 +33,6 @@ reports/
 
 # Rendered stickers (31 MB of PNG and PDF); npx tsx scripts/build-stickers.ts renders them again
 marketing/stickers/
+
+# Landing page course: raw research data stays local (this repository is public)
+landing/research/data/
