@@ -56,6 +56,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#40](#40-analytics-review-27-november) | High | Analytics review: single poem, English page, form offers | Built 27 Nov; measure from 28 Nov |
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
+| [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Built 29 Nov; Dodo product price open (owner) |
 
 ## Open
 
@@ -684,6 +685,34 @@ Owner steps:
   stops offering them (`SURVEY_ENDS_AT`). Remove the feature, or set a new
   date and reward, before the next season.
 - Measure: `Survey offer` (shown, opened, dismissed), `Survey sent`.
+
+### #43 Sinterklaasprijs: Gezin at €3,99 until pakjesavond
+
+- Decision (owner, 29 Nov 2026): Gezin on sale for €3,99 until the end of
+  pakjesavond, with the usual €6,99 struck through; after 5 December Gezin
+  costs €6,99 again. Before this the rule was "never a struck-through price"
+  (#34): it now holds for anything that is not a real sale.
+- Built 29 Nov: `TIER_SALES`, `activeSale` and `currentPriceCents` in
+  `utils/pricingTiers.ts` (the sale ends by date, without a deploy); the Gezin
+  card of the payment window, one line in the preview, and a card under
+  "Kopieer gedicht" once per browser (event `Sale offer`). `create-checkout`
+  adds the Dodo discount to a Gezin checkout.
+- Dodo (live business `bus_0NrUOZUWrAz7AYEqANsEb`): discount `SINT2026`
+  (`dsc_0Nt14dXnoMGPrIHkjOF6B`), flat €1,00, only for the Gezin product
+  `pdt_0NrhkxiUQYJFJOJ7Y9GRb`, ends 5 Dec 2026 23:00 UTC. A checkout preview
+  gave €3,99 (€4,99 − €1,00).
+- **Open (owner):** the Dodo product is still €4,99. The page shows €6,99 as
+  the usual price, and from 6 December as the price, so the product must go
+  to €6,99. Two ways: (a) now, in one step with the discount to €3,00 (Dodo's
+  checkout then shows €6,99 − €3,00, and nothing is needed on 6 December), or
+  (b) on 6 December (until then the checkout shows €4,99 − €1,00).
+- Price rules: the reference price of a sale is the lowest price of the 30
+  days before it. Gezin was €4,99 from 23 to 29 Nov, so €6,99 as the
+  struck-through price leans on "the usual price that comes back". Not checked
+  by a lawyer.
+- After 5 December: remove `TIER_SALES.gezin`, the `payment.sale` texts and the
+  dates in the FAQ, terms and `llms.txt`; the e2e tests that expect €3,99
+  without a fixed clock fail from 6 December.
 
 ## Findings
 

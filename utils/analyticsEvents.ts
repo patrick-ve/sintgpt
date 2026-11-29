@@ -63,6 +63,7 @@ export const CLIENT_EVENTS = [
   'Contact',
   // The line after a copy that offers the survey: shown, opened or dismissed.
   'Survey offer',
+  'Sale offer',
   'PDF failed',
   'Copy failed',
   'Copy share link',

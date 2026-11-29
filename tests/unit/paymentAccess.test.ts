@@ -14,7 +14,10 @@ import {
   CARD_TIER_IDS,
   fillSeasons,
   formatPrice,
+  activeSale,
+  currentPriceCents,
   gezinPriceText,
+  TIER_SALES,
   pakjesavondEnd,
   poemsBelowOneEuro,
   pricePerPoemCents,
@@ -139,19 +142,36 @@ describe('pricing tiers', () => {
 
   it('prices match the page and the terms', () => {
     expect(formatPrice(TIERS.drie.priceCents)).toBe('€3,99');
-    expect(formatPrice(TIERS.gezin.priceCents)).toBe('€4,99');
-    expect(gezinPriceText('nl')).toBe('€4,99');
-    expect(gezinPriceText('en')).toBe('€4.99');
+    const during = new Date('2026-11-30T12:00:00Z');
+    expect(formatPrice(TIERS.gezin.priceCents)).toBe('€6,99');
+    expect(gezinPriceText('nl', during)).toBe('€3,99');
+    expect(gezinPriceText('en', during)).toBe('€3.99');
     expect(formatPrice(TIERS.familie.priceCents, 'en')).toBe('€12.99');
     expect(formatPrice(pricePerPoemCents(TIERS.drie)!)).toBe('€1,33');
     // "Bij 5 gedichten minder dan €1 per gedicht" is plain maths: 5 is the
     // smallest number of poems that brings the price under €1 per poem.
-    const poems = poemsBelowOneEuro(TIERS.gezin.priceCents);
-    expect(poems).toBe(5);
-    expect(TIERS.gezin.priceCents / poems).toBeLessThan(100);
-    expect(TIERS.gezin.priceCents / (poems - 1)).toBeGreaterThanOrEqual(100);
-    // "Voor €1 meer schrijf je met Gezin zoveel gedichten als je wilt".
-    expect(TIERS.gezin.priceCents - TIERS.drie.priceCents).toBe(100);
+    const gezin = currentPriceCents('gezin', during);
+    const poems = poemsBelowOneEuro(gezin);
+    expect(poems).toBe(4);
+    expect(gezin / poems).toBeLessThan(100);
+    expect(gezin / (poems - 1)).toBeGreaterThanOrEqual(100);
+    // "Voor dezelfde prijs schrijf je met Gezin zoveel gedichten als je wilt".
+    expect(gezin - currentPriceCents('drie', during)).toBe(0);
+  });
+
+  it('sells Gezin for the Sinterklaasprijs until the end of pakjesavond, then for the usual price', () => {
+    const end = Date.UTC(2026, 11, 5, 23);
+    expect(TIER_SALES.gezin!.endsAt.getTime()).toBe(end);
+    expect(pakjesavondEnd(new Date('2026-11-29T12:00:00Z')).getTime()).toBe(end);
+    expect(activeSale('gezin', new Date(end - 1))).toMatchObject({ priceCents: 399, discountCode: 'SINT2026' });
+    expect(currentPriceCents('gezin', new Date(end - 1))).toBe(399);
+    expect(activeSale('gezin', new Date(end))).toBeNull();
+    expect(currentPriceCents('gezin', new Date(end))).toBe(699);
+    // The struck-through price must be higher than the sale price.
+    expect(TIERS.gezin.priceCents).toBeGreaterThan(TIER_SALES.gezin!.priceCents);
+    // The other tiers have no sale.
+    expect(activeSale('drie', new Date(end - 1))).toBeNull();
+    expect(currentPriceCents('familie', new Date(end - 1))).toBe(1299);
   });
 
   it('sells a single poem for €1,99, until pakjesavond, without rewrites', () => {

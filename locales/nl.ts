@@ -316,7 +316,7 @@ export default {
       {
         question: 'Is SintGPT gratis?',
         answer:
-          'Je eerste gedicht is gratis, met alles erop en eraan: delen, kopiëren en opslaan als PDF. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €4,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen en surprise-ideeën). Bij 5 gedichten kost Gezin minder dan €1 per gedicht.',
+          'Je eerste gedicht is gratis, met alles erop en eraan: delen, kopiëren en opslaan als PDF. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen en surprise-ideeën)..',
       },
       {
         question:
@@ -401,6 +401,7 @@ export default {
       notIncluded: 'Niet inbegrepen',
       perPoem: '{price} per gedicht',
       nudge: 'Voor {difference} meer schrijf je met Gezin zoveel gedichten als je wilt.',
+      nudgeSame: 'Voor dezelfde prijs schrijf je met Gezin zoveel gedichten als je wilt.',
       single: 'Wil je maar één gedicht?',
       singleNudge: 'Voor {difference} meer schrijf je 3 gedichten.',
       een: {
@@ -427,6 +428,17 @@ export default {
         features: ['Alles van Gezin', 'Tot en met pakjesavond {nextSeason}', '2 extra PDF-ontwerpen', 'Surprise-ideeën bij elk gedicht'],
         missing: [],
       },
+    },
+    sale: {
+      label: 'Sinterklaasprijs',
+      until: 't/m 5 december',
+      regular: 'Normaal',
+      now: 'Nu',
+      previewLine: 'Sinterklaasprijs t/m 5 december: Gezin voor {price} in plaats van {regular}.',
+      offerTitle: 'Nog iemand op je lijstje?',
+      offerText: 'Sinterklaasprijs t/m 5 december: met Gezin schrijf je zoveel gedichten als je wilt voor {price} in plaats van {regular}.',
+      offerButton: 'Bekijk Gezin',
+      offerDismiss: 'Nee, dank je',
     },
     methods: 'Betaalmethoden',
     methodCard: 'Creditcard',
@@ -542,7 +554,7 @@ export default {
       emma: 'Sinterklaasgedicht in het Engels',
     },
     pageIntro: 'SintGPT schreef deze gedichten. De mensen zijn verzonnen. Elk gedicht staat in een van de PDF-ontwerpen die je ook voor je eigen gedicht kunt kiezen. Draai een blad om en je ziet wat de Sint wist.',
-    ctaText: 'Je eerste gedicht is gratis. Daarna schrijf je voor eenmalig {gezinPrice} gedichten voor het hele gezin, of 3 gedichten voor €3,99.',
+    ctaText: 'Je eerste gedicht is gratis. Daarna schrijf je voor eenmalig {gezinPrice} gedichten voor het hele gezin.',
   },
   lootjes: {
     seoTitle: 'Lootjes trekken online: gratis en zonder e-mail | SintGPT',
@@ -810,7 +822,7 @@ export default {
             'Na je gratis gedicht kies je uit de mogelijkheden hieronder. Het betaalvenster toont welke er nu te koop zijn. Je betaalt één keer; de prijzen zijn inclusief btw. Er is geen abonnement.',
             '1 gedicht kost €1,99. Je schrijft 1 gedicht, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
             '3 gedichten kost €3,99. Je schrijft 3 gedichten, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
-            'Gezin kost €4,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt, en je kunt gedichten herschrijven.',
+            'Gezin kost €6,99. Tot en met 5 december 2026 geldt de Sinterklaasprijs van €3,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt, en je kunt gedichten herschrijven.',
             'Hele familie kost €12,99. Je krijgt alles van Gezin, tot en met de tweede pakjesavond na je betaling: betaal je vóór 6 december 2026, dan tot en met 5 december 2027. Je krijgt ook 2 extra PDF-ontwerpen en surprise-ideeën bij je gedichten.',
             'Bij Gezin en Hele familie schrijf je zoveel gedichten als je redelijkerwijs nodig hebt, met een maximum van 100 gedichten per 24 uur; surprise-ideeën tellen mee. Zo houden we de dienst betaalbaar.',
             'Je schrijft in de browser waarmee je betaalde. In een andere browser ga je verder met je betalings-ID. Wil je later meer, dan koop je een andere mogelijkheid los; wat je al betaalde, verrekenen we niet.',

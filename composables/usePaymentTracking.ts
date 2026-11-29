@@ -1,4 +1,4 @@
-import { CARD_TIER_IDS, RECOMMENDED_TIER, TIER_IDS, TIERS, type Tier, type TierId } from '~/utils/pricingTiers';
+import { CARD_TIER_IDS, currentPriceCents, RECOMMENDED_TIER, TIER_IDS, TIERS, type Tier, type TierId } from '~/utils/pricingTiers';
 
 export type ClaimStatus = 'granted' | 'pending' | 'denied' | 'expired';
 
@@ -114,7 +114,7 @@ export const usePaymentTracking = () => {
     currentTier.value?.[feature] ?? false;
 
   /** The lowest price on sale now, for "vanaf €…" in the texts. */
-  const lowestPriceCents = computed(() => Math.min(...tiersOnSale.value.map(id => TIERS[id].priceCents)));
+  const lowestPriceCents = computed(() => Math.min(...tiersOnSale.value.map(id => currentPriceCents(id))));
 
   /** Drie with all its poems written. */
   const creditsUsed = computed(() => poemsLeft.value !== null && poemsLeft.value <= 0);

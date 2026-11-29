@@ -61,8 +61,9 @@ export const TIERS: Record<TierId, Tier> = {
   },
   gezin: {
     id: 'gezin',
-    // €4,99 from 23 Nov 2026 (the owner's decision); €6,99 before.
-    priceCents: 499,
+    // The usual price. €6,99 until 23 Nov 2026, then €4,99; from 29 Nov 2026
+    // the Sinterklaasprijs of TIER_SALES applies until the end of pakjesavond.
+    priceCents: 699,
     poems: null,
     rewrites: true,
     extraDesigns: false,
@@ -80,9 +81,40 @@ export const TIERS: Record<TierId, Tier> = {
   },
 };
 
-/** `{gezinPrice}` in texts outside the payment window (hero, FAQ, examples): "€4,99". */
-export function gezinPriceText(locale: 'nl' | 'en'): string {
-  return formatPrice(TIERS.gezin.priceCents, locale);
+export interface TierSale {
+  /** Including VAT, while the sale runs. */
+  priceCents: number;
+  /** The sale ends here; from then on the tier costs `Tier.priceCents` again. */
+  endsAt: Date;
+  /** The Dodo discount that the server adds to the checkout. Not a secret: every buyer of the tier gets it. */
+  discountCode: string;
+}
+
+/**
+ * The Sinterklaasprijs (29 Nov 2026, the owner's decision): Gezin for €3,99
+ * until the end of pakjesavond, then €6,99 again. The page shows the usual
+ * price struck through, so it must be the price that really comes back. The
+ * Dodo discount `SINT2026` (flat, only for the Gezin product) ends at the same
+ * moment; keep it and the Dodo product price in line with these numbers.
+ */
+export const TIER_SALES: Partial<Record<TierId, TierSale>> = {
+  gezin: { priceCents: 399, endsAt: new Date(Date.UTC(2026, 11, 5, 23)), discountCode: 'SINT2026' },
+};
+
+/** The sale of a tier, while it runs. */
+export function activeSale(id: TierId, now = new Date()): TierSale | null {
+  const sale = TIER_SALES[id];
+  return sale && now.getTime() < sale.endsAt.getTime() ? sale : null;
+}
+
+/** What a tier costs now: the sale price while a sale runs, the usual price otherwise. */
+export function currentPriceCents(id: TierId, now = new Date()): number {
+  return activeSale(id, now)?.priceCents ?? TIERS[id].priceCents;
+}
+
+/** `{gezinPrice}` in texts outside the payment window (hero, FAQ, examples): "€3,99". */
+export function gezinPriceText(locale: 'nl' | 'en', now = new Date()): string {
+  return formatPrice(currentPriceCents('gezin', now), locale);
 }
 
 /** From this many poems a tier without a poem limit costs less than €1 per poem. */
@@ -107,8 +139,8 @@ export function formatPrice(cents: number, locale: 'nl' | 'en' = 'nl'): string {
 }
 
 /** The price per poem of a tier with a poem limit, rounded up to whole cents, so the page never claims too little. */
-export function pricePerPoemCents(tier: Tier): number | null {
-  return tier.poems ? Math.ceil(tier.priceCents / tier.poems) : null;
+export function pricePerPoemCents(tier: Tier, now = new Date()): number | null {
+  return tier.poems ? Math.ceil(currentPriceCents(tier.id, now) / tier.poems) : null;
 }
 
 /**

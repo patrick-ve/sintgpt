@@ -5,7 +5,7 @@ import { LIMERICK_LINES, POEM_INPUT_LIMITS, POEM_LINES } from '~/utils/poemLimit
 import { saveFormDraft, takeFormDraft } from '~/utils/formDraft';
 import { pakjesavondCountdown } from '~/utils/pakjesavond';
 import { PDF_DESIGNS, type PdfDesignId } from '~/utils/pdfDesigns';
-import { fillSeasons, formatPrice, gezinPriceText, pakjesavondEnd, TIERS, type TierId } from '~/utils/pricingTiers';
+import { activeSale, currentPriceCents, fillSeasons, formatPrice, gezinPriceText, pakjesavondEnd, TIERS, type TierId } from '~/utils/pricingTiers';
 import { findBlogPost } from '~/utils/blogPosts';
 import { STYLE_PARAM, styleFromQuery } from '~/utils/stylePreset';
 import { RECIPIENT_PARAM, recipientFromQuery } from '~/utils/recipientPreset';
@@ -30,6 +30,7 @@ const {
   storedTrialPoemName,
   saveTrialPoem,
   paymentsUnavailable,
+  tiersOnSale,
   refreshPaymentsStatus,
   tier: ownedTier,
   expiresAt: accessExpiresAt,
@@ -405,6 +406,40 @@ function surveyState(): string | null {
   } catch {
     return 'unknown';
   }
+}
+
+// The Sinterklaasprijs of Gezin (TIER_SALES): a free visitor sees it once per
+// browser after a copy, in the place of the survey offer, never both.
+const SALE_OFFER_KEY = 'sintgpt-sale-offer';
+const saleOffer = ref(false);
+const gezinSale = computed(() => (mounted.value && !isPaid.value && !paymentsUnavailable.value && tiersOnSale.value.includes('gezin') ? activeSale('gezin') : null));
+const salePrices = computed(() => ({
+  price: formatPrice(currentPriceCents('gezin'), locale.value),
+  regular: formatPrice(TIERS.gezin.priceCents, locale.value),
+}));
+
+function offerSale(): boolean {
+  if (saleOffer.value) return true;
+  if (!gezinSale.value) return false;
+  try {
+    if (localStorage.getItem(SALE_OFFER_KEY)) return false;
+  } catch {
+    return false;
+  }
+  saleOffer.value = true;
+  track('Sale offer', { detail: 'shown' });
+  return true;
+}
+
+function closeSaleOffer(how: 'opened' | 'dismissed') {
+  saleOffer.value = false;
+  track('Sale offer', { detail: how });
+  try {
+    localStorage.setItem(SALE_OFFER_KEY, how);
+  } catch {
+    // Private mode: the offer may show once more.
+  }
+  if (how === 'opened') openPaymentModal('sale', 'gezin');
 }
 
 function offerSurvey() {
@@ -847,7 +882,7 @@ const copyToClipboard = async () => {
     copySuccess.value = true;
     track('Copy to clipboard');
     if (!poemRating.value) askRatingAfterCopy.value = true;
-    offerSurvey();
+    if (!offerSale()) offerSurvey();
     setTimeout(() => {
       copySuccess.value = false;
     }, 2000);
@@ -1329,7 +1364,7 @@ const structuredData = computed(() => ({
         ...(['een', 'drie', 'gezin', 'familie'] as const).map(id => ({
         '@type': 'Offer',
         name: t(`payment.tiers.${id}.name`),
-        price: (TIERS[id].priceCents / 100).toFixed(2),
+        price: (currentPriceCents(id) / 100).toFixed(2),
         priceCurrency: 'EUR',
         description:
           locale.value === 'nl'
@@ -2090,6 +2125,7 @@ useHead({
                     <button type="button" class="btn-festive px-6 min-h-12 text-lg" @click="openPaymentModal('preview')">
                       {{ t('poem.preview.button', { fromPrice }) }}
                     </button>
+                    <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}</p>
                     <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.keep') }}</p>
                   </div>
                 </div>
@@ -2229,6 +2265,18 @@ useHead({
                     <template v-else-if="poemRating === 'down'">
                       {{ lastRequest ? t('poem.rating.thanksDown') : t('poem.rating.thanksDownNoRewrite') }}
                     </template>
+                  </p>
+                </div>
+                <div v-if="saleOffer && gezinSale" class="sale-offer">
+                  <p class="sale-offer-title">{{ t('payment.sale.offerTitle') }}</p>
+                  <p class="m-0">{{ t('payment.sale.offerText', salePrices) }}</p>
+                  <p class="sale-offer-actions">
+                    <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('opened')">
+                      {{ t('payment.sale.offerButton') }}
+                    </button>
+                    <button type="button" class="survey-offer-dismiss" @click="closeSaleOffer('dismissed')">
+                      {{ t('payment.sale.offerDismiss') }}
+                    </button>
                   </p>
                 </div>
                 <p v-if="surveyOffer" class="survey-offer">
@@ -3052,6 +3100,32 @@ useHead({
   border: 1.5px dashed #d4a853;
   border-radius: 10px;
   text-align: center;
+}
+.sale-offer {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem;
+  color: #3d2914;
+  background: #fffaf0;
+  border: 2px solid #d4a853;
+  border-radius: 12px;
+  text-align: center;
+  text-wrap: pretty;
+}
+.sale-offer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  color: #8b1538;
+}
+.sale-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0.25rem 0 0;
 }
 .survey-offer-link {
   display: inline-flex;

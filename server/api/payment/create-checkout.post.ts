@@ -8,7 +8,7 @@ import {
   paymentsConfigured,
   tierProducts,
 } from '../../utils/paymentsStatus';
-import { isTierId, RECOMMENDED_TIER } from '../../../utils/pricingTiers';
+import { activeSale, isTierId, RECOMMENDED_TIER } from '../../../utils/pricingTiers';
 
 interface CheckoutResponse {
   checkoutUrl: string;
@@ -46,6 +46,10 @@ export default defineEventHandler(async (event): Promise<CheckoutResponse> => {
     throw createError({ statusCode: 400, statusMessage: 'Unknown tier' });
   }
 
+  // A sale is a Dodo discount on the product: the server adds it, so the
+  // buyer pays the price the page shows without typing a code.
+  const sale = activeSale(tier);
+
   const client = createDodoClient(runtimeConfig.dodoPaymentsApiKey);
 
   // Get the base URL for return URL
@@ -64,6 +68,7 @@ export default defineEventHandler(async (event): Promise<CheckoutResponse> => {
       ],
       // Dodo appends payment_id and status. The page sends the ID to
       // /api/payment/claim-access, which verifies it with Dodo.
+      ...(sale ? { discount_codes: [sale.discountCode] } : {}),
       return_url: `${baseUrl}/`,
       cancel_url: `${baseUrl}/?payment=cancelled`,
       // A digital product needs no street address: only the country (for VAT

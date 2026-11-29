@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { pakjesavondCountdown } from '~/utils/pakjesavond';
 import {
+  activeSale,
   CARD_TIER_IDS,
+  currentPriceCents,
   fillSeasons,
   formatPrice,
   poemsBelowOneEuro,
@@ -12,7 +14,7 @@ import {
   type TierId,
 } from '~/utils/pricingTiers';
 
-export type PaymentTrigger = 'submit' | 'rewrite' | 'limit' | 'credits' | 'surprise' | 'design' | 'preview';
+export type PaymentTrigger = 'submit' | 'rewrite' | 'limit' | 'credits' | 'surprise' | 'design' | 'preview' | 'sale';
 
 const { t, locale } = useI18n();
 
@@ -52,10 +54,12 @@ const allCards = computed(() => TIER_IDS.filter(id => tiersOnSale.value.includes
   return {
     id,
     name: t(`payment.tiers.${id}.name`),
-    price: formatPrice(tier.priceCents, locale.value),
+    price: formatPrice(currentPriceCents(id), locale.value),
+    // A sale shows the usual price struck through: the price that comes back when the sale ends.
+    regularPrice: activeSale(id) ? formatPrice(tier.priceCents, locale.value) : '',
     note: perPoem
       ? t('payment.tiers.perPoem', { price: formatPrice(perPoem, locale.value) })
-      : t(`payment.tiers.${id}.note`, { count: poemsBelowOneEuro(tier.priceCents) }),
+      : t(`payment.tiers.${id}.note`, { count: poemsBelowOneEuro(currentPriceCents(id)) }),
     features: (t(`payment.tiers.${id}.features`) as string[]).map(feature => fillSeasons(feature)),
     missing: t(`payment.tiers.${id}.missing`) as string[],
     recommended: id === RECOMMENDED_TIER,
@@ -86,7 +90,9 @@ const countdownText = computed(() => {
 // "Voor €1 meer schrijf je met Gezin zoveel gedichten als je wilt": plain maths.
 const upgradeNudge = computed(() => {
   const nudge = (from: TierId, to: TierId, key: string) => {
-    const difference = TIERS[to].priceCents - TIERS[from].priceCents;
+    const difference = currentPriceCents(to) - currentPriceCents(from);
+    // During a sale the tier above can cost the same.
+    if (difference <= 0) return t(`${key}Same`);
     const amount = difference % 100 === 0 ? `€${difference / 100}` : formatPrice(difference, locale.value);
     return t(key, { difference: amount });
   };
@@ -309,7 +315,11 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
           <span v-if="card.owned" class="tier-badge tier-badge-owned">{{ t('payment.tiers.owned') }}</span>
           <span v-else-if="card.recommended" class="tier-badge">{{ t('payment.tiers.recommended') }}</span>
           <span class="tier-name">{{ card.name }}</span>
-          <span class="tier-price">{{ card.price }}</span>
+          <span class="tier-price">
+            <s v-if="card.regularPrice" class="tier-price-regular"><span class="sr-only">{{ t('payment.sale.regular') }} </span>{{ card.regularPrice }}</s>
+            <span><span v-if="card.regularPrice" class="sr-only">{{ t('payment.sale.now') }} </span>{{ card.price }}</span>
+          </span>
+          <span v-if="card.regularPrice" class="tier-sale">{{ t('payment.sale.label') }} · {{ t('payment.sale.until') }}</span>
           <span class="tier-note">{{ card.note }}</span>
           <ul class="tier-features">
             <li v-for="feature in card.features" :key="feature" class="tier-feature">
@@ -633,6 +643,29 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
   color: #3d0716;
+}
+
+.tier-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+.tier-price-regular {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #6b5a4a;
+  text-decoration-thickness: 2px;
+}
+
+.tier-sale {
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #3d0716;
+  background: #f4cd60;
+  border-radius: 6px;
 }
 
 .deadline {
