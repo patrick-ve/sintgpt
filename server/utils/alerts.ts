@@ -17,6 +17,7 @@ export const ALERT_ERROR_EVENTS = [
   'Poem stream failed',
   'PDF failed',
   'Contact failed',
+  'Survey failed',
 ] as const;
 
 /** Money and access, worth knowing as it happens. */

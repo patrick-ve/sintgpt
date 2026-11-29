@@ -111,6 +111,28 @@ describe('contact page', () => {
   });
 });
 
+describe('survey page', () => {
+  it('renders the six questions, is noindex and has the honeypot', async () => {
+    const res = await fetch('/vragen');
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toMatch(/<h1[^>]*>\s*Help de Sint een handje\s*<\/h1>/);
+    expect(html).toContain('content="noindex, follow"');
+    expect(html.match(/<textarea/g)).toHaveLength(6);
+    expect(html).toContain('name="website"');
+  });
+
+  it('answers 503 without Telegram', async () => {
+    const res = await fetch('/api/survey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers: { pain: 'Het rijmde niet bij ChatGPT.' }, locale: 'nl', elapsed: 60 }),
+    });
+    expect(res.status).toBe(503);
+    expect((await res.json()).data.reason).toBe('unavailable');
+  });
+});
+
 describe('privacy and terms', () => {
   it.each([
     ['/privacy', 'Privacyverklaring'],
@@ -146,6 +168,8 @@ describe('privacy and terms', () => {
     expect(privacy).toContain('Telegram');
     expect(privacy).toContain('Cloudflare Turnstile');
     expect(privacy).toContain('hooguit 5 berichten per dag');
+    expect(privacy).toContain('vragenlijst');
+    expect(privacy).toContain('hooguit 3 inzendingen per dag');
   });
 
   it('links to both from the home page and the blog', async () => {

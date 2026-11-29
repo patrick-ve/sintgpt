@@ -11,6 +11,7 @@ import { STYLE_PARAM, styleFromQuery } from '~/utils/stylePreset';
 import { RECIPIENT_PARAM, recipientFromQuery } from '~/utils/recipientPreset';
 import { hasOwnPhoto, sintStyleAvatar, sintStylePhoto, type SintStyle } from '~/utils/sintStyles';
 import { isSignatureLine, poemFrame, salutation } from '~/utils/poemFrame';
+import { SURVEY_STORAGE_KEY, surveyOpen } from '~/utils/surveyForm';
 import type { PoemHistoryEntry } from '~/composables/usePoemHistory';
 import type { PaymentTrigger } from '~/components/PaymentModal.vue';
 
@@ -394,6 +395,34 @@ const poemRating = ref<'up' | 'down' | null>(null);
 // After "Kopieer" the visitor is done with the poem: ask for the 👍/👎 there,
 // next to the button. Before 27 Nov 2026 only 6% of the poems got a rating.
 const askRatingAfterCopy = ref(false);
+// The customer survey (pages/vragen.vue): offered after a copy, when the
+// visitor has what they came for. Once per browser, until pakjesavond.
+const surveyOffer = ref(false);
+
+function surveyState(): string | null {
+  try {
+    return localStorage.getItem(SURVEY_STORAGE_KEY);
+  } catch {
+    return 'unknown';
+  }
+}
+
+function offerSurvey() {
+  if (surveyOffer.value || !surveyOpen() || surveyState()) return;
+  surveyOffer.value = true;
+  track('Survey offer', { detail: 'shown' });
+}
+
+/** The link opens in a new tab, so the poem stays on screen. */
+function closeSurveyOffer(how: 'opened' | 'dismissed') {
+  surveyOffer.value = false;
+  track('Survey offer', { detail: how });
+  try {
+    localStorage.setItem(SURVEY_STORAGE_KEY, how);
+  } catch {
+    // Private mode: the offer may show once more.
+  }
+}
 
 // Why the payment window opened (for analytics and its first line), and the
 // tier it selects.
@@ -818,6 +847,7 @@ const copyToClipboard = async () => {
     copySuccess.value = true;
     track('Copy to clipboard');
     if (!poemRating.value) askRatingAfterCopy.value = true;
+    offerSurvey();
     setTimeout(() => {
       copySuccess.value = false;
     }, 2000);
@@ -2201,6 +2231,14 @@ useHead({
                     </template>
                   </p>
                 </div>
+                <p v-if="surveyOffer" class="survey-offer">
+                  <a href="/vragen" target="_blank" rel="noopener" class="survey-offer-link" @click="closeSurveyOffer('opened')">
+                    {{ t('poem.survey.offer') }} →
+                  </a>
+                  <button type="button" class="survey-offer-dismiss" @click="closeSurveyOffer('dismissed')">
+                    {{ t('poem.survey.dismiss') }}
+                  </button>
+                </p>
               </div>
               <div v-if="lastRequest" class="col-span-full grid gap-2">
                 <!-- The wish for the rewrite: above the button that sends it. -->
@@ -3001,6 +3039,41 @@ useHead({
   background: #fffaf0;
   border: 1.5px dashed #d4a853;
   border-radius: 10px;
+}
+.survey-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: #fffaf0;
+  border: 1.5px dashed #d4a853;
+  border-radius: 10px;
+  text-align: center;
+}
+.survey-offer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  color: #8b1538;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.survey-offer-dismiss {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  color: #5c0f26;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.survey-offer-link:focus-visible,
+.survey-offer-dismiss:focus-visible {
+  outline: 3px solid #8b1538;
+  outline-offset: 2px;
 }
 .poem-action-main {
   justify-content: center;

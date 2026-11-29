@@ -27,6 +27,12 @@ export const SERVER_EVENTS = [
   'Contact sent',
   'Contact refused',
   'Contact failed',
+  // The customer survey (server/api/survey.post.ts); detail is with/no email
+  // (value = questions answered), or why an answer was refused or not sent.
+  // Never an answer or the address.
+  'Survey sent',
+  'Survey refused',
+  'Survey failed',
 ] as const;
 
 export const CLIENT_EVENTS = [
@@ -55,6 +61,8 @@ export const CLIENT_EVENTS = [
   'Continue after payment',
   'Go to poem form',
   'Contact',
+  // The line after a copy that offers the survey: shown, opened or dismissed.
+  'Survey offer',
   'PDF failed',
   'Copy failed',
   'Copy share link',

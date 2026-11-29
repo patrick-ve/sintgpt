@@ -9,8 +9,8 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 28 November 2026. Live version: `6aa50f03-92e2-47a4-9df5-f8f8d09cd1e7` (c1f2e56: poem counter in the hero)
-(commit `6061832`, on GitHub).
+Last updated: 29 November 2026. Live version: `699bcf58-37aa-4dfc-a408-a03a5dc2e250` (the customer survey, #42; built from
+the working tree on top of `c050683`, not committed yet).
 
 ## Priorities
 
@@ -55,6 +55,7 @@ Last updated: 28 November 2026. Live version: `6aa50f03-92e2-47a4-9df5-f8f8d09cd
 | [#38](#38-hint-for-writers-who-forget-the-name) | Low | Hint for writers who forget the name | Live 26 Nov (db1ad86b); watch `no name` refusals |
 | [#40](#40-analytics-review-27-november) | High | Analytics review: single poem, English page, form offers | Built 27 Nov; measure from 28 Nov |
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
+| [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
 
 ## Open
 
@@ -666,6 +667,23 @@ Owner steps:
 - **Live 28 Nov** (`6aa50f03`, commit `c1f2e56`): smoke test passed; the live page showed 239 this season and 27 that day,
   below "Hoe werkt het?" on a phone.
 - **Watch:** `Form started` and `Scroll to poem form` `hero` per home `Page view`, against the week before. Small counts.
+
+### #42 Customer survey for the landing page research
+
+- Why: the landing page course (`landing/`, step 2) needs the words of real
+  visitors. There was no survey, and the season ends on 5 December.
+- Built and live 29 Nov 2026 (`699bcf58`): `/vragen` (6 open questions,
+  `landing/research/survey.md`), `POST /api/survey` to the Telegram chat, and a
+  line after "Kopieer gedicht" on the home page. See "Customer survey" in `CLAUDE.md`.
+- The reward is Hele familie until pakjesavond. The owner sends a season gift
+  link by hand to each e-mail address (`NUXT_GIFT_CODES_SEASON`; each code
+  works in 3 browsers, so one code per answer).
+- Target: 15 answers. Then copy them (without e-mail addresses) to
+  `landing/research/data/survey-2026-12.md` and run `/lp-research` again.
+- After 5 December the page says the questions are closed and the home page
+  stops offering them (`SURVEY_ENDS_AT`). Remove the feature, or set a new
+  date and reward, before the next season.
+- Measure: `Survey offer` (shown, opened, dismissed), `Survey sent`.
 
 ## Findings
 
