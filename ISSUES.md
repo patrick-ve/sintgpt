@@ -57,7 +57,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
-| [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Built 1 Dec; not deployed |
+| [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 
 ## Open
 
@@ -723,7 +723,8 @@ Owner steps:
   not per 24 hours.
 - Before: the server allowed 1 per IP per 24 hours, and the page 1 per
   browser, ever (the count in `sinterklaas-payment` never reset).
-- Built 1 Dec 2026: `FREE_POEM_WINDOW_MS` in `utils/poemLimits.ts`.
+- Live 1 Dec 2026 (`d48aab22`, commit `25ac33f`; smoke test passed, terms,
+  privacy and `llms.txt` say 7 days). Built: `FREE_POEM_WINDOW_MS` in `utils/poemLimits.ts`.
   `POEM_RATE_LIMIT` and `FREE_REWRITE_LIMIT` use it (the free rewrite belongs
   to the free poem). The page stores the date of the free poem (`freePoemAt`,
   `utils/freePoem.ts`) and gives a new poem and rewrite after 7 days. A stored
