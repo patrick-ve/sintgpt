@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { chapterOfBlogPost, findBlogPost, formatDutchDate, relatedBlogPosts } from '~/utils/blogPosts';
+import { sectionsInView } from '~/utils/sectionsInView';
 
 /**
  * Layout for a blog article ("Het Grote Boek": a page of Sint's book): header,
@@ -88,6 +89,48 @@ useHead({
     },
   ],
 });
+
+// The contents list in the margin shows the sections on the screen in bold.
+// A section runs from its heading to the next heading, so it stays bold while
+// its text is in view, also after the heading scrolled away.
+const articleBody = ref<HTMLElement | null>(null);
+const idsInView = ref<string[]>([]);
+let stopWatchingSections = () => {};
+
+onMounted(() => {
+  if (!props.toc?.length || !articleBody.value) return;
+  const body = articleBody.value;
+  const headings = props.toc
+    .map(item => ({ id: item.id, element: document.getElementById(item.id) }))
+    .filter((heading): heading is { id: string; element: HTMLElement } => heading.element !== null);
+  if (!headings.length) return;
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const inView = sectionsInView(
+      headings.map(heading => heading.element.getBoundingClientRect().top),
+      body.getBoundingClientRect().bottom,
+      window.innerHeight,
+    );
+    const ids = headings.filter((_, index) => inView[index]).map(heading => heading.id);
+    if (ids.join() !== idsInView.value.join()) idsInView.value = ids;
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  stopWatchingSections = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+  };
+});
+
+onBeforeUnmount(() => stopWatchingSections());
 </script>
 
 <template>
@@ -129,7 +172,15 @@ useHead({
               <p class="mb-3.5 text-sm font-bold uppercase tracking-[0.16em] text-[#7a5c16]">In dit hoofdstuk</p>
               <ul class="text-[17px]">
                 <li v-for="item in toc" :key="item.id">
-                  <a :href="`#${item.id}`" class="toc-item">{{ item.label }}</a>
+                  <a
+                    :href="`#${item.id}`"
+                    class="toc-item"
+                    :class="{ 'toc-item-in-view': idsInView.includes(item.id) }"
+                    :aria-current="idsInView.includes(item.id) ? 'true' : undefined"
+                    :data-label="item.label"
+                  >
+                    <span class="toc-label">{{ item.label }}</span>
+                  </a>
                 </li>
               </ul>
             </nav>
@@ -149,7 +200,7 @@ useHead({
               </ul>
             </details>
 
-            <div class="article-body prose max-w-none">
+            <div ref="articleBody" class="article-body prose max-w-none">
               <slot />
             </div>
           </div>
@@ -204,10 +255,27 @@ useHead({
 }
 
 .toc-item {
-  display: block;
+  display: grid;
   padding: 0.5rem 0 0.5rem 0.875rem;
   border-left: 3px solid #eadcb8;
   color: #4a3728;
+}
+/* A hidden bold copy of the label shares the cell of the label and keeps the
+   room that the bold text needs, so a label that turns bold does not wrap
+   again and the list does not jump. It is CSS, not text in the HTML, so search
+   engines read the link text once; `visibility: hidden` keeps it from screen
+   readers. */
+.toc-label,
+.toc-item::after {
+  grid-area: 1 / 1;
+}
+.toc-item::after {
+  content: attr(data-label);
+  font-weight: 700;
+  visibility: hidden;
+}
+.toc-item-in-view .toc-label {
+  font-weight: 700;
 }
 .toc-item:hover {
   border-left-color: #8b1538;
