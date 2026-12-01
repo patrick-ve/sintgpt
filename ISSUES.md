@@ -9,8 +9,8 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 29 November 2026. Live version: `699bcf58-37aa-4dfc-a408-a03a5dc2e250` (the customer survey, #42; built from
-the working tree on top of `c050683`, not committed yet).
+Last updated: 1 December 2026. Live version: `18b84898-1869-4254-ab9e-f458b7dda427` (the MCP server and its blog
+post, #45; commit `ce4713b`).
 
 ## Priorities
 
@@ -58,7 +58,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
-| [#45](#45-public-mcp-server) | Medium | Public MCP server | Built 1 Dec; deploy, then registry and directories (owner) |
+| [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 
 ## Open
 
@@ -749,11 +749,13 @@ Owner steps:
   servers, so the free limit per IP cannot work there. It returns a link to the
   filled-in form; the fields sit after the `#`. Listings: the official MCP
   Registry, community directories and a page on the site (`/ai-assistent`).
-- Built 1 Dec 2026, not deployed: `server/routes/mcp.ts`, `server/utils/mcp.ts`
+- Live 1 Dec 2026 (`18b84898`, commit `ce4713b`; smoke test passed, IndexNow sent for the post,
+  `/ai-assistent`, `/blog`, `/` and `/privacy`). Built: `server/routes/mcp.ts`, `server/utils/mcp.ts`
   (legacy and 2026-07-28 protocol), `utils/formPrefill.ts`, the prefill in
   `pages/index.vue`, `pages/ai-assistent.vue`, `MCP_BURST` (namespace 1006),
   events `MCP connect` and `MCP tool`, privacy text, `llms.txt`, sitemap,
-  smoke test, `server.json`. Details: `docs/mcp-server.md`.
+  smoke test, `server.json`, and the blog post `/blog/sinterklaasgedicht-chatgpt-claude`
+  (written by hand). Details: `docs/mcp-server.md`.
 - Owner's steps after the deploy: the registry (key pair, DNS TXT record,
   `mcp-publisher publish`), Smithery, and the choice about mcp.so (paid, $39)
   and Claude's connector directory (paid plan). Glama follows the registry.
