@@ -1,3 +1,4 @@
+import { freePoemWindow, type FreePoemState } from '~/utils/freePoem';
 import { CARD_TIER_IDS, currentPriceCents, RECOMMENDED_TIER, TIER_IDS, TIERS, type Tier, type TierId } from '~/utils/pricingTiers';
 
 export type ClaimStatus = 'granted' | 'pending' | 'denied' | 'expired';
@@ -9,12 +10,9 @@ interface AccessResponse {
   poemsLeft: number | null;
 }
 
-interface PaymentState {
-  poemCount: number;
+interface PaymentState extends FreePoemState {
   trialPoem?: string | null;
   trialPoemName?: string | null;
-  /** The free visitor's one free rewrite (with a wish) is used. */
-  freeRewriteUsed?: boolean;
 }
 
 const STORAGE_KEY = 'sinterklaas-payment';
@@ -37,6 +35,7 @@ const isInitialized = ref(false);
 const storedTrialPoem = ref<string | null>(null);
 const storedTrialPoemName = ref<string | null>(null);
 const freeRewriteUsed = ref(false);
+const freePoemAt = ref<number | undefined>(undefined);
 // True while Dodo refuses checkouts. Then the page does not offer payment and
 // only the server's daily limit applies.
 const paymentsUnavailable = ref(false);
@@ -54,11 +53,14 @@ export const usePaymentTracking = () => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        const state: PaymentState = JSON.parse(stored);
+        const saved: PaymentState = JSON.parse(stored);
+        const state = freePoemWindow(saved, Date.now());
         poemCount.value = state.poemCount;
         storedTrialPoem.value = state.trialPoem ?? null;
         storedTrialPoemName.value = state.trialPoemName ?? null;
         freeRewriteUsed.value = state.freeRewriteUsed === true;
+        freePoemAt.value = state.freePoemAt;
+        if (state !== saved) saveToStorage();
       }
     } catch (error) {
       console.error('Error reading payment state:', error);
@@ -74,6 +76,7 @@ export const usePaymentTracking = () => {
         trialPoem: storedTrialPoem.value,
         trialPoemName: storedTrialPoemName.value,
         freeRewriteUsed: freeRewriteUsed.value,
+        freePoemAt: freePoemAt.value,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (error) {
@@ -149,11 +152,12 @@ export const usePaymentTracking = () => {
 
   /**
    * A free visitor may rewrite a poem once, with a wish, without paying. The
-   * server holds the real count (1 per connection per 24 hours).
+   * server holds the real count (1 per connection per 7 days).
    */
   const canFreeRewrite = computed(() => !isPaid.value && !freeRewriteUsed.value);
   const markFreeRewriteUsed = () => {
     freeRewriteUsed.value = true;
+    freePoemAt.value ??= Date.now();
     saveToStorage();
   };
 
@@ -174,6 +178,7 @@ export const usePaymentTracking = () => {
     }
 
     poemCount.value += 1;
+    freePoemAt.value ??= Date.now();
     saveToStorage();
   };
 
@@ -183,6 +188,7 @@ export const usePaymentTracking = () => {
   const markFreePoemsUsed = () => {
     if (isPaid.value || poemCount.value >= MAX_FREE_POEMS) return;
     poemCount.value = MAX_FREE_POEMS;
+    freePoemAt.value ??= Date.now();
     saveToStorage();
   };
 
@@ -260,6 +266,7 @@ export const usePaymentTracking = () => {
   const resetPaymentState = () => {
     if (import.meta.server) return;
     poemCount.value = 0;
+    freePoemAt.value = undefined;
     accessChanges += 1;
     tier.value = null;
     poemsLeft.value = null;

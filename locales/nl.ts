@@ -377,7 +377,7 @@ export default {
     title: 'Kies hoe je verder schrijft',
     nextStep: 'Je eerste gedicht kreeg je van de Sint. Wat je invulde, blijft staan: na het betalen schrijf je meteen verder.',
     limitReached: 'Het gratis gedicht is al gebruikt',
-    limitReason: 'Op deze internetverbinding is de afgelopen 24 uur al een gratis gedicht geschreven.',
+    limitReason: 'Op deze internetverbinding is de afgelopen 7 dagen al een gratis gedicht geschreven.',
     description: 'Wil je voor meer mensen schrijven? Vanaf {fromPrice} schrijf je verder. Voor eenmalig {gezinPrice} schrijf je gedichten voor het hele gezin.',
     oneTimePayment: 'Eenmalig betalen',
     includesVAT: 'incl. btw',
@@ -393,7 +393,7 @@ export default {
       preview: 'Je eerste gedicht kreeg je van de Sint. Je nieuwe gedicht is al geschreven en staat voor je klaar: na het betalen lees je het meteen helemaal.',
     },
     rewriteUsedTitle: 'Je gratis herschrijving is al gebruikt',
-    rewriteUsedMessage: 'Op deze internetverbinding is de afgelopen 24 uur al een gedicht gratis herschreven. Vaker herschrijven zit in Gezin en Hele familie.',
+    rewriteUsedMessage: 'Op deze internetverbinding is de afgelopen 7 dagen al een gedicht gratis herschreven. Vaker herschrijven zit in Gezin en Hele familie.',
     tiers: {
       legend: 'Kies wat je wilt kopen',
       recommended: 'Aanbevolen',
@@ -637,7 +637,7 @@ export default {
       },
       {
         question: 'Hoeveel gedichten zijn gratis?',
-        answer: 'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 24 uur maken. Dat gedicht mag je 1 keer gratis laten herschrijven met een wens.',
+        answer: 'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 7 dagen maken. Dat gedicht mag je 1 keer gratis laten herschrijven met een wens.',
       },
     ],
     formTitle: 'Stuur een bericht',
@@ -743,7 +743,7 @@ export default {
         {
           heading: 'Je IP-adres',
           body: [
-            'Gratis gebruikers mogen 1 gedicht per dag maken, of 3 als betalen tijdelijk niet werkt. Daarbij mogen ze 1 gedicht per dag gratis laten herschrijven met een wens, en 2 nieuwe gedichten per dag alvast laten schrijven om na het betalen te lezen. Om dat te tellen gebruiken we je IP-adres. We bewaren het niet zelf: Cloudflare bewaart alleen een versleutelde afgeleide (een hash) en een teller. Die verdwijnen na hooguit 24 uur. Voor betalende gebruikers tellen we op dezelfde manier per betaling, met een maximum van 100 gedichten per dag. Bij 1 gedicht en 3 gedichten tellen we per betaling hoeveel gedichten je schreef; die teller verdwijnt na pakjesavond.',
+            'Gratis gebruikers mogen 1 gedicht per 7 dagen maken, of 3 per dag als betalen tijdelijk niet werkt. Dat gedicht mogen ze 1 keer gratis laten herschrijven met een wens, en ze mogen 2 nieuwe gedichten per dag alvast laten schrijven om na het betalen te lezen. Om dat te tellen gebruiken we je IP-adres. We bewaren het niet zelf: Cloudflare bewaart alleen een versleutelde afgeleide (een hash) en een teller. Die verdwijnen na hooguit 7 dagen. Voor betalende gebruikers tellen we op dezelfde manier per betaling, met een maximum van 100 gedichten per dag. Bij 1 gedicht en 3 gedichten tellen we per betaling hoeveel gedichten je schreef; die teller verdwijnt na pakjesavond.',
             'Cloudflare host de website en houdt technische logs bij, zoals het tijdstip en het adres van een aanvraag. Die logs bewaren we hooguit 7 dagen, om storingen en misbruik op te sporen.',
             'Grondslag: ons gerechtvaardigd belang om de dienst betaalbaar, veilig en beschikbaar te houden.',
           ],
@@ -813,7 +813,7 @@ export default {
         {
           heading: 'Gratis gebruik',
           body: [
-            'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 24 uur maken. Werkt betalen tijdelijk niet, dan zijn dat er 3. Je gratis gedicht mag je 1 keer gratis laten herschrijven met een wens (hooguit 1 keer per internetaansluiting per 24 uur). Is je gratis gedicht op, dan schrijft SintGPT een nieuw gedicht alvast en zie je het begin ervan; het hele gedicht lees je na het betalen. We bewaren het 2 uur.',
+            'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 7 dagen maken. Werkt betalen tijdelijk niet, dan zijn dat er 3 per dag. Je gratis gedicht mag je 1 keer gratis laten herschrijven met een wens (hooguit 1 keer per internetaansluiting per 7 dagen). Is je gratis gedicht op, dan schrijft SintGPT een nieuw gedicht alvast en zie je het begin ervan; het hele gedicht lees je na het betalen. We bewaren het 2 uur.',
           ],
         },
         {

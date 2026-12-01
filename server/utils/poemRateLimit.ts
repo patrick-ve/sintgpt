@@ -93,7 +93,7 @@ export async function counterName(subject: RateLimitSubject, secret: string): Pr
  * 1. The Rate Limiting binding (`POEM_BURST`) refuses fast repeats. It is
  *    approximate and per location, but costs nothing.
  * 2. A Durable Object per subject (`RATE_LIMITER`) keeps the strict, global
- *    count per day.
+ *    count per window of its rule.
  * If either is missing or fails, the in-memory limiter decides, so a
  * Cloudflare problem never blocks all visitors.
  */

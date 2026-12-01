@@ -372,7 +372,7 @@ export default {
     title: 'Choose how you keep writing',
     nextStep: 'Your first poem was a gift from Sinterklaas. What you filled in stays: after paying, you continue right away.',
     limitReached: 'The free poem has already been used',
-    limitReason: 'Someone on this internet connection already wrote a free poem in the last 24 hours.',
+    limitReason: 'Someone on this internet connection already wrote a free poem in the last 7 days.',
     description: 'Want to write for more people? Keep writing from {fromPrice}. A one-time {gezinPrice} covers poems for the whole family.',
     oneTimePayment: 'Pay once',
     includesVAT: 'incl. VAT',
@@ -465,7 +465,7 @@ export default {
     successDraft: 'What you filled in is still in the form.',
     successPreview: 'Your poem is below. Then you keep writing right away.',
     rewriteUsedTitle: 'Your free rewrite is used',
-    rewriteUsedMessage: 'Someone on this internet connection already had a poem rewritten for free in the last 24 hours. More rewrites come with Family and Whole family.',
+    rewriteUsedMessage: 'Someone on this internet connection already had a poem rewritten for free in the last 7 days. More rewrites come with Family and Whole family.',
     successNext: 'Write the poem',
     pendingTitle: 'Checking your payment…',
     pendingMessage:
@@ -632,7 +632,7 @@ export default {
       },
       {
         question: 'How many poems are free?',
-        answer: 'Your first poem is free. Each internet connection can make at most 1 free poem per 24 hours. You may have that poem rewritten once for free, with a wish.',
+        answer: 'Your first poem is free. Each internet connection can make at most 1 free poem per 7 days. You may have that poem rewritten once for free, with a wish.',
       },
     ],
     formTitle: 'Send a message',
@@ -738,7 +738,7 @@ export default {
         {
           heading: 'Your IP address',
           body: [
-            'Free users can make 1 poem a day, or 3 while payments do not work. They may also have 1 poem a day rewritten for free with a wish, and have 2 new poems a day written ahead, to read after paying. To count them, we use your IP address. We do not keep it ourselves: Cloudflare keeps only a keyed hash and a counter. Both are deleted after 24 hours at most. For paying users we count per payment in the same way, with a maximum of 100 poems a day. With 1 poem and 3 poems, we count per payment how many poems you wrote; that counter is deleted after pakjesavond.',
+            'Free users can make 1 poem per 7 days, or 3 a day while payments do not work. They may have that poem rewritten once for free with a wish, and have 2 new poems a day written ahead, to read after paying. To count them, we use your IP address. We do not keep it ourselves: Cloudflare keeps only a keyed hash and a counter. Both are deleted after 7 days at most. For paying users we count per payment in the same way, with a maximum of 100 poems a day. With 1 poem and 3 poems, we count per payment how many poems you wrote; that counter is deleted after pakjesavond.',
             'Cloudflare hosts the website and keeps technical logs, such as the time and the address of a request. We keep those logs for 7 days at most, to find outages and abuse.',
             'Legal basis: our legitimate interest in keeping the service affordable, safe and available.',
           ],
@@ -808,7 +808,7 @@ export default {
         {
           heading: 'Free use',
           body: [
-            'Your first poem is free. Each internet connection can make at most 1 free poem per 24 hours, or 3 while payments do not work. You may have your free poem rewritten once for free, with a wish (at most once per internet connection per 24 hours). When your free poem is used, SintGPT writes a new poem ahead and shows you its start; you read the whole poem after paying. We keep it for 2 hours.',
+            'Your first poem is free. Each internet connection can make at most 1 free poem per 7 days, or 3 a day while payments do not work. You may have your free poem rewritten once for free, with a wish (at most once per internet connection per 7 days). When your free poem is used, SintGPT writes a new poem ahead and shows you its start; you read the whole poem after paying. We keep it for 2 hours.',
           ],
         },
         {

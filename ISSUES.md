@@ -57,6 +57,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
+| [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Built 1 Dec; not deployed |
 
 ## Open
 
@@ -253,8 +254,8 @@ the working tree on top of `c050683`, not committed yet).
 ### #17 Free poems from a new IP address
 
 - **Status:** accepted risk, after the fix of 9 November (see Closed).
-- **What:** the server allows 1 free poem per IP address per 24 hours (IPv6 per
-  /64). A visitor with a new IP address gets a new free poem: another network,
+- **What:** the server allows 1 free poem per IP address per 7 days (IPv6 per
+  /64; 24 hours until 1 Dec 2026, #44). A visitor with a new IP address gets a new free poem: another network,
   a VPN, or a phone that reconnects to the mobile network.
 - **Side effect:** people who share one connection (a household on one wifi,
   an office, some mobile networks) share the 1 free poem. The second person sees
@@ -715,6 +716,27 @@ Owner steps:
 - After 5 December: remove `TIER_SALES.gezin`, the `payment.sale` texts and the
   dates in the FAQ, terms and `llms.txt`; the e2e tests that expect €3,99
   without a fixed clock fail from 6 December.
+
+### #44 One free poem per 7 days
+
+- Decision (owner, 1 Dec 2026): a free visitor gets 1 free poem per 7 days,
+  not per 24 hours.
+- Before: the server allowed 1 per IP per 24 hours, and the page 1 per
+  browser, ever (the count in `sinterklaas-payment` never reset).
+- Built 1 Dec 2026: `FREE_POEM_WINDOW_MS` in `utils/poemLimits.ts`.
+  `POEM_RATE_LIMIT` and `FREE_REWRITE_LIMIT` use it (the free rewrite belongs
+  to the free poem). The page stores the date of the free poem (`freePoemAt`,
+  `utils/freePoem.ts`) and gives a new poem and rewrite after 7 days. A stored
+  state without a date starts its 7 days at the next load, so nobody gets an
+  extra poem from the change. Previews stay 2 per IP per 24 hours; 3 a day
+  while payments do not work stays too.
+- Counters made before the deploy keep their 24-hour window. A connection
+  whose free poem is more than 24 hours old gets one more poem from the
+  server, but its browser still says no until 7 days after the next load.
+- Texts: FAQ, terms, privacy (counters now go after at most 7 days),
+  `limitReason`, `rewriteUsedMessage`, `llms.txt`.
+- Measure: `No poems left` `free:server` and previews per day before and
+  after the deploy.
 
 ## Findings
 

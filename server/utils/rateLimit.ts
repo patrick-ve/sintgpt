@@ -6,6 +6,8 @@
  * as a fallback when the Durable Object cannot be reached.
  */
 
+import { FREE_POEM_WINDOW_MS } from '../../utils/poemLimits';
+
 export type RateLimitVerdict =
   | { ok: true; retry?: true }
   | { ok: false; reason: 'debounce' | 'limit'; retryAfterSeconds: number };
@@ -70,13 +72,13 @@ export function poemAttempt(body: unknown): PoemAttempt | undefined {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Free visitors, per IP: the one free poem the page offers. The page counts
- * it in localStorage, which a private window or cleared site data resets, so
- * the server holds the same number per connection.
+ * Free visitors, per IP: the one free poem per 7 days the page offers. The
+ * page counts it in localStorage, which a private window or cleared site data
+ * resets, so the server holds the same number per connection.
  */
 export const POEM_RATE_LIMIT = {
   maxRequests: 1,
-  windowMs: DAY_MS,
+  windowMs: FREE_POEM_WINDOW_MS,
   debounceMs: 10_000,
 } as const satisfies RateLimitRule;
 
@@ -94,11 +96,12 @@ export const PAYMENTS_DOWN_RATE_LIMIT = {
 /**
  * Free visitors, per IP: one rewrite of a poem SintGPT wrote, with a wish, on
  * the poem model (not the rewrite model). Its own counter, so it does not use
- * up the free poem. See freeRewrite.ts for the other conditions.
+ * up the free poem. Same window as the free poem (7 days), so it stays one
+ * rewrite of that poem. See freeRewrite.ts for the other conditions.
  */
 export const FREE_REWRITE_LIMIT = {
   maxRequests: 1,
-  windowMs: DAY_MS,
+  windowMs: FREE_POEM_WINDOW_MS,
   debounceMs: 10_000,
 } as const satisfies RateLimitRule;
 

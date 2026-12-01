@@ -12,14 +12,26 @@ import {
   poemAttempt,
   releaseAttempt,
   type RateLimitEntry,
+  FREE_REWRITE_LIMIT,
+  POEM_PREVIEW_LIMIT,
 } from '../../server/utils/rateLimit';
 
 const HOUR = 60 * 60 * 1000;
 const T0 = 1_800_000_000_000;
 
 describe('createRateLimiter', () => {
-  it('uses the documented free limit: 1 per day, 10 s apart', () => {
-    expect(POEM_RATE_LIMIT).toEqual({ maxRequests: 1, windowMs: 24 * HOUR, debounceMs: 10_000 });
+  it('uses the documented free limit: 1 per 7 days, 10 s apart', () => {
+    expect(POEM_RATE_LIMIT).toEqual({ maxRequests: 1, windowMs: 7 * 24 * HOUR, debounceMs: 10_000 });
+    expect(FREE_REWRITE_LIMIT.windowMs).toBe(7 * 24 * HOUR);
+    expect(POEM_PREVIEW_LIMIT.windowMs).toBe(24 * HOUR);
+  });
+
+  it('gives a connection its next free poem only after 7 days', () => {
+    const limiter = createRateLimiter(POEM_RATE_LIMIT);
+    expect(limiter.check('1.1.1.1', T0)).toEqual({ ok: true });
+    expect(limiter.check('1.1.1.1', T0 + 25 * HOUR)).toMatchObject({ ok: false, reason: 'limit' });
+    expect(limiter.check('1.1.1.1', T0 + 6 * 24 * HOUR)).toMatchObject({ ok: false, reason: 'limit' });
+    expect(limiter.check('1.1.1.1', T0 + 7 * 24 * HOUR)).toEqual({ ok: true });
   });
 
   it('allows 3 free poems a day only while payments do not work', () => {
@@ -101,7 +113,7 @@ describe('applyRateLimit', () => {
   it('starts a window on the first request', () => {
     expect(applyRateLimit(undefined, T0, POEM_RATE_LIMIT)).toEqual({
       verdict: { ok: true },
-      entry: { count: 1, resetTime: T0 + 24 * HOUR, last: T0 },
+      entry: { count: 1, resetTime: T0 + 7 * 24 * HOUR, last: T0 },
     });
   });
 
@@ -139,7 +151,7 @@ describe('retries after a dropped connection', () => {
   const counted = applyRateLimit(undefined, T0, POEM_RATE_LIMIT, first).entry!;
 
   it('remembers the attempt of a counted poem', () => {
-    expect(counted).toEqual({ count: 1, resetTime: T0 + 24 * HOUR, last: T0, attempt: 'attempt-1234', retries: 0 });
+    expect(counted).toEqual({ count: 1, resetTime: T0 + 7 * 24 * HOUR, last: T0, attempt: 'attempt-1234', retries: 0 });
   });
 
   it('lets 3 retries of that attempt through without counting or waiting 10 s', () => {

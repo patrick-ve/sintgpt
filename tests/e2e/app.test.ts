@@ -151,7 +151,7 @@ describe('privacy and terms', () => {
     expect(privacy).toContain('90 dagen');
     expect(privacy).toContain('24 uur');
     expect(privacy).toContain('100 gedichten per dag');
-    expect(terms).toContain('1 gratis gedicht per 24 uur');
+    expect(terms).toContain('1 gratis gedicht per 7 dagen');
     expect(terms).toContain('1 keer gratis laten herschrijven met een wens');
     expect(privacy).toContain('hooguit 2 uur bij Cloudflare (Workers KV)');
     expect(terms).toContain('100 gedichten per 24 uur');
@@ -571,7 +571,7 @@ describe('poem area states', () => {
     // The page then tries a preview; the Node build has no KV, so it shows the limit.
     const page = await submitWith({ status: 429, json: { statusMessage: 'limit' } });
     await page.getByRole('heading', { name: 'Het gratis gedicht is al gebruikt' }).waitFor();
-    await page.getByText('Op deze internetverbinding is de afgelopen 24 uur al een gratis gedicht geschreven.').waitFor();
+    await page.getByText('Op deze internetverbinding is de afgelopen 7 dagen al een gratis gedicht geschreven.').waitFor();
     await page.getByRole('button', { name: 'Kies hoe je verder schrijft' }).click();
     await page.locator('dialog[open]').waitFor();
     expect(await page.getByRole('button', { name: 'Herschrijf dit gedicht' }).count()).toBe(0);

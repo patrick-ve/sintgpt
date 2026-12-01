@@ -3,7 +3,7 @@ import { verifyPoemShare } from './poemShare';
 
 /**
  * A free visitor may rewrite their free poem once, with a wish (one per IP per
- * 24 hours, FREE_REWRITE_LIMIT). Safeguards, so it stays one small extra and
+ * 7 days, FREE_REWRITE_LIMIT). Safeguards, so it stays one small extra and
  * not a second free poem:
  * - only with a wish, and only of a poem on screen;
  * - the poem must carry SintGPT's signature (the `data-share` of the stream,

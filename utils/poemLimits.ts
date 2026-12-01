@@ -4,6 +4,12 @@
 export const POEM_LINES = { min: 8, max: 40, step: 4, default: 12 } as const;
 export const LIMERICK_LINES = 5;
 
+// A free visitor gets 1 poem (and 1 free rewrite of it) per 7 days: the page
+// per browser, the server per internet connection. Before 1 Dec 2026 the server
+// allowed 1 a day and the page 1 per browser, ever.
+export const FREE_POEM_WINDOW_DAYS = 7;
+export const FREE_POEM_WINDOW_MS = FREE_POEM_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+
 // Long prompts cost money. The form and the API use the same limits.
 export const POEM_INPUT_LIMITS = {
   name: 100,
