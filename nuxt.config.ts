@@ -188,6 +188,9 @@ export default defineNuxtConfig({
             { name: 'CLIENT_ERRORS_BURST', namespace_id: '1003', simple: { limit: 3, period: 60 } },
             { name: 'PAYMENT_BURST', namespace_id: '1004', simple: { limit: 10, period: 60 } },
             { name: 'LINKS_BURST', namespace_id: '1005', simple: { limit: 60, period: 60 } },
+            // MCP_BURST: the public MCP server (server/routes/mcp.ts). Generous,
+            // because many users of one assistant share its server IPs.
+            { name: 'MCP_BURST', namespace_id: '1006', simple: { limit: 300, period: 60 } },
           ],
         } as Record<string, unknown>),
         // Alerts to Telegram every 10 minutes (server/plugins/alerts.ts; keep

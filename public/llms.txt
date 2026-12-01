@@ -28,6 +28,7 @@ Wat de site actueel aanbiedt, staat in het betaalvenster en in de voorwaarden. B
 - [Sinterklaas poem in English](https://sintgpt.com/sinterklaas-poem): de Engelse pagina, voor wie een sinterklaasgedicht in het Engels zoekt
 - [Voorbeelden](https://sintgpt.com/voorbeelden): voorbeeldgedichten in zes stijlen, elk naast wat er werd ingevuld (de personen zijn verzonnen)
 - [Lootjes trekken](https://sintgpt.com/lootjes): gratis lootjes trekken op één telefoon; niemand trekt zichzelf en er gaat niets naar de server
+- [SintGPT in ChatGPT en Claude](https://sintgpt.com/ai-assistent): SintGPT als MCP-server (https://sintgpt.com/mcp, Streamable HTTP, geen account nodig). De koppeling vult het formulier in en geeft een link; de Sint schrijft het gedicht op de site
 
 ## Blog
 

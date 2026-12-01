@@ -27,7 +27,7 @@ check() { # name, expected, actual
 status() { "${CURL[@]}" -o /dev/null -w '%{http_code}' "$@"; }
 
 echo "Pages"
-for path in / /voorbeelden /lootjes /blog /blog/lootjes-trekken-tips /privacy /voorwaarden /sitemap.xml /robots.txt; do
+for path in / /voorbeelden /lootjes /blog /blog/lootjes-trekken-tips /privacy /voorwaarden /ai-assistent /sitemap.xml /robots.txt; do
   check "$path" 200 "$(status "$BASE$path")"
 done
 
@@ -46,6 +46,14 @@ check "/g/<unknown> is 404" 404 "$(status "$BASE/g/abcdefghij")"
 # A server-only event name is refused (400) before anything is written.
 check "/api/events refuses a server event" 400 \
   "$(status -X POST -H 'content-type: application/json' -d '{"name":"Generate poem"}' "$BASE/api/events")"
+
+# The MCP server (server/routes/mcp.ts). Only ping and tools/list: they write
+# no analytics event (initialize and server/discover write `MCP connect`).
+mcp() { "${CURL[@]}" -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' "$@" "$BASE/mcp"; }
+check "/mcp answers ping" 1 "$(mcp -d '{"jsonrpc":"2.0","id":1,"method":"ping"}' | grep -c '"result"' | tr -d ' ')"
+check "/mcp lists the poem tool" 1 \
+  "$(mcp -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | grep -c 'write_sinterklaas_poem' | tr -d ' ' | sed 's/^[1-9][0-9]*$/1/')"
+check "/mcp in a browser goes to the page" 302 "$(status -H 'accept: text/html' "$BASE/mcp")"
 
 # The tiers on sale: each needs its product ID as a Worker secret.
 status_json="$("${CURL[@]}" "$BASE/api/payment/status")"

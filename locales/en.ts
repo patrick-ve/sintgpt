@@ -279,6 +279,7 @@ export default {
     blog: 'Blog: tips and inspiration',
     examples: 'Examples',
     lootjes: 'Draw names',
+    assistant: 'In ChatGPT and Claude',
     privacy: 'Privacy',
     terms: 'Terms',
   },
@@ -551,6 +552,56 @@ export default {
     pageIntro: 'SintGPT wrote these poems. The people are made up. Each poem is in one of the PDF designs you can also choose for your own poem. Turn a sheet over to see what Sint knew.',
     ctaText: 'Your first poem is free. After that, a one-time {gezinPrice} covers poems for the whole family.',
   },
+  // pages/ai-assistent.vue: how to add the MCP server (server/routes/mcp.ts).
+  // The menu names of ChatGPT and Claude were checked on 1 Dec 2026.
+  assistant: {
+    seoTitle: 'SintGPT in ChatGPT and Claude: a Sinterklaas poem from your AI assistant',
+    description:
+      'Add SintGPT to Claude, ChatGPT or another AI assistant. Say who the poem is for and you get a link to the filled-in form. The Sint writes it in about a minute.',
+    title: 'SintGPT in ChatGPT and Claude',
+    intro:
+      'Do you use an AI assistant? Add SintGPT to it. Tell the assistant who the poem is for and what makes that person special. You get a link to the SintGPT form, already filled in. There the Sint writes the poem in about a minute. Your first poem is free.',
+    urlLabel: 'Address of the MCP server',
+    copy: 'Copy',
+    copied: 'Copied',
+    labelsNote: 'Your app can show these buttons in your own language.',
+    claude: {
+      heading: 'Claude (website and app)',
+      steps: [
+        'Go to Customize > Connectors (claude.ai/customize/connectors).',
+        'Choose Add, then "Add custom connector".',
+        'Enter SintGPT as the name, and https://sintgpt.com/mcp as the URL.',
+        'Under Authentication, choose "No sign-in" and save.',
+      ],
+      note: 'A free account can add 1 custom connector.',
+    },
+    chatgpt: {
+      heading: 'ChatGPT',
+      steps: [
+        'Go to Plugins (chatgpt.com/plugins) and choose the plus button.',
+        'Choose "Add custom MCP server". Enter SintGPT as the name, and https://sintgpt.com/mcp as the Server URL.',
+        'Choose "No authentication", tick "I understand and want to continue" and choose "Create as a plugin".',
+        'Install the plugin and mention @SintGPT in your question.',
+      ],
+      note: 'For now, ChatGPT allows custom MCP servers only on its business plans (Business, Enterprise and Edu).',
+    },
+    code: {
+      heading: 'Claude Code',
+      text: 'Run this command in your terminal:',
+    },
+    other: {
+      heading: 'Other apps',
+      text: 'Any app that supports remote MCP servers over Streamable HTTP works with the address above. You need no account and no key.',
+    },
+    ask: {
+      heading: 'How to ask',
+      example: '"Use SintGPT to write a funny Sinterklaas poem for my colleague Sanne. She cycles 30 km to the office every day and always forgets her lunch."',
+      text: 'If the assistant misses something, it asks. Then you get the link. Open it and press the button: the Sint writes the poem on SintGPT.',
+    },
+    privacy: 'The assistant sends what you tell it to our MCP server. The server only turns it into the link and keeps nothing. Read more in the',
+    privacyLink: 'privacy statement',
+    cta: 'Write the poem on SintGPT right away',
+  },
   lootjes: {
     seoTitle: 'Draw names for Sinterklaas | SintGPT',
     description: 'Draw names for Sinterklaas for free. Enter the names, pass the phone round, and everyone sees only their own name.',
@@ -718,6 +769,7 @@ export default {
           body: [
             'To write a poem, we send what you fill in (such as the name, the present and the fun facts, and for a rewrite your wish and the previous poem) to our AI services: Vercel AI Gateway and Google\'s AI model. During an outage we use OpenAI\'s model. These services can process the data outside the European Union.',
             'SintGPT does not keep what you fill in on a server. We also do not write it to our logs. Do not fill in sensitive data, such as health, religion or addresses.',
+            'When you ask for a poem in an AI assistant, such as ChatGPT or Claude, the assistant sends what you told it (such as the name and the fun facts) to our MCP server. The server turns it into a link to the filled-in form and keeps nothing. The data sits in the link after the # sign; your browser does not send that part to our server. What the assistant itself keeps is up to the privacy statement of that assistant.',
             'Legal basis: providing the service you ask for.',
           ],
         },

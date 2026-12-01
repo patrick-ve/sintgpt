@@ -9,6 +9,7 @@ import { activeSale, currentPriceCents, fillSeasons, formatPrice, gezinPriceText
 import { findBlogPost } from '~/utils/blogPosts';
 import { STYLE_PARAM, styleFromQuery } from '~/utils/stylePreset';
 import { RECIPIENT_PARAM, recipientFromQuery } from '~/utils/recipientPreset';
+import { PREFILL_ANCHOR, parsePrefillHash } from '~/utils/formPrefill';
 import { hasOwnPhoto, sintStyleAvatar, sintStylePhoto, type SintStyle } from '~/utils/sintStyles';
 import { isSignatureLine, poemFrame, salutation } from '~/utils/poemFrame';
 import { SURVEY_STORAGE_KEY, surveyOpen } from '~/utils/surveyForm';
@@ -110,13 +111,28 @@ onMounted(async () => {
     restoreForm(draft);
   }
 
+  // A link from an AI assistant (the MCP server) fills in the form from the
+  // part after the # (/#poem-form?name=…, utils/formPrefill.ts). Read it once;
+  // then the address keeps only #poem-form, so a reload or a copied link does
+  // not carry the name and the fun facts.
+  const prefill = restoredDraft.value ? null : parsePrefillHash(route.hash);
+  // The replaces below must not bring the fields back: route.hash still has
+  // them until the router has finished this replace.
+  const shownHash = prefill ? `#${PREFILL_ANCHOR}` : route.hash;
+  if (prefill) {
+    copyIntoForm(prefill);
+    prefilled = true;
+    router.replace({ query: route.query, hash: shownHash });
+    nextTick(scrollToForm);
+  }
+
   // A link from a blog post about one style (/?stijl=roast#poem-form) chooses
   // that style, unless a restored draft already holds one.
   if (STYLE_PARAM in route.query) {
     const presetStyle = styleFromQuery(route.query[STYLE_PARAM]);
-    if (presetStyle && !restoredDraft.value) formData.value.style = presetStyle;
+    if (presetStyle && !restoredDraft.value && !prefilled) formData.value.style = presetStyle;
     const { [STYLE_PARAM]: _stijl, ...rest } = route.query;
-    router.replace({ query: rest, hash: route.hash });
+    router.replace({ query: rest, hash: shownHash });
   }
 
   // A link from a blog post about one kind of recipient (/?voor=partner#poem-form)
@@ -126,16 +142,16 @@ onMounted(async () => {
     if (start && !formData.value.funFacts.trim()) formData.value.funFacts = start;
     // Also without ?stijl=: the replace above has not reached route.query yet.
     const { [RECIPIENT_PARAM]: _voor, [STYLE_PARAM]: _stijl, ...rest } = route.query;
-    router.replace({ query: rest, hash: route.hash });
+    router.replace({ query: rest, hash: shownHash });
   }
 
   // The English page (/sinterklaas-poem) links to /?lang=en#poem-form: English
   // labels and an English poem, unless a restored draft already has a language.
   if (route.query.lang === 'en') {
     setLocale('en');
-    if (!restoredDraft.value) formData.value.language = 'english';
+    if (!restoredDraft.value && !prefilled) formData.value.language = 'english';
     const { lang: _lang, [RECIPIENT_PARAM]: _voor, [STYLE_PARAM]: _stijl, ...rest } = route.query;
-    router.replace({ query: rest, hash: route.hash });
+    router.replace({ query: rest, hash: shownHash });
   }
 
   // A gift link: claim it, then take the code out of the address bar. Other
@@ -143,7 +159,7 @@ onMounted(async () => {
   const giftCode = route.query.cadeau;
   if (typeof giftCode === 'string') {
     const { cadeau: _cadeau, ...rest } = route.query;
-    router.replace({ query: rest, hash: route.hash });
+    router.replace({ query: rest, hash: shownHash });
     const gift = await claimGift(giftCode);
     if (gift === 'granted') {
       giftReceived.value = true;
@@ -188,13 +204,20 @@ const saveFormForCheckout = () => {
 };
 
 // Copies only fields the form knows, with the right type.
-const restoreForm = (draft: Partial<PoemFormData>) => {
+const copyIntoForm = (fields: Partial<PoemFormData>) => {
   const form = formData.value as Record<string, unknown>;
-  for (const [key, value] of Object.entries(draft)) {
+  for (const [key, value] of Object.entries(fields)) {
     if (key in form && typeof value === typeof form[key]) form[key] = value;
   }
+};
+
+const restoreForm = (draft: Partial<PoemFormData>) => {
+  copyIntoForm(draft);
   restoredDraft.value = true;
 };
+
+// True when a link from an AI assistant filled in the form (utils/formPrefill.ts).
+let prefilled = false;
 
 // The next step after paying: write the poem from the restored form.
 const continueAfterPayment = async () => {
@@ -2618,6 +2641,12 @@ useHead({
             class="inline-flex items-center min-h-11 px-4 rounded-md border-2 border-[#d4a853] text-[#f4cd60] font-bold hover:bg-[#d4a853]/15"
           >
             Sinterklaas poem in English
+          </NuxtLink>
+          <NuxtLink
+            to="/ai-assistent"
+            class="inline-flex items-center min-h-11 px-4 rounded-md border-2 border-[#d4a853] text-[#f4cd60] font-bold hover:bg-[#d4a853]/15"
+          >
+            {{ t('footer.assistant') }}
           </NuxtLink>
           <NuxtLink
             to="/privacy"

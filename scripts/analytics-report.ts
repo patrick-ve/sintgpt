@@ -54,6 +54,7 @@ const TIMELINE_EVENTS = [
   'Show payment modal', 'Close payment modal', 'Proceed to payment', 'Payment returned', 'Payment verified',
   'Payment succeeded', 'Access restored', 'Restore failed', 'Poem retry', 'Rate poem', 'Edit poem',
   'Contact sent', 'Contact refused', 'Contact failed', 'Surprise ideas', 'Poem preview', 'Poem unlocked',
+  'MCP connect', 'MCP tool',
 ];
 
 const QUERIES: Record<string, string> = {

@@ -58,6 +58,7 @@ the working tree on top of `c050683`, not committed yet).
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
+| [#45](#45-public-mcp-server) | Medium | Public MCP server | Built 1 Dec; deploy, then registry and directories (owner) |
 
 ## Open
 
@@ -738,6 +739,28 @@ Owner steps:
   `limitReason`, `rewriteUsedMessage`, `llms.txt`.
 - Measure: `No poems left` `free:server` and previews per day before and
   after the deploy.
+
+### #45 Public MCP server
+
+- Decision (owner, 1 Dec 2026, after a brainstorm): a public MCP server for
+  visitors in ChatGPT, Claude and other assistants. Goal: reach. Live before
+  5 Dec. One route in the site Worker.
+- The tool writes no poem (owner's choice): assistants call from their own
+  servers, so the free limit per IP cannot work there. It returns a link to the
+  filled-in form; the fields sit after the `#`. Listings: the official MCP
+  Registry, community directories and a page on the site (`/ai-assistent`).
+- Built 1 Dec 2026, not deployed: `server/routes/mcp.ts`, `server/utils/mcp.ts`
+  (legacy and 2026-07-28 protocol), `utils/formPrefill.ts`, the prefill in
+  `pages/index.vue`, `pages/ai-assistent.vue`, `MCP_BURST` (namespace 1006),
+  events `MCP connect` and `MCP tool`, privacy text, `llms.txt`, sitemap,
+  smoke test, `server.json`. Details: `docs/mcp-server.md`.
+- Owner's steps after the deploy: the registry (key pair, DNS TXT record,
+  `mcp-publisher publish`), Smithery, and the choice about mcp.so (paid, $39)
+  and Claude's connector directory (paid plan). Glama follows the registry.
+- Expect little reach before 5 Dec: ChatGPT allows custom MCP servers only on
+  Business, Enterprise and Edu (Pro read/fetch only); Claude free accounts can
+  add 1 custom connector. The directories matter most for the 2027 season.
+- Measure: `MCP tool` per assistant, and page views with `utm_source=mcp`.
 
 ## Findings
 

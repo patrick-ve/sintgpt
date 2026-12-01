@@ -282,6 +282,7 @@ export default {
     blog: 'Blog: tips en inspiratie',
     examples: 'Voorbeelden',
     lootjes: 'Lootjes trekken',
+    assistant: 'In ChatGPT en Claude',
     privacy: 'Privacy',
     terms: 'Voorwaarden',
   },
@@ -556,6 +557,56 @@ export default {
     pageIntro: 'SintGPT schreef deze gedichten. De mensen zijn verzonnen. Elk gedicht staat in een van de PDF-ontwerpen die je ook voor je eigen gedicht kunt kiezen. Draai een blad om en je ziet wat de Sint wist.',
     ctaText: 'Je eerste gedicht is gratis. Daarna schrijf je voor eenmalig {gezinPrice} gedichten voor het hele gezin.',
   },
+  // pages/ai-assistent.vue: how to add the MCP server (server/routes/mcp.ts).
+  // The menu names of ChatGPT and Claude were checked on 1 Dec 2026.
+  assistant: {
+    seoTitle: 'SintGPT in ChatGPT en Claude: sinterklaasgedicht via je AI-assistent',
+    description:
+      'Voeg SintGPT toe aan Claude, ChatGPT of een andere AI-assistent. Vertel voor wie het gedicht is en je krijgt een link naar het ingevulde formulier. De Sint schrijft het in ongeveer een minuut.',
+    title: 'SintGPT in ChatGPT en Claude',
+    intro:
+      'Gebruik je een AI-assistent? Voeg SintGPT eraan toe. Vertel de assistent voor wie het gedicht is en wat die persoon bijzonder maakt. Je krijgt een link naar het formulier van SintGPT, al ingevuld. Daar schrijft de Sint het gedicht in ongeveer een minuut. Je eerste gedicht is gratis.',
+    urlLabel: 'Adres van de MCP-server',
+    copy: 'Kopieer',
+    copied: 'Gekopieerd',
+    labelsNote: 'De knoppen kunnen in je app ook Nederlandse namen hebben.',
+    claude: {
+      heading: 'Claude (website en app)',
+      steps: [
+        'Ga naar Customize > Connectors (claude.ai/customize/connectors).',
+        'Kies Add en dan "Add custom connector".',
+        'Vul als naam SintGPT in, en als URL https://sintgpt.com/mcp.',
+        'Kies bij Authentication "No sign-in" en sla op.',
+      ],
+      note: 'Met een gratis account kun je 1 eigen connector toevoegen.',
+    },
+    chatgpt: {
+      heading: 'ChatGPT',
+      steps: [
+        'Ga naar Plugins (chatgpt.com/plugins) en kies de plusknop.',
+        'Kies "Add custom MCP server". Vul als naam SintGPT in, en als Server URL https://sintgpt.com/mcp.',
+        'Kies "No authentication", vink "I understand and want to continue" aan en kies "Create as a plugin".',
+        'Installeer de plugin en noem @SintGPT in je vraag.',
+      ],
+      note: 'ChatGPT staat eigen MCP-servers nu alleen toe bij de zakelijke abonnementen (Business, Enterprise en Edu).',
+    },
+    code: {
+      heading: 'Claude Code',
+      text: 'Voer dit commando uit in je terminal:',
+    },
+    other: {
+      heading: 'Andere apps',
+      text: 'Elke app die externe MCP-servers met Streamable HTTP ondersteunt, werkt met het adres hierboven. Je hebt geen account en geen sleutel nodig.',
+    },
+    ask: {
+      heading: 'Zo vraag je het',
+      example: '"Schrijf met SintGPT een grappig sinterklaasgedicht voor mijn collega Sanne. Ze fietst elke dag 30 km naar kantoor en vergeet altijd haar lunch."',
+      text: 'Mist de assistent iets, dan vraagt die door. Daarna krijg je de link. Open de link en druk op de knop: de Sint schrijft het gedicht op SintGPT.',
+    },
+    privacy: 'De assistent stuurt wat je vertelt naar onze MCP-server. Die maakt er alleen de link van en bewaart niets. Lees meer in de',
+    privacyLink: 'privacyverklaring',
+    cta: 'Schrijf het gedicht meteen op SintGPT',
+  },
   lootjes: {
     seoTitle: 'Lootjes trekken online: gratis en zonder e-mail | SintGPT',
     description: 'Trek gratis lootjes voor Sinterklaas, zonder account of e-mail. Niemand trekt zichzelf. Geef de telefoon door: iedereen ziet alleen het eigen lootje.',
@@ -723,6 +774,7 @@ export default {
           body: [
             'Om een gedicht te schrijven sturen we wat je in het formulier invult (zoals de naam, het cadeau en de weetjes, en bij herschrijven je wens en het vorige gedicht) naar onze AI-diensten: Vercel AI Gateway en het AI-model van Google. Bij een storing gebruiken we het model van OpenAI. Deze diensten kunnen de gegevens buiten de Europese Unie verwerken.',
             'SintGPT bewaart wat je invult niet op een server. We schrijven het ook niet in onze logs. Vul geen gevoelige gegevens in, zoals gezondheid, geloof of adressen.',
+            'Vraag je een gedicht aan in een AI-assistent, zoals ChatGPT of Claude, dan stuurt die assistent wat je vertelde (zoals de naam en de weetjes) naar onze MCP-server. Die maakt er een link van naar het ingevulde formulier en bewaart niets. De gegevens staan in de link na het #-teken; dat deel stuurt je browser niet naar onze server. Wat de assistent zelf bewaart, regelt de privacyverklaring van die assistent.',
             'Grondslag: het uitvoeren van de dienst waar je om vraagt.',
           ],
         },

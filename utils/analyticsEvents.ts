@@ -33,6 +33,11 @@ export const SERVER_EVENTS = [
   'Survey sent',
   'Survey refused',
   'Survey failed',
+  // The public MCP server (server/routes/mcp.ts); detail is the assistant
+  // (chatgpt, claude, other). A connection, and a filled-in form link with the
+  // poem settings and the coarse form use. Never the name or the fun facts.
+  'MCP connect',
+  'MCP tool',
 ] as const;
 
 export const CLIENT_EVENTS = [

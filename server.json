@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sintgpt/sintgpt",
+  "title": "SintGPT",
+  "description": "Personal Sinterklaas poems that really rhyme, in Dutch or English. The first poem is free.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sintgpt.com/ai-assistent",
+  "icons": [
+    {
+      "src": "https://sintgpt.com/favicon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sintgpt.com/mcp"
+    }
+  ]
+}
