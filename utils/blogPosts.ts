@@ -20,6 +20,14 @@ export interface BlogPostSummary {
 
 export const BLOG_POSTS: BlogPostSummary[] = [
   {
+    slug: 'sinterklaasgedicht-chatgpt-claude',
+    title: 'Sinterklaasgedicht met ChatGPT of Claude: SintGPT in je AI-assistent',
+    description: 'Voeg SintGPT toe aan ChatGPT of Claude, vertel voor wie het gedicht is, en laat de Sint het in ongeveer een minuut schrijven.',
+    published: '2026-12-01',
+    readMinutes: 4,
+    related: ['hoe-schrijf-je-het-perfecte-sinterklaasgedicht', 'sinterklaasgedicht-stijlen', 'sinterklaasgedicht-last-minute'],
+  },
+  {
     slug: 'sinterklaasgedicht-bij-cadeau',
     title: 'Sinterklaasgedicht bij een cadeau: zo hint je zonder het te verklappen',
     description: 'Hints en rijmende voorbeelden voor een sinterklaasgedicht bij een chocoladeletter, geld of een cadeaubon, sokken, een boek of sportspullen.',
@@ -33,7 +41,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     description: 'Pakjesavond en nog geen gedicht? Met een invulsjabloon en rijmwoorden die altijd werken schrijf je in tien minuten een persoonlijk rijm.',
     published: '2026-11-16',
     readMinutes: 6,
-    related: ['kort-sinterklaasgedicht', 'sinterklaasgedicht-bij-cadeau', 'rijmwoorden-sinterklaas'],
+    related: ['kort-sinterklaasgedicht', 'sinterklaasgedicht-bij-cadeau', 'sinterklaasgedicht-chatgpt-claude'],
   },
   {
     slug: 'sinterklaasgedicht-papa-mama',
@@ -211,7 +219,7 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     published: '2025-11-17',
     modified: '2026-11-12',
     readMinutes: 8,
-    related: ['sinterklaasgedicht-beginnen-en-afsluiten', 'rijm-en-ritme-sinterklaasgedicht', 'sinterklaasgedicht-last-minute'],
+    related: ['sinterklaasgedicht-beginnen-en-afsluiten', 'rijm-en-ritme-sinterklaasgedicht', 'sinterklaasgedicht-chatgpt-claude'],
   },
   {
     slug: 'grappige-sinterklaasgedichten-tips',
@@ -265,6 +273,7 @@ export const BLOG_CHAPTERS: BlogChapter[] = [
       'rijm-en-ritme-sinterklaasgedicht',
       'kort-sinterklaasgedicht',
       'sinterklaasgedicht-last-minute',
+      'sinterklaasgedicht-chatgpt-claude',
       'sinterklaasgedicht-in-het-engels',
     ],
   },

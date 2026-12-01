@@ -84,6 +84,12 @@ export const OG_IMAGES: OgImageSpec[] = [
     subtitle: 'Hint naar het pakje zonder het te verklappen',
   },
   {
+    name: 'blog-sinterklaasgedicht-chatgpt-claude',
+    kind: 'article',
+    title: 'Sinterklaasgedicht met ChatGPT of Claude',
+    subtitle: 'SintGPT toevoegen aan je AI-assistent',
+  },
+  {
     name: 'blog-sinterklaasgedicht-last-minute',
     kind: 'article',
     title: 'Sinterklaasgedicht last minute',

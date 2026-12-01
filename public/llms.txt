@@ -45,6 +45,7 @@ Wat de site actueel aanbiedt, staat in het betaalvenster en in de voorwaarden. B
 - [Ouderwets sinterklaasgedicht](https://sintgpt.com/blog/ouderwets-sinterklaasgedicht): deftige taal, een woordenlijst en voorbeelden
 - [Pikant sinterklaasgedicht](https://sintgpt.com/blog/pikant-sinterklaasgedicht): dubbelzinnig en nooit expliciet, en voor wie het past
 - [Sinterklaasgedicht bij een cadeau](https://sintgpt.com/blog/sinterklaasgedicht-bij-cadeau): hint naar het cadeau zonder het te verklappen, met voorbeelden voor een chocoladeletter, geld, sokken, een boek en sportspullen
+- [Sinterklaasgedicht met ChatGPT of Claude](https://sintgpt.com/blog/sinterklaasgedicht-chatgpt-claude): SintGPT toevoegen als MCP-server en zo een gedicht aanvragen in je AI-assistent
 - [Sinterklaasgedicht last minute](https://sintgpt.com/blog/sinterklaasgedicht-last-minute): in tien minuten een gedicht, met een invulsjabloon en rijmwoorden die altijd werken
 - [Sinterklaasgedicht voor papa of mama](https://sintgpt.com/blog/sinterklaasgedicht-papa-mama): voor kinderen, tieners en volwassenen, met voorbeelden
 - [Sinterklaasgedicht voor de juf of meester](https://sintgpt.com/blog/sinterklaasgedicht-juf-meester): een vriendelijke toon voor de klas, bij een klassencadeau of surprise

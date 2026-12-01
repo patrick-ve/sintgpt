@@ -59,4 +59,4 @@ The page `/ai-assistent` (`pages/ai-assistent.vue`, texts in `assistant` in the 
 - ChatGPT: Plugins > + > "Add custom MCP server", "No authentication", "Create as a plugin". Full custom MCP only on Business, Enterprise and Edu; Pro only read/fetch. ChatGPT respects `readOnlyHint`.
 - Claude Code: `claude mcp add --transport http sintgpt https://sintgpt.com/mcp`.
 
-Change the page when these menus or plans change.
+Change the page, and the blog post `/blog/sinterklaasgedicht-chatgpt-claude` (same steps, written by hand), when these menus or plans change.
