@@ -62,6 +62,7 @@ bash scripts/smoke-test.sh
 
 - When DNS fails locally, use `SMOKE_IP=104.21.83.254 bash scripts/smoke-test.sh`.
 - The smoke test is read-only: it writes no analytics events, poems or links.
+- When the deploy changed pages, links or the sitemap, also run `node scripts/link-check.mjs` (about 30 s, read-only). It must end with "No problems"; report each line it prints. Right after a deploy, a failure can be the rollout: run it again before you report it.
 - Also check what this deploy changed, with `curl` or a browser. For example: new text on a page, a new file, a fixed bug.
 - In a browser, mock `**/api/poem/generate` and `**/api/events` (Playwright `page.route`), so the check costs no AI Gateway call and adds no analytics data.
 
