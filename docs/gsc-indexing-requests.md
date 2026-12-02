@@ -119,12 +119,13 @@ How these links are made: OpenSEO `inspect_urls` (no credits) returns
 owner's Google account, and drop the `utm_*` part. A link with the page address
 in `id=` gives a 404: the `id` is Google's own.
 
-- [ ] [sinterklaasgedicht-beginnen-en-afsluiten](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=JLQSp8gvDuU707T4E3kVRg)
-- [ ] [rijm-en-ritme-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=uXgHufWe-kJPkd9qFrlNaw)
-- [ ] [sinterklaasgedicht-voor-kinderen](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=HL6ZN8Rxf5P8syBJu6VgTg)
-- [ ] [sinterklaasgedicht-opa-oma](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=nCnmXb2OP3JzJTKDuFEmVQ)
-- [ ] [kort-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=L4lCTFmpEQac95tl6FTxgg)
-- [ ] [home](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=uqcPegLEm659oEFRmVCjoQ)
-- [ ] [sinterklaasgedicht-in-het-engels](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=9RBeohQYF4nV6aOqMp9VWw)
-- [ ] [hoe-schrijf-je-het-perfecte-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=1XlFx0cPIIlvLPFMntrRDA)
+- [x] [sinterklaasgedicht-beginnen-en-afsluiten](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=JLQSp8gvDuU707T4E3kVRg)
+- [x] [rijm-en-ritme-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=uXgHufWe-kJPkd9qFrlNaw)
+- [x] [sinterklaasgedicht-voor-kinderen](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=HL6ZN8Rxf5P8syBJu6VgTg)
+- [x] [sinterklaasgedicht-opa-oma](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=nCnmXb2OP3JzJTKDuFEmVQ)
+- [x] [kort-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=L4lCTFmpEQac95tl6FTxgg)
+- [x] [home](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=uqcPegLEm659oEFRmVCjoQ)
+- [x] [sinterklaasgedicht-in-het-engels](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=9RBeohQYF4nV6aOqMp9VWw)
+- [x] [hoe-schrijf-je-het-perfecte-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=1XlFx0cPIIlvLPFMntrRDA)
+- All 8 requested by the owner on 2 Dec 2026.
 - Already indexed on 2 Dec, 01:00 (no request needed): `/blog/sinterklaasgedicht-chatgpt-claude`, `/ai-assistent`.
