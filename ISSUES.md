@@ -779,8 +779,10 @@ Owner steps:
 - **Built:** `components/OutageNotice.vue` above the poem form, set without a deploy
   with the Worker secret `NUXT_PUBLIC_OUTAGE_NOTICE` (`2026-12-02 20:00-21:00 until 2026-12-03`,
   `utils/outageNotice.ts`), closable, links to `/contact`. Reuse it for a next outage.
+- **Credit alert:** `server/utils/gatewayCredit.ts` in the alert cron, below $20 (`NUXT_GATEWAY_CREDIT_ALERT`)
+  hourly, below $5 every 10 minutes. Balance on 2 Dec at 22:45: $13.37.
 - **Open:** a fallback model when the poem model fails before the first word (AI Gateway
-  model list); an alert on low gateway credit; the owner contacts the two buyers.
+  model list); the owner contacts the two buyers.
 
 ## Findings
 
