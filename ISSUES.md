@@ -9,8 +9,8 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 2 December 2026. Live version: `eb129d3f-d9a5-436d-ac64-fe5f2f73efa4` (internal links from Search
-Console data, commit `d0deddb`; see `seo/internal-links-report.md`).
+Last updated: 2 December 2026. Live version: `34ac90d3-7fc9-4ee6-a201-a52bfa207495` (sitemap lastmod fix and link checker,
+commit `663db0c`; internal links from `d0deddb`, see `seo/internal-links-report.md`).
 
 ## Priorities
 
