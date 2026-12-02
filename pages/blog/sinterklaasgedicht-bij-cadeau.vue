@@ -158,7 +158,7 @@
 
     <h2 id="wat-doe-je-als-het-cadeau-geheim-moet-blijven" class="text-3xl font-bold mt-8 mb-4">Wat doe je als het cadeau geheim moet blijven?</h2>
     <p class="leading-relaxed mb-4">
-      Soms wil je in het sinterklaasgedicht bewust helemaal niets verklappen over het pakje. Dat is een slimme keuze wanneer de verrassing groot moet blijven, of wanneer het cadeau onderdeel is van een ingewikkelde surprise. In dat geval verleg je het zwaartepunt van het gedicht volledig naar de persoon voor wie het bestemd is.
+      Soms wil je in het sinterklaasgedicht bewust helemaal niets verklappen over het pakje. Dat is een slimme keuze wanneer de verrassing groot moet blijven, of wanneer het cadeau onderdeel is van een ingewikkelde surprise (ideeën staan bij <NuxtLink to="/blog/surprise-maken-ideeen" class="text-red-700 underline underline-offset-2 hover:text-red-900">surprise maken voor pakjesavond</NuxtLink>). In dat geval verleg je het zwaartepunt van het gedicht volledig naar de persoon voor wie het bestemd is.
     </p>
     <ol class="list-decimal pl-6 text-gray-800 space-y-2 mb-4 marker:text-red-600">
       <li>Kies twee of drie opvallende gebeurtenissen van het afgelopen jaar. Denk aan een verhuizing, een nieuwe baan, een vakantieavontuur of een grappige blunder.</li>
@@ -166,7 +166,7 @@
       <li>Sluit af met een mysterieuze hint. Geef aan dat Sinterklaas goed heeft nagedacht over het cadeau, maar dat de ontvanger het papier zelf moet openscheuren om het te zien.</li>
     </ol>
     <p class="leading-relaxed mb-4">
-      Wil je meer voorbeelden zien van gedichten die draaien om iemands karakter en belevenissen? Bekijk dan onze pagina met <NuxtLink to="/voorbeelden" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeeldgedichten</NuxtLink> in verschillende stijlen. Wil je het hele gedicht stap voor stap opbouwen, lees dan hoe je <NuxtLink to="/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">een sinterklaasgedicht schrijft</NuxtLink>.
+      Wil je meer voorbeelden zien van gedichten die draaien om iemands karakter en belevenissen? Bekijk dan onze pagina met <NuxtLink to="/voorbeelden" class="text-red-700 underline underline-offset-2 hover:text-red-900">complete voorbeeldgedichten</NuxtLink> in verschillende stijlen. Wil je het hele gedicht stap voor stap opbouwen, lees dan hoe je <NuxtLink to="/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">een sinterklaasgedicht schrijft</NuxtLink>.
     </p>
 
     <div class="bg-red-50 border-2 border-red-600 rounded-xl p-8 my-8 text-center shadow-lg">

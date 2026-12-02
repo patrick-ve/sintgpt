@@ -36,7 +36,7 @@
     </p>
     <div class="bg-[#fff3c9] p-6 rounded-lg my-6 border border-[#F4CD60]">
       <h3 class="text-xl font-bold text-red-900 mb-3 font-display">Budget en cadeaurichtlijnen</h3>
-      <p class="text-red-800">Spreek vooraf een vast maximumbedrag af, bijvoorbeeld 5 tot 10 euro. Dat houdt meedoen toegankelijk voor iedereen, van stagiair tot leidinggevende. Spreek ook af of een surprise verplicht is of dat een gedicht met cadeau genoeg is.</p>
+      <p class="text-red-800">Spreek vooraf een vast maximumbedrag af, bijvoorbeeld 5 tot 10 euro. Dat houdt meedoen toegankelijk voor iedereen, van stagiair tot leidinggevende. Spreek ook af of een surprise verplicht is of dat een gedicht met cadeau genoeg is. Kiezen jullie voor surprises, dan helpen deze <NuxtLink to="/blog/surprise-maken-ideeen" class="text-red-700 underline underline-offset-2 hover:text-red-900">ideeën om een surprise te maken</NuxtLink>.</p>
     </div>
 
     <h2 id="welke-onderwerpen-passen-in-een-gedicht-voor-een-collega" class="text-3xl font-bold mt-8 mb-4">Welke onderwerpen passen in een gedicht voor een collega?</h2>

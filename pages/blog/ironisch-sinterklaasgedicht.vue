@@ -90,7 +90,7 @@
       <li>Mensen met gezonde zelfspot: wie om zichzelf kan lachen, vindt een lofzang op de eigen gewoontes juist leuk.</li>
     </ul>
     <p class="leading-relaxed mb-4">
-      Voor jonge kinderen werkt deze stijl bijna nooit. Ze nemen taal vaak letterlijk en begrijpen niet waarom de Sint hen prijst voor iets wat eigenlijk niet mag. Voor hen is een traditioneel <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor kinderen</NuxtLink> een betere keuze. Pas ook op bij mensen die je nog niet goed kent. Zij kunnen denken dat je het meent.
+      Voor jonge kinderen werkt deze stijl bijna nooit. Ze nemen taal vaak letterlijk en begrijpen niet waarom de Sint hen prijst voor iets wat eigenlijk niet mag. Voor hen is een traditioneel <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht op kindhoogte</NuxtLink> een betere keuze. Pas ook op bij mensen die je nog niet goed kent. Zij kunnen denken dat je het meent.
     </p>
 
     <h2 id="veelgemaakte-valkuilen-bij-ironie-op-pakjesavond" class="text-3xl font-bold mt-8 mb-4">Veelgemaakte valkuilen bij ironie op pakjesavond</h2>

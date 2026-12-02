@@ -62,7 +62,9 @@ const poemHistory = usePoemHistory();
 const { track } = useAnalytics();
 
 // Three posts linked under the FAQ, so the home page passes links to the blog.
-const tipPosts = ['rijm-en-ritme-sinterklaasgedicht', 'grappige-sinterklaasgedichten-tips', 'lootjes-trekken-tips']
+// Pick posts that rank just below page 1 (Search Console, 2 Dec 2026: positions
+// 14 to 23), not posts that already have many links.
+const tipPosts = ['hoe-schrijf-je-het-perfecte-sinterklaasgedicht', 'rijmwoorden-sinterklaas', 'surprise-maken-ideeen']
   .map(slug => findBlogPost(slug)!);
 const historyEntries = poemHistory.entries;
 const route = useRoute();
@@ -2557,6 +2559,11 @@ useHead({
               <p class="text-gray-700 leading-relaxed">
                 {{ faq.answer }}
               </p>
+              <NuxtLink
+                v-if="faq.link"
+                :to="faq.link.to"
+                class="inline-flex items-center min-h-11 mt-2 font-bold text-[#8b1538] underline decoration-[#d4a853] underline-offset-4"
+              >{{ faq.link.label }} →</NuxtLink>
             </div>
           </details>
         </div>

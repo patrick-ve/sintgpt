@@ -1035,7 +1035,15 @@ describe('SEO', () => {
 
   it('links the home page to blog posts', async () => {
     const html = await (await fetch('/')).text();
-    expect(html).toContain('href="/blog/rijm-en-ritme-sinterklaasgedicht"');
+    expect(html).toContain('href="/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht"');
+    expect(html).toContain('href="/blog/sinterklaasgedicht-chatgpt-claude"');
+  });
+
+  it('links the first example of each style to the post about that style', async () => {
+    const html = await (await fetch('/voorbeelden')).text();
+    for (const slug of ['grappige-sinterklaasgedichten-tips', 'klassiek-sinterklaasgedicht', 'ironisch-sinterklaasgedicht', 'ouderwets-sinterklaasgedicht', 'pikant-sinterklaasgedicht', 'roast-sinterklaasgedicht-zonder-te-kwetsen']) {
+      expect(html.match(new RegExp(`href="/blog/${slug}"`, 'g'))).toHaveLength(1);
+    }
   });
 
   it.each([

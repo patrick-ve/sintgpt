@@ -148,7 +148,7 @@
       <li>Kijk af en toe op van het papier. Zoek oogcontact met de ontvanger, vooral bij de grap.</li>
     </ol>
     <p class="leading-relaxed mb-4">
-      Loop je toch vast, of heb je bijna geen tijd meer? Op SintGPT vul je de naam, het cadeau en een paar weetjes in, en in ongeveer een minuut staat er een persoonlijk sinterklaasgedicht. Je eerste gedicht is gratis.
+      Loop je toch vast, of heb je bijna geen tijd meer? Op SintGPT vul je de naam, het cadeau en een paar weetjes in, en in ongeveer een minuut staat er een persoonlijk sinterklaasgedicht. Je eerste gedicht is gratis. Gebruik je al een AI-assistent? Dan kun je het <NuxtLink to="/blog/sinterklaasgedicht-chatgpt-claude" class="text-red-700 underline underline-offset-2 hover:text-red-900">gedicht ook in je AI-assistent aanvragen</NuxtLink>.
     </p>
 
     <div class="bg-red-50 border-2 border-red-600 rounded-xl p-8 my-8 text-center shadow-lg">

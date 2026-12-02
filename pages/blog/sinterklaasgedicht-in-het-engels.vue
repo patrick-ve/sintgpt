@@ -27,7 +27,7 @@
       Kies Engels als er iemand meeluistert die geen Nederlands verstaat. Denk aan een studentenhuis met buitenlandse studenten, een vriendengroep met expats of een familie met een buitenlandse partner. Ook op veel werkplekken is de voertaal Engels. Met een <strong>sinterklaasgedicht in het Engels</strong> kan iedereen meedoen.
     </p>
     <p class="leading-relaxed mb-4">
-      Een gedicht in een taal die je niet verstaat, is een lange zit. Met een Engels of tweetalig gedicht snapt iedereen de grapjes en anekdotes. Zeker bij een <NuxtLink to="/blog/sinterklaas-op-het-werk" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor een collega</NuxtLink> zorgt Engels ervoor dat niemand buiten de grap valt.
+      Een gedicht in een taal die je niet verstaat, is een lange zit. Met een Engels of tweetalig gedicht snapt iedereen de grapjes en anekdotes. Zeker bij een <NuxtLink to="/blog/sinterklaas-op-het-werk" class="text-red-700 underline underline-offset-2 hover:text-red-900">gedicht voor een collega op kantoor</NuxtLink> zorgt Engels ervoor dat niemand buiten de grap valt.
     </p>
 
     <h2 id="sinterklaas-uitleggen-aan-internationale-gasten-in-het-gedicht" class="text-3xl font-bold mt-8 mb-4">Sinterklaas uitleggen aan internationale gasten in het gedicht</h2>
@@ -51,7 +51,7 @@
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Let op volrijm en uitspraak</h3>
     <p class="leading-relaxed mb-4">
-      Woorden die er op papier hetzelfde uitzien, klinken in het Engels soms anders (zoals rough en through). Controleer dat de klank vanaf de laatste beklemtoonde klinker gelijk is. Kies een helder <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>, zoals AABB of ABAB. Dat leest tijdens pakjesavond het makkelijkst voor. Twijfel je over de uitspraak, dan kun je ook <NuxtLink to="/" data-cta="blog:sinterklaasgedicht-in-het-engels:tekst" class="text-red-700 underline underline-offset-2 hover:text-red-900">een Engels sinterklaasgedicht laten schrijven</NuxtLink>.
+      Woorden die er op papier hetzelfde uitzien, klinken in het Engels soms anders (zoals rough en through). Controleer dat de klank vanaf de laatste beklemtoonde klinker gelijk is. Kies een helder <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je Engelse gedicht</NuxtLink>, zoals AABB of ABAB. Dat leest tijdens pakjesavond het makkelijkst voor. Twijfel je over de uitspraak, dan kun je ook <NuxtLink to="/" data-cta="blog:sinterklaasgedicht-in-het-engels:tekst" class="text-red-700 underline underline-offset-2 hover:text-red-900">een Engels sinterklaasgedicht laten schrijven</NuxtLink>.
     </p>
     <div class="bg-[#fff3c9] p-6 rounded-lg my-6 border border-[#F4CD60]">
       <h3 class="text-xl font-bold text-red-900 mb-3 font-display">Kies voor gangbare woorden</h3>
@@ -94,7 +94,7 @@
     </div>
 
     <p class="leading-relaxed mb-4">
-      Een heel Engels gedicht, voor een hardloopster met een marathon in april, staat bij de <NuxtLink to="/voorbeelden#emma" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeeldgedichten</NuxtLink>. Daar zie je ook wat de Sint over haar wist.
+      Een heel Engels gedicht, voor een hardloopster met een marathon in april, staat bij de <NuxtLink to="/voorbeelden#emma" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeeldgedichten van de Sint</NuxtLink>. Daar zie je ook wat de Sint over haar wist.
     </p>
 
     <h2 id="een-tweetalig-sinterklaasgedicht-schrijven" class="text-3xl font-bold mt-8 mb-4">Een tweetalig sinterklaasgedicht schrijven</h2>

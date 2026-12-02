@@ -65,7 +65,7 @@
       <li>Print het gedicht in een groot lettertype: geef na het voorlezen het blaadje aan opa of oma. Dan kunnen ze het gedicht zelf rustig nalezen.</li>
     </ul>
     <p class="leading-relaxed mb-4">
-      Wil je dat je gedicht soepel loopt, zonder haperingen? Lees dan meer over het juiste <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>.
+      Wil je dat je gedicht soepel loopt, zonder haperingen? Lees dan meer over het juiste <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema en de klemtonen</NuxtLink>.
     </p>
 
     <h2 id="drie-voorbeeldgedichten-voor-opa-en-oma" class="text-3xl font-bold mt-8 mb-4">Drie voorbeeldgedichten voor opa en oma</h2>

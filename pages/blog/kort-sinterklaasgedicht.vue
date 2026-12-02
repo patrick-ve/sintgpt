@@ -68,7 +68,7 @@
     </p>
     <ul class="list-disc pl-6 text-gray-800 space-y-2 mb-4 marker:text-red-600">
       <li>Halfrijm: woorden die bijna rijmen, zoals lopen en koken. Gebruik altijd zuiver volrijm waarbij de klank vanaf de beklemtoonde klinker exact gelijk is.</li>
-      <li>Geforceerde zinsbouw: woorden in een onnatuurlijke volgorde zetten puur om het rijmwoord achteraan te krijgen.</li>
+      <li>Geforceerde zinsbouw: woorden in een onnatuurlijke volgorde zetten puur om het rijmwoord achteraan te krijgen. Een passend rijm vind je sneller in de <NuxtLink to="/blog/rijmwoorden-sinterklaas" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmwoorden per onderwerp</NuxtLink>.</li>
       <li>Ongelijk ritme: regels die veel langer of korter zijn dan de rest. Het voorlezen klinkt dan stroef.</li>
       <li>Een te algemene inhoud: een gedicht dat op iedereen van toepassing kan zijn, voelt afstandelijk.</li>
     </ul>
@@ -153,6 +153,9 @@
         en geniet van het feest en het geluid!
       </p>
     </div>
+    <p class="leading-relaxed mb-4">
+      Mag het voor opa en oma wat langer en persoonlijker? Bij het <NuxtLink to="/blog/sinterklaasgedicht-opa-oma" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor je grootouders</NuxtLink> staan drie voorbeelden met verhalen van vroeger.
+    </p>
 
     <h2 id="tips-voor-het-voordragen-tijdens-pakjesavond" class="text-3xl font-bold mt-8 mb-4">Tips voor het voordragen tijdens pakjesavond</h2>
     <p class="leading-relaxed mb-4">

@@ -89,7 +89,7 @@
 
     <h2 id="surprise-en-gedicht-laten-samenwerken" class="text-3xl font-bold mt-8 mb-4">Surprise en gedicht laten samenwerken</h2>
     <p class="leading-relaxed mb-4">
-      Surprise en gedicht werken het best als ze over hetzelfde gaan. In een <NuxtLink to="/blog/grappige-sinterklaasgedichten-tips" class="text-red-700 underline underline-offset-2 hover:text-red-900">grappig sinterklaasgedicht</NuxtLink> leg je uit waarom de surprise deze vorm heeft gekregen. Je kunt in het gedicht ook hints geven over de plek waar het cadeau zit.
+      Surprise en gedicht werken het best als ze over hetzelfde gaan. In een <NuxtLink to="/blog/grappige-sinterklaasgedichten-tips" class="text-red-700 underline underline-offset-2 hover:text-red-900">grappig gedicht bij je surprise</NuxtLink> leg je uit waarom de surprise deze vorm heeft gekregen. Je kunt in het gedicht ook hints geven over de plek waar het cadeau zit.
     </p>
     <div class="bg-red-50 border-l-4 border-red-600 p-6 my-6 rounded-r-lg">
       <p class="font-bold text-red-900 mb-2">Voorbeeldgedicht bij een sleutelbos</p>

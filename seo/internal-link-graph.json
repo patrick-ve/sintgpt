@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T21:11:57.537Z",
+  "generatedAt": "2026-12-02T12:37:41.871Z",
   "orphanMoneyPages": [],
   "pages": [
     {
@@ -8,16 +8,6 @@
       "contextualInbound": 0,
       "linkedFrom": [],
       "inNavOrFooter": false,
-      "money": false
-    },
-    {
-      "route": "/blog",
-      "file": "pages/blog/index.vue",
-      "contextualInbound": 1,
-      "linkedFrom": [
-        "/"
-      ],
-      "inNavOrFooter": true,
       "money": false
     },
     {
@@ -51,6 +41,16 @@
       "money": false
     },
     {
+      "route": "/blog/sinterklaasgedicht-chatgpt-claude",
+      "file": "pages/blog/sinterklaasgedicht-chatgpt-claude.vue",
+      "contextualInbound": 1,
+      "linkedFrom": [
+        "/blog/sinterklaasgedicht-last-minute"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
       "route": "/contact",
       "file": "pages/contact.vue",
       "contextualInbound": 1,
@@ -61,23 +61,44 @@
       "money": false
     },
     {
+      "route": "/vragen",
+      "file": "pages/vragen.vue",
+      "contextualInbound": 1,
+      "linkedFrom": [
+        "/"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
+      "route": "/ai-assistent",
+      "file": "pages/ai-assistent.vue",
+      "contextualInbound": 2,
+      "linkedFrom": [
+        "/",
+        "/blog/sinterklaasgedicht-chatgpt-claude"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
+      "route": "/blog",
+      "file": "pages/blog/index.vue",
+      "contextualInbound": 2,
+      "linkedFrom": [
+        "/",
+        "/sinterklaas-poem"
+      ],
+      "inNavOrFooter": true,
+      "money": false
+    },
+    {
       "route": "/blog/klassiek-sinterklaasgedicht",
       "file": "pages/blog/klassiek-sinterklaasgedicht.vue",
       "contextualInbound": 2,
       "linkedFrom": [
         "/blog/ouderwets-sinterklaasgedicht",
         "/blog/sinterklaasgedicht-stijlen"
-      ],
-      "inNavOrFooter": false,
-      "money": false
-    },
-    {
-      "route": "/blog/kort-sinterklaasgedicht",
-      "file": "pages/blog/kort-sinterklaasgedicht.vue",
-      "contextualInbound": 2,
-      "linkedFrom": [
-        "/blog/sinterklaasgedicht-last-minute",
-        "/blog/sinterklaasgedicht-voor-kinderen"
       ],
       "inNavOrFooter": false,
       "money": false
@@ -94,12 +115,12 @@
       "money": false
     },
     {
-      "route": "/blog/sinterklaasgedicht-in-het-engels",
-      "file": "pages/blog/sinterklaasgedicht-in-het-engels.vue",
+      "route": "/blog/sinterklaasgedicht-bij-cadeau",
+      "file": "pages/blog/sinterklaasgedicht-bij-cadeau.vue",
       "contextualInbound": 2,
       "linkedFrom": [
-        "/blog/sinterklaas-op-het-werk",
-        "/blog/sinterklaas-tradities"
+        "/blog/sinterklaasgedicht-last-minute",
+        "/blog/surprise-maken-ideeen"
       ],
       "inNavOrFooter": false,
       "money": false
@@ -127,17 +148,6 @@
       "money": false
     },
     {
-      "route": "/blog/sinterklaasgedicht-papa-mama",
-      "file": "pages/blog/sinterklaasgedicht-papa-mama.vue",
-      "contextualInbound": 2,
-      "linkedFrom": [
-        "/blog/sinterklaasgedicht-opa-oma",
-        "/blog/sinterklaasgedicht-partner"
-      ],
-      "inNavOrFooter": false,
-      "money": false
-    },
-    {
       "route": "/blog/sinterklaasgedicht-partner",
       "file": "pages/blog/sinterklaasgedicht-partner.vue",
       "contextualInbound": 2,
@@ -149,12 +159,12 @@
       "money": false
     },
     {
-      "route": "/blog/surprise-maken-ideeen",
-      "file": "pages/blog/surprise-maken-ideeen.vue",
+      "route": "/sinterklaas-poem",
+      "file": "pages/sinterklaas-poem.vue",
       "contextualInbound": 2,
       "linkedFrom": [
-        "/blog/lootjes-trekken-tips",
-        "/blog/sinterklaas-tradities"
+        "/",
+        "/blog/sinterklaasgedicht-in-het-engels"
       ],
       "inNavOrFooter": false,
       "money": false
@@ -165,7 +175,7 @@
       "contextualInbound": 2,
       "linkedFrom": [
         "/",
-        "/blog"
+        "/sinterklaas-poem"
       ],
       "inNavOrFooter": true,
       "money": false
@@ -183,18 +193,6 @@
       "money": false
     },
     {
-      "route": "/blog/rijmwoorden-sinterklaas",
-      "file": "pages/blog/rijmwoorden-sinterklaas.vue",
-      "contextualInbound": 3,
-      "linkedFrom": [
-        "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
-        "/blog/rijm-en-ritme-sinterklaasgedicht",
-        "/blog/sinterklaasgedicht-last-minute"
-      ],
-      "inNavOrFooter": false,
-      "money": false
-    },
-    {
       "route": "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
       "file": "pages/blog/sinterklaasgedicht-beginnen-en-afsluiten.vue",
       "contextualInbound": 3,
@@ -207,39 +205,52 @@
       "money": false
     },
     {
-      "route": "/blog/sinterklaasgedicht-opa-oma",
-      "file": "pages/blog/sinterklaasgedicht-opa-oma.vue",
+      "route": "/blog/sinterklaasgedicht-papa-mama",
+      "file": "pages/blog/sinterklaasgedicht-papa-mama.vue",
       "contextualInbound": 3,
       "linkedFrom": [
-        "/blog/klassiek-sinterklaasgedicht",
-        "/blog/ouderwets-sinterklaasgedicht",
-        "/blog/sinterklaasgedicht-papa-mama"
+        "/blog/rijmwoorden-sinterklaas",
+        "/blog/sinterklaasgedicht-opa-oma",
+        "/blog/sinterklaasgedicht-partner"
       ],
       "inNavOrFooter": false,
       "money": false
     },
     {
-      "route": "/privacy",
-      "file": "pages/privacy.vue",
-      "contextualInbound": 3,
+      "route": "/blog/kort-sinterklaasgedicht",
+      "file": "pages/blog/kort-sinterklaasgedicht.vue",
+      "contextualInbound": 4,
       "linkedFrom": [
-        "/",
-        "/blog",
-        "/contact"
+        "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
+        "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-last-minute",
+        "/blog/sinterklaasgedicht-voor-kinderen"
       ],
-      "inNavOrFooter": true,
+      "inNavOrFooter": false,
       "money": false
     },
     {
-      "route": "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
-      "file": "pages/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht.vue",
-      "contextualInbound": 5,
+      "route": "/blog/sinterklaasgedicht-in-het-engels",
+      "file": "pages/blog/sinterklaasgedicht-in-het-engels.vue",
+      "contextualInbound": 4,
+      "linkedFrom": [
+        "/blog/sinterklaas-op-het-werk",
+        "/blog/sinterklaas-tradities",
+        "/blog/sinterklaasgedicht-chatgpt-claude",
+        "/sinterklaas-poem"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
+      "route": "/blog/surprise-maken-ideeen",
+      "file": "pages/blog/surprise-maken-ideeen.vue",
+      "contextualInbound": 4,
       "linkedFrom": [
         "/blog/lootjes-trekken-tips",
-        "/blog/rijmwoorden-sinterklaas",
-        "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
-        "/blog/sinterklaasgedicht-opa-oma",
-        "/blog/sinterklaasgedicht-partner"
+        "/blog/sinterklaas-op-het-werk",
+        "/blog/sinterklaas-tradities",
+        "/blog/sinterklaasgedicht-bij-cadeau"
       ],
       "inNavOrFooter": false,
       "money": false
@@ -288,16 +299,31 @@
       "money": false
     },
     {
-      "route": "/blog/sinterklaasgedicht-stijlen",
-      "file": "pages/blog/sinterklaasgedicht-stijlen.vue",
+      "route": "/blog/rijmwoorden-sinterklaas",
+      "file": "pages/blog/rijmwoorden-sinterklaas.vue",
       "contextualInbound": 6,
       "linkedFrom": [
         "/blog/grappige-sinterklaasgedichten-tips",
         "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
-        "/blog/ironisch-sinterklaasgedicht",
+        "/blog/kort-sinterklaasgedicht",
+        "/blog/rijm-en-ritme-sinterklaasgedicht",
+        "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-last-minute"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
+      "route": "/blog/sinterklaasgedicht-opa-oma",
+      "file": "pages/blog/sinterklaasgedicht-opa-oma.vue",
+      "contextualInbound": 6,
+      "linkedFrom": [
+        "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
         "/blog/klassiek-sinterklaasgedicht",
+        "/blog/kort-sinterklaasgedicht",
         "/blog/ouderwets-sinterklaasgedicht",
-        "/blog/pikant-sinterklaasgedicht"
+        "/blog/rijmwoorden-sinterklaas",
+        "/blog/sinterklaasgedicht-papa-mama"
       ],
       "inNavOrFooter": false,
       "money": false
@@ -318,12 +344,58 @@
       "money": false
     },
     {
+      "route": "/privacy",
+      "file": "pages/privacy.vue",
+      "contextualInbound": 6,
+      "linkedFrom": [
+        "/",
+        "/ai-assistent",
+        "/blog/sinterklaasgedicht-chatgpt-claude",
+        "/contact",
+        "/sinterklaas-poem",
+        "/vragen"
+      ],
+      "inNavOrFooter": true,
+      "money": false
+    },
+    {
+      "route": "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
+      "file": "pages/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht.vue",
+      "contextualInbound": 7,
+      "linkedFrom": [
+        "/blog/lootjes-trekken-tips",
+        "/blog/rijmwoorden-sinterklaas",
+        "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-bij-cadeau",
+        "/blog/sinterklaasgedicht-chatgpt-claude",
+        "/blog/sinterklaasgedicht-opa-oma",
+        "/blog/sinterklaasgedicht-partner"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
+      "route": "/blog/sinterklaasgedicht-stijlen",
+      "file": "pages/blog/sinterklaasgedicht-stijlen.vue",
+      "contextualInbound": 7,
+      "linkedFrom": [
+        "/blog/grappige-sinterklaasgedichten-tips",
+        "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
+        "/blog/ironisch-sinterklaasgedicht",
+        "/blog/klassiek-sinterklaasgedicht",
+        "/blog/ouderwets-sinterklaasgedicht",
+        "/blog/pikant-sinterklaasgedicht",
+        "/blog/sinterklaasgedicht-chatgpt-claude"
+      ],
+      "inNavOrFooter": false,
+      "money": false
+    },
+    {
       "route": "/lootjes",
       "file": "pages/lootjes.vue",
       "contextualInbound": 10,
       "linkedFrom": [
         "/",
-        "/blog",
         "/blog/kort-sinterklaasgedicht",
         "/blog/lootjes-trekken-tips",
         "/blog/sinterklaas-op-het-werk",
@@ -331,7 +403,8 @@
         "/blog/sinterklaasgedicht-in-het-engels",
         "/blog/sinterklaasgedicht-juf-meester",
         "/blog/sinterklaasgedicht-partner",
-        "/blog/surprise-maken-ideeen"
+        "/blog/surprise-maken-ideeen",
+        "/sinterklaas-poem"
       ],
       "inNavOrFooter": true,
       "money": true
@@ -339,7 +412,7 @@
     {
       "route": "/blog/rijm-en-ritme-sinterklaasgedicht",
       "file": "pages/blog/rijm-en-ritme-sinterklaasgedicht.vue",
-      "contextualInbound": 14,
+      "contextualInbound": 15,
       "linkedFrom": [
         "/blog/grappige-sinterklaasgedichten-tips",
         "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
@@ -349,6 +422,7 @@
         "/blog/pikant-sinterklaasgedicht",
         "/blog/rijmwoorden-sinterklaas",
         "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-bij-cadeau",
         "/blog/sinterklaasgedicht-in-het-engels",
         "/blog/sinterklaasgedicht-last-minute",
         "/blog/sinterklaasgedicht-opa-oma",
@@ -362,7 +436,7 @@
     {
       "route": "/voorbeelden",
       "file": "pages/voorbeelden.vue",
-      "contextualInbound": 17,
+      "contextualInbound": 21,
       "linkedFrom": [
         "/",
         "/blog",
@@ -376,11 +450,15 @@
         "/blog/rijmwoorden-sinterklaas",
         "/blog/roast-sinterklaasgedicht-zonder-te-kwetsen",
         "/blog/sinterklaas-tradities",
+        "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-bij-cadeau",
+        "/blog/sinterklaasgedicht-in-het-engels",
         "/blog/sinterklaasgedicht-juf-meester",
         "/blog/sinterklaasgedicht-opa-oma",
         "/blog/sinterklaasgedicht-partner",
         "/blog/sinterklaasgedicht-voor-kinderen",
-        "/lootjes"
+        "/lootjes",
+        "/sinterklaas-poem"
       ],
       "inNavOrFooter": true,
       "money": true
@@ -388,8 +466,9 @@
     {
       "route": "/",
       "file": "pages/index.vue",
-      "contextualInbound": 27,
+      "contextualInbound": 32,
       "linkedFrom": [
+        "/ai-assistent",
         "/blog",
         "/blog/grappige-sinterklaasgedichten-tips",
         "/blog/hoe-schrijf-je-het-perfecte-sinterklaasgedicht",
@@ -405,6 +484,8 @@
         "/blog/sinterklaas-op-het-werk",
         "/blog/sinterklaas-tradities",
         "/blog/sinterklaasgedicht-beginnen-en-afsluiten",
+        "/blog/sinterklaasgedicht-bij-cadeau",
+        "/blog/sinterklaasgedicht-chatgpt-claude",
         "/blog/sinterklaasgedicht-in-het-engels",
         "/blog/sinterklaasgedicht-juf-meester",
         "/blog/sinterklaasgedicht-last-minute",
@@ -416,7 +497,9 @@
         "/blog/surprise-maken-ideeen",
         "/contact",
         "/lootjes",
-        "/voorbeelden"
+        "/sinterklaas-poem",
+        "/voorbeelden",
+        "/vragen"
       ],
       "inNavOrFooter": true,
       "money": true

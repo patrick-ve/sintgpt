@@ -97,7 +97,7 @@
       <li><strong>De stijl</strong>: Grappig, Klassiek, Ironisch, Ouderwets, Pikant of Roast.</li>
       <li><strong>Het cadeau</strong>, en of het gedicht dat mag noemen of er alleen naar mag hinten.</li>
       <li><strong>De lengte</strong> in regels, en het rijmschema.</li>
-      <li><strong>De taal</strong>: Nederlands of Engels.</li>
+      <li><strong>De taal</strong>: Nederlands of Engels. Voor een Engels gedicht helpen de <NuxtLink to="/blog/sinterklaasgedicht-in-het-engels" class="text-red-700 underline underline-offset-2 hover:text-red-900">tips voor een Engelstalig sinterklaasgedicht</NuxtLink>.</li>
       <li><strong>Wie er meeluistert</strong>, bijvoorbeeld de hele familie met jonge kinderen.</li>
     </ul>
     <p class="leading-relaxed mb-4">

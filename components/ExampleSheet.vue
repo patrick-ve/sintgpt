@@ -12,7 +12,18 @@ const props = defineProps<{
   heading: string;
   /** Load the picture at once (the first sheets on the page). */
   eager?: boolean;
+  /** Link to the blog post about the style (the first sheet of each style). */
+  styleTips?: boolean;
 }>();
+
+const STYLE_POSTS: Record<ExamplePoem['request']['style'], string> = {
+  funny: 'grappige-sinterklaasgedichten-tips',
+  classic: 'klassiek-sinterklaasgedicht',
+  ironic: 'ironisch-sinterklaasgedicht',
+  'old-fashioned': 'ouderwets-sinterklaasgedicht',
+  spicy: 'pikant-sinterklaasgedicht',
+  roast: 'roast-sinterklaasgedicht-zonder-te-kwetsen',
+};
 
 const { t } = useI18n();
 const { track } = useAnalytics();
@@ -151,6 +162,11 @@ const onText = (event: Event) => {
       <summary>{{ t('examples.asText') }}</summary>
       <p class="as-text-poem" :lang="lang"><span v-for="(line, index) in lines" :key="index" class="as-text-line">{{ line }}</span></p>
     </details>
+    <NuxtLink
+      v-if="styleTips"
+      :to="`/blog/${STYLE_POSTS[request.style]}`"
+      class="style-tips"
+    >{{ t(`examples.styleTips.${styleKeys[request.style]}`) }} →</NuxtLink>
   </article>
 </template>
 
@@ -368,6 +384,20 @@ const onText = (event: Event) => {
 }
 
 /* The poem as text. */
+.style-tips {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: -0.75rem;
+  color: #5c0f26;
+  text-decoration: underline;
+  text-decoration-color: #d4a853;
+  text-underline-offset: 4px;
+}
+.style-tips:hover {
+  color: #8b1538;
+}
 .as-text summary {
   display: inline-flex;
   align-items: center;

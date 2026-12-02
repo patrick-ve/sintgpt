@@ -55,7 +55,7 @@
       Kies eerst de toon. Een klassiek gedicht is warm en waarderend. Een ironisch gedicht zegt droog het omgekeerde van wat je bedoelt. Kies je een roast, neem de ontvanger dan flink op de hak met herkenbare eigenschappen en sluit warm af. In het <NuxtLink to="/blog/sinterklaasgedicht-stijlen" class="text-red-700 underline underline-offset-2 hover:text-red-900">overzicht van de zes stijlen voor een sinterklaasgedicht</NuxtLink> zie je per stijl een voorbeeld.
     </p>
     <p class="leading-relaxed mb-4">
-      Let ook op wie er meeluistert. Wat je partner grappig vindt, valt bij oma misschien verkeerd.
+      Let ook op wie er meeluistert. Wat je partner grappig vindt, valt bij oma misschien verkeerd. Schrijf je voor je grootouders, lees dan de tips voor een <NuxtLink to="/blog/sinterklaasgedicht-opa-oma" class="text-red-700 underline underline-offset-2 hover:text-red-900">warm gedicht voor opa en oma</NuxtLink>.
     </p>
     <p class="leading-relaxed mb-4">
       Houd het rijmschema simpel. Kies AABB: daarin rijmen steeds twee regels na elkaar, en dat leest vlot voor. Andere vormen staan in de uitleg over een <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>. Met je weetjes en een stijl naar keuze kun je ook <NuxtLink to="/" data-cta="blog:hoe-schrijf-je-het-perfecte-sinterklaasgedicht:tekst" class="text-red-700 underline underline-offset-2 hover:text-red-900">een persoonlijk sinterklaasgedicht laten schrijven</NuxtLink>.
@@ -238,7 +238,7 @@
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Hoe lang moet een sinterklaasgedicht zijn?</h3>
     <p class="leading-relaxed mb-4">
-      Voor kinderen zijn 8 tot 12 regels meestal genoeg, voor volwassenen 12 tot 20. Krijgt iedereen op de avond een gedicht, houd ze dan aan de korte kant.
+      Voor kinderen zijn 8 tot 12 regels meestal genoeg, voor volwassenen 12 tot 20. Krijgt iedereen op de avond een gedicht, houd ze dan aan de korte kant. Voorbeelden vind je bij <NuxtLink to="/blog/kort-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">korte sinterklaasgedichten voor pakjesavond</NuxtLink>.
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Wat schrijf je als je niets grappigs kunt bedenken?</h3>
     <p class="leading-relaxed mb-4">

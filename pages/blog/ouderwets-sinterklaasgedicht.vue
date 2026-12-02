@@ -76,7 +76,7 @@
     <ol class="list-decimal pl-6 text-gray-800 space-y-2 mb-4 marker:text-red-600">
       <li>Doseer de deftige woorden: gebruik er één of twee per vier regels, dan blijft het verhaal vlot lopen.</li>
       <li>Houd de zinsbouw overzichtelijk: vermijd ingewikkelde bijzinnen die de clou verstoppen.</li>
-      <li>Kies voor een strak <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>: bij AABB hoor je het rijm meteen, en dat leest makkelijk voor.</li>
+      <li>Kies voor een strak <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema in oude stijl</NuxtLink>: bij AABB hoor je het rijm meteen, en dat leest makkelijk voor.</li>
       <li>Lees hardop voor tijdens het schrijven: zo merk je direct waar klemtonen botsen of waar een regel stroef loopt.</li>
     </ol>
     <div class="bg-[#fff3c9] p-6 rounded-lg my-6 border border-[#F4CD60]">

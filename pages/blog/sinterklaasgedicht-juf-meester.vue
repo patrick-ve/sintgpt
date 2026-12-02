@@ -142,7 +142,7 @@
       <li>Laat eventueel twee leerlingen de regels om en om voordragen om de spanning te verlagen.</li>
     </ol>
     <p class="leading-relaxed mb-4">
-      Trek je op school lootjes met elkaar? Via <NuxtLink to="/lootjes" class="text-red-700 underline underline-offset-2 hover:text-red-900">lootjes trekken</NuxtLink> verdeel je de namen snel en eerlijk onder de leerlingen zonder accounts. Zoek je meer inspiratie? Bekijk dan de <NuxtLink to="/voorbeelden" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeeldgedichten</NuxtLink> in verschillende stijlen.
+      Trek je op school lootjes met elkaar? Via <NuxtLink to="/lootjes" class="text-red-700 underline underline-offset-2 hover:text-red-900">lootjes trekken voor de klas</NuxtLink> verdeel je de namen snel en eerlijk onder de leerlingen zonder accounts. Zoek je meer inspiratie? Bekijk dan de <NuxtLink to="/voorbeelden" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeeldgedichten voor elke leeftijd</NuxtLink> in verschillende stijlen.
     </p>
 
     <div class="bg-red-50 border-2 border-red-600 rounded-xl p-8 my-8 text-center shadow-lg">

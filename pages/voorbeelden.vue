@@ -4,6 +4,14 @@ import { EXAMPLE_POEMS } from '~/utils/examplePoems';
 
 const { t, locale } = useI18n();
 
+// The first sheet of each style links to the blog post about that style, so
+// this page passes links to the style posts (once per style, not per sheet).
+const firstOfStyle = new Set(
+  EXAMPLE_POEMS.filter((example, index) =>
+    EXAMPLE_POEMS.findIndex(other => other.request.style === example.request.style) === index,
+  ).map(example => example.id),
+);
+
 // Search engines see the Dutch text, like on every other page.
 useSeoMeta({
   title: () => t('examples.seoTitle'),
@@ -89,6 +97,7 @@ useHead({
           :example="example"
           :heading="t(`examples.headings.${example.id}`)"
           :eager="index < 2"
+          :style-tips="firstOfStyle.has(example.id)"
           class="scroll-mt-6"
         />
       </div>

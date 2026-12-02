@@ -21,7 +21,7 @@
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">1. Een kind of tiener schrijft voor papa of mama</h3>
     <p class="leading-relaxed mb-4">
-      Als kind of tiener schrijf je vaak met hulp van de andere ouder. Houd het taalgebruik eenvoudig, helder en herkenbaar. Noem concrete activiteiten die jullie samen ondernemen, zoals bordspellen spelen, pannenkoeken bakken of het gehaast tijdens de ochtendspits naar school. Lees ook onze tips voor een <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor kinderen</NuxtLink> als je samen met jonge dichters aan de slag gaat.
+      Als kind of tiener schrijf je vaak met hulp van de andere ouder. Houd het taalgebruik eenvoudig, helder en herkenbaar. Noem concrete activiteiten die jullie samen ondernemen, zoals bordspellen spelen, pannenkoeken bakken of het gehaast tijdens de ochtendspits naar school. Lees ook onze tips voor een <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">gedicht voor en door kinderen</NuxtLink> als je samen met jonge dichters aan de slag gaat.
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">2. Een volwassen kind schrijft voor een ouder</h3>
     <p class="leading-relaxed mb-4">

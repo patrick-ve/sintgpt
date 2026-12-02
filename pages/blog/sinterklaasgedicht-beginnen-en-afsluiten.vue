@@ -48,7 +48,7 @@
 
     <h2 id="15-rijmende-openingszinnen-voor-je-sinterklaasgedicht" class="text-3xl font-bold mt-8 mb-4">15 rijmende beginzinnen en openingszinnen</h2>
     <p class="leading-relaxed mb-4">
-      Hieronder staan vijftien rijmende openingen van twee regels, per toon. Vervang [naam] door de naam van de ontvanger.
+      Hieronder staan vijftien rijmende openingen van twee regels, per toon. Vervang [naam] door de naam van de ontvanger. Rijmt de naam of het cadeau nergens op? In de lijst met <NuxtLink to="/blog/rijmwoorden-sinterklaas" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmwoorden op Sint, Piet, cadeau en familie</NuxtLink> vind je er meer.
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Klassieke openingszinnen</h3>
     <div class="bg-red-50 border-l-4 border-red-600 p-6 my-6 rounded-r-lg">
@@ -177,6 +177,9 @@
       <li>Een warme wens meegeven: sluit af met een compliment, een bedankje voor het afgelopen jaar of een gezellige groet aan het hele gezelschap.</li>
       <li>De cirkel rondmaken: verwijs in de laatste regels kort terug naar het grapje of het onderwerp waarmee je het gedicht begon.</li>
     </ul>
+    <p class="leading-relaxed mb-4">
+      Schrijf je maar vier of acht regels? Dan bestaat het gedicht bijna alleen uit een begin en een slot. Voorbeelden staan bij de <NuxtLink to="/blog/kort-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">korte gedichten van vier of acht regels</NuxtLink>.
+    </p>
 
     <h2 id="9-rijmende-slotzinnen-voor-de-ontknoping" class="text-3xl font-bold mt-8 mb-4">9 rijmende slotzinnen voor een goede afsluiting</h2>
     <p class="leading-relaxed mb-4">
@@ -262,7 +265,7 @@
       <li>Rijmdwang aan het slot: kies aan het einde zuiver volrijm. Een slotregel met een geforceerd rijmwoord haalt de grap of de wens onderuit.</li>
     </ul>
     <p class="leading-relaxed mb-4">
-      Wil je zorgen dat je strofes overal soepel lopen? Bekijk dan de uitleg over het juiste <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>.
+      Wil je zorgen dat je strofes overal soepel lopen? Bekijk dan de uitleg over het juiste <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema en ritme per strofe</NuxtLink>.
     </p>
 
     <div class="bg-red-50 border-2 border-red-600 rounded-xl p-8 my-8 text-center shadow-lg">

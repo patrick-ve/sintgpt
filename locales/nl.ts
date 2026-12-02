@@ -359,6 +359,7 @@ export default {
         question: 'Waarom niet gewoon een sinterklaasgedicht van ChatGPT?',
         answer:
           'ChatGPT kan ook een gedicht schrijven. Maar een sinterklaasgedicht vraagt om regels die ongeveer even lang zijn, echt rijm en grappen over de ontvanger. Daarvoor is SintGPT gemaakt. Bij "ChatGPT vs SintGPT" op deze pagina zie je per stijl twee gedichten voor dezelfde vraag naast elkaar. Gebruik je ChatGPT of Claude al? Dan kun je SintGPT daar ook aan toevoegen. De stappen staan op sintgpt.com/ai-assistent.',
+        link: { to: '/blog/sinterklaasgedicht-chatgpt-claude', label: 'Zo vraag je een sinterklaasgedicht aan in ChatGPT of Claude' },
       },
       {
         question:
@@ -542,6 +543,14 @@ export default {
     knew: 'Dit wist de Sint',
     tryStyle: 'Schrijf er zelf een in deze stijl',
     asText: 'Lees het gedicht als tekst',
+    styleTips: {
+      funny: 'Zo schrijf je zelf een grappig gedicht',
+      classic: 'Zo schrijf je een klassiek sinterklaasgedicht',
+      ironic: 'Zo werkt een ironisch sinterklaasgedicht',
+      oldFashioned: 'Zo schrijf je in ouderwetse, deftige stijl',
+      spicy: 'Zo blijft een pikant gedicht smaakvol',
+      roast: 'Zo roast je iemand zonder te kwetsen',
+    },
     more: 'Bekijk alle voorbeelden',
     cta: 'Schrijf je eigen gedicht',
     pageTitle: 'Voorbeelden van sinterklaasgedichten',

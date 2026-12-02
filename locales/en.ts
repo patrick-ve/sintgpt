@@ -355,6 +355,7 @@ export default {
         question: 'Why not just a Sinterklaas poem from ChatGPT?',
         answer:
           'ChatGPT can write a poem too. But a Sinterklaas poem needs lines of about the same length, real rhyme and jokes about the person who gets it. That is what SintGPT is made for. Under "ChatGPT vs SintGPT" on this page you see, per style, two poems for the same request side by side. Do you already use ChatGPT or Claude? Then you can add SintGPT there too. The steps are on sintgpt.com/ai-assistent.',
+        link: { to: '/blog/sinterklaasgedicht-chatgpt-claude', label: 'How to ask for a Sinterklaas poem in ChatGPT or Claude (in Dutch)' },
       },
       {
         question: 'Can I change a poem or have it written again?',
@@ -537,6 +538,14 @@ export default {
     knew: 'What Sint knew',
     tryStyle: 'Write one in this style',
     asText: 'Read the poem as text',
+    styleTips: {
+      funny: 'How to write a funny poem yourself (in Dutch)',
+      classic: 'How to write a classic Sinterklaas poem (in Dutch)',
+      ironic: 'How an ironic Sinterklaas poem works (in Dutch)',
+      oldFashioned: 'How to write in an old-fashioned, formal style (in Dutch)',
+      spicy: 'How to keep a spicy poem tasteful (in Dutch)',
+      roast: 'How to roast someone without hurting them (in Dutch)',
+    },
     more: 'See all examples',
     cta: 'Write your own poem',
     pageTitle: 'Examples of Sinterklaas poems',

@@ -68,7 +68,7 @@
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Jonge kinderen laten meedoen</h3>
     <p class="leading-relaxed mb-4">
-      Een kind dat nog in Sinterklaas gelooft, trekt geen lootje. De ouders regelen dat buiten het zicht van het kind. Oudere basisschoolkinderen kunnen vaak al meedoen. Begeleid hen bij de aankopen en help met een passend <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor kinderen</NuxtLink>.
+      Een kind dat nog in Sinterklaas gelooft, trekt geen lootje. De ouders regelen dat buiten het zicht van het kind. Oudere basisschoolkinderen kunnen vaak al meedoen. Begeleid hen bij de aankopen en help met een passend <NuxtLink to="/blog/sinterklaasgedicht-voor-kinderen" class="text-red-700 underline underline-offset-2 hover:text-red-900">gedicht dat kinderen begrijpen</NuxtLink>.
     </p>
     <h3 class="text-2xl font-bold mt-6 mb-3">Lootjes trekken op afstand</h3>
     <p class="leading-relaxed mb-4">

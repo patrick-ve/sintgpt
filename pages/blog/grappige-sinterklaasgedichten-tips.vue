@@ -234,7 +234,7 @@
 
     <h2 id="rijm-en-ritme-als-motor-voor-de-lach" class="text-3xl font-bold mt-8 mb-4">Rijm en ritme als motor voor de lach</h2>
     <p class="leading-relaxed mb-4">
-      Hapert een regel, dan struikelt de voorlezer en valt de grap weg. Een helder <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink> en een vast aantal klemtonen per regel laten de clou op het juiste moment vallen.
+      Hapert een regel, dan struikelt de voorlezer en valt de grap weg. Een helder <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor een grappig gedicht</NuxtLink> en een vast aantal klemtonen per regel laten de clou op het juiste moment vallen.
     </p>
     <p class="leading-relaxed mb-4">
       Bij AABB horen de luisteraars het rijmwoord aankomen, en precies dan valt de grap.
@@ -262,7 +262,7 @@
       <li>Gevoelige onderwerpen: vermijd grappen over uiterlijk, gewicht, afkomst, geloof, relatieproblemen, ziekte of geldzorgen.</li>
       <li>Onderonsjes: grappen die alleen jij en de ontvanger snappen, sluiten de rest buiten.</li>
       <li>De grap uitleggen: snapt de kamer een grap niet, dan helpt een extra regel uitleg ook niet. Kies een grap die iedereen kent.</li>
-      <li>Geforceerd rijm: een onlogisch rijmwoord haalt de vaart uit de grap.</li>
+      <li>Geforceerd rijm: een onlogisch rijmwoord haalt de vaart uit de grap. Zoek liever in de <NuxtLink to="/blog/rijmwoorden-sinterklaas" class="text-red-700 underline underline-offset-2 hover:text-red-900">lijst met rijmwoorden op lekkers en cadeaus</NuxtLink>.</li>
       <li>Eindeloos herhalen: hamer niet het hele gedicht op dezelfde misstap. Wissel af met een vriendelijke regel.</li>
     </ul>
 

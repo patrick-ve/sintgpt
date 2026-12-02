@@ -112,7 +112,7 @@
       Een sinterklaasgedicht voor kinderen staat of valt met het ritme. Kinderen horen meteen wanneer een regel niet loopt. Is een zin te lang of valt de klemtoon verkeerd, dan hapert het voorlezen en raakt het kind de aandacht kwijt. Geef elke regel daarom ongeveer evenveel lettergrepen en een vast ritme.
     </p>
     <p class="leading-relaxed mb-4">
-      Kies voor een overzichtelijk <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema voor je sinterklaasgedicht</NuxtLink>, zoals AABB of ABAB. Dan hoort het kind welk rijm eraan komt. Gebruik altijd zuiver volrijm. Woorden als "boot" en "groot" vormen een echt rijmpaar.
+      Kies voor een overzichtelijk <NuxtLink to="/blog/rijm-en-ritme-sinterklaasgedicht" class="text-red-700 underline underline-offset-2 hover:text-red-900">rijmschema dat kinderen makkelijk volgen</NuxtLink>, zoals AABB of ABAB. Dan hoort het kind welk rijm eraan komt. Gebruik altijd zuiver volrijm. Woorden als "boot" en "groot" vormen een echt rijmpaar.
     </p>
     <div class="bg-[#fff3c9] p-6 rounded-lg my-6 border border-[#F4CD60]">
       <h3 class="text-xl font-bold text-red-900 mb-3 font-display">Test met hardop lezen</h3>

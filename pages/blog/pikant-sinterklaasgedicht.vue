@@ -35,7 +35,7 @@
       <li>Geschikt: voor een hechte vriendengroep van volwassenen die elkaars humor goed kennen.</li>
       <li>Niet geschikt: op een feest waar kinderen bij aanwezig zijn.</li>
       <li>Niet geschikt: op een familiefeest met familieleden die zich snel generen.</li>
-      <li>Niet geschikt: op de werkvloer. Bekijk voor een veilige toon onze tips voor een <NuxtLink to="/blog/sinterklaas-op-het-werk" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor een collega</NuxtLink>.</li>
+      <li>Niet geschikt: op de werkvloer. Bekijk voor een veilige toon onze tips voor een <NuxtLink to="/blog/sinterklaas-op-het-werk" class="text-red-700 underline underline-offset-2 hover:text-red-900">veilig gedicht voor op het werk</NuxtLink>.</li>
     </ul>
     <p class="leading-relaxed mb-4">
       Schrijf je een gedicht voor iemand met wie je een relatie hebt? Dan kun je vaak net iets meer hinten naar jullie privéleven. Lees meer over die balans in ons artikel over een <NuxtLink to="/blog/sinterklaasgedicht-partner" class="text-red-700 underline underline-offset-2 hover:text-red-900">sinterklaasgedicht voor je partner</NuxtLink>.
