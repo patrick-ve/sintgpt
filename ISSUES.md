@@ -9,8 +9,8 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 2 December 2026. Live version: `064c6e1a-6691-46c0-a831-6b76adced00a` (SEO changes from Search
-Console: offer boxes, titles, FAQ about ChatGPT; commit `3a5a9a7`).
+Last updated: 2 December 2026. Live version: `eb129d3f-d9a5-436d-ac64-fe5f2f73efa4` (internal links from Search
+Console data, commit `d0deddb`; see `seo/internal-links-report.md`).
 
 ## Priorities
 

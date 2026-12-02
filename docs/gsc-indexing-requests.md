@@ -129,3 +129,22 @@ in `id=` gives a 404: the `id` is Google's own.
 - [x] [hoe-schrijf-je-het-perfecte-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=1XlFx0cPIIlvLPFMntrRDA)
 - All 8 requested by the owner on 2 Dec 2026.
 - Already indexed on 2 Dec, 01:00 (no request needed): `/blog/sinterklaasgedicht-chatgpt-claude`, `/ai-assistent`.
+
+## Requests on 2 Dec 2026, afternoon (internal links, live as eb129d3f)
+
+The 8 requests of the morning used most of the daily quota (about 10 in a rolling
+24 hours), so request these in order and stop at "quota exceeded"; the rest the next
+day. All 10 were indexed, but last crawled before this deploy. Ordered by the value
+of their new links.
+
+- [ ] [home](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=AQDlx_DEJyuqiiKdxc3Jig) (tip links to hoe-schrijf-je, rijmwoorden, surprise-maken-ideeen)
+- [ ] [voorbeelden](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=lEVyhhKW9CUX6IbWHZMQaw) (6 style links)
+- [ ] [sinterklaasgedicht-beginnen-en-afsluiten](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=zqhnKZghoONdrMdIGXVyUw)
+- [ ] [hoe-schrijf-je-het-perfecte-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=ogK_us_Uolizroun5Ok3jA)
+- [ ] [kort-sinterklaasgedicht](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=G3vbPLTmTme19XqsCd086A)
+- [ ] [grappige-sinterklaasgedichten-tips](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=qTkEyHYWbzzjA2unpA79aA)
+- [ ] [sinterklaasgedicht-bij-cadeau](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=58ofb-1OAYf-cYKKT8LtVA)
+- [ ] [sinterklaas-op-het-werk](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=zPP2qqUTzeBqZ0eizA3y9w)
+- [ ] [sinterklaasgedicht-last-minute](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=2HvfSe2aucMWdIDA0-fO3Q)
+- [ ] [sinterklaasgedicht-chatgpt-claude](https://search.google.com/u/1/search-console/inspect?resource_id=sc-domain:sintgpt.com&id=_N50v3hMZdmCQbzQ8u0Icg)
+- IndexNow (Bing and others): all 10 sent on 2 Dec 2026, 200 OK.
