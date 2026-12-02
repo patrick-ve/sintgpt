@@ -54,7 +54,7 @@ Start with one line that says how the day went, and say that the dashboard is op
 1. **Traffic**: page views per page, countries, referrers, campaigns (`utm_*`, sticker campaigns `ams-<id>`).
 2. **Shared poems**: `/g/:id` views, `Open shared poem`, `Shared poem to form`.
 3. **Poems**: count, styles, languages, cost, seconds to the first text and in total, ratings, rewrites.
-4. **Payment**: why the payment window opened and how it closed, `Proceed to payment`, `Payment verified`, webhooks with amounts, gift claims.
+4. **Payment**: why the payment window opened and how it closed, `Proceed to payment`, `Payment verified`, webhooks with amounts, gift claims. Then the three funnels after "Funnel" in the output (write first, then pay; Sinterklaasprijs; shared poems): one line each with the counts per step and the step that loses the most. They are totals, not visitors.
 5. **Problems**: errors, failed streams, retries, refused contact messages. Give the time and what the visitor did before and after.
 6. **Contact form**: `Contact sent` per topic, `Contact refused`, `Contact failed`.
 7. **Insights**: 2 to 4 points. Each point says what the data shows and, if there is one, what to do. Base each point on the numbers. Do not make up a trend from a few events: say when a count is too small to mean much.

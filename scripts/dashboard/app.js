@@ -237,7 +237,7 @@
     'Generate poem': '📝', 'Regenerate poem': '🔁', 'Poem generation failed': '💥', 'Rate limited': '🚦',
     'Proceed to payment': '🛒', 'Payments unavailable': '🚫', 'Poem aborted': '🏃', 'Payment verified': '✅',
     'Payment webhook': '🪝', 'Surprise ideas': '💡', 'Surprise ideas failed': '🫥', 'Gift claimed': '🎁',
-    'MCP connect': '🔌', 'MCP tool': '🤖',
+    'MCP connect': '🔌', 'MCP tool': '🤖', 'Poem preview': '🫣', 'Poem unlocked': '🔓', 'Sale offer': '🏷️',
     'Page view': '👀', 'Form started': '✏️', 'Form refused': '⛔', 'No poems left': '🚧', 'Poem ready': '📜', 'Rate poem': '👍',
     'Edit poem': '✂️', 'Poem stream failed': '📡', 'Open poem from history': '📖', 'Open history': '📚',
     'Delete poem': '🗑️', 'Clear history': '🧹', 'New poem': '🆕', 'Switch language': '🌐', 'Payment succeeded': '💳',
@@ -364,8 +364,10 @@
         </section>
         <div class="grid">
           <section class="panel wide" aria-labelledby="funnel-title">
-            <div class="panel-head"><h2 class="panel-title" id="funnel-title"><span class="emoji" aria-hidden="true">🔻</span>Funnel: from visit to payment</h2></div>
-            <div class="panel-body" id="funnel"></div>
+            <div class="panel-head"><h2 class="panel-title" id="funnel-title"><span class="emoji" aria-hidden="true">🔻</span>Funnels</h2>
+              <div class="tabs" role="tablist" aria-label="Funnels">${FUNNELS.map((funnel, i) => `<button type="button" role="tab" id="tab-funnel-${funnel.id}" aria-controls="funnel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-panel="funnel" data-tab="${funnel.id}">${esc(funnel.label)}</button>`).join('')}</div>
+            </div>
+            <div class="panel-body" id="funnel" role="tabpanel" aria-labelledby="tab-funnel-${FUNNELS[0]?.id}"></div>
           </section>
           ${PANELS.map(panelShell).join('')}
           <section class="panel" aria-labelledby="problems-title">
@@ -734,18 +736,29 @@
     return Math.max(0, Math.min(g.n - 1, i));
   }
 
-  // ------------------------------------------------------------ funnel
-  const FUNNEL = [
-    { event: 'Page view', name: 'Page views', hint: 'browser' },
-    { event: 'Form started', name: 'Started the form', hint: 'browser' },
-    { event: 'Generate poem', name: 'Got a new poem', hint: 'server' },
-    { event: 'Show payment modal', name: 'Saw the payment window', hint: 'browser' },
-    { event: 'Proceed to payment', name: 'Went to checkout', hint: 'server' },
-    { event: 'Payment verified', name: 'Paid', hint: 'server' },
-  ];
+  // ------------------------------------------------------------ funnels
+  // Defined in scripts/funnels.ts, which the text report uses too.
+  const FUNNELS = DATA.funnels ?? [];
+  const matchesStep = (step, r) => step.events.includes(r.e)
+    && (!step.details || step.details.includes(r.detail))
+    && (!step.detailPrefix || r.detail.startsWith(step.detailPrefix))
+    && (!step.tier || r.tier === step.tier)
+    && (!step.paths || step.paths.includes(r.path));
 
   function renderFunnel() {
-    const steps = FUNNEL.map(step => ({ ...step, n: count(view.cur, step.event) }));
+    const funnel = FUNNELS.find(f => f.id === state.tabs.funnel) ?? FUNNELS[0];
+    const body = document.getElementById('funnel');
+    if (!funnel) { body.innerHTML = '<p class="empty">No funnels.</p>'; return; }
+    for (const button of app.querySelectorAll('[data-panel="funnel"]')) {
+      const selected = button.dataset.tab === funnel.id;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    }
+    body.setAttribute('aria-labelledby', `tab-funnel-${funnel.id}`);
+    const steps = funnel.steps.map(step => ({
+      ...step,
+      n: view.cur.reduce((total, r) => total + (matchesStep(step, r) ? r.n : 0), 0),
+    }));
     const first = steps[0].n;
     const max = Math.max(1, ...steps.map(step => step.n));
     let worst = -1;
@@ -767,13 +780,18 @@
         html += `<li class="fdrop"><span></span><span>↓ ${esc(text)}${i === worst ? `<span class="flag">${ICON.down}Biggest drop</span>` : ''}</span></li>`;
       }
       html += `<li class="fstep">
-        <span class="fstep-name">${i + 1}. ${emoji(EVENT_EMOJI[step.event])}${esc(step.name)}<small>${esc(step.hint)} event</small></span>
+        <span class="fstep-name">${i + 1}. ${emoji(EVENT_EMOJI[step.events[0]])}${esc(step.name)}<small>${esc(step.hint)} event</small></span>
         <span class="fstep-track" role="img" aria-label="${esc(`${step.name}: ${int(step.n)}`)}"><span class="fstep-fill" style="display:block;width:${step.n ? ((step.n / max) * 100).toFixed(2) : 0}%"></span></span>
-        <span class="fstep-count">${int(step.n)}<small>${i === 0 ? 'start' : `${esc(share(step.n, first) || '–')} of views`}</small></span>
+        <span class="fstep-count">${int(step.n)}<small>${i === 0 ? 'start' : `${esc(share(step.n, first) || '–')} of step 1`}</small></span>
       </li>`;
     });
-    html += '</ol><p class="panel-note">Browser events can be hidden by ad blockers; server events are always counted. Page views are not people: one visitor can view several pages.</p>';
-    document.getElementById('funnel').innerHTML = html;
+    let cost = '';
+    if (funnel.costEvent) {
+      const spent = view.cur.reduce((total, r) => total + (r.e === funnel.costEvent ? r.cost : 0), 0);
+      cost = ` AI cost of "${funnel.costEvent}": ${usdFormat.format(spent)}.`;
+    }
+    html += `</ol><p class="panel-note">${esc(`${funnel.note}${cost} These are events, not people. Browser events can be hidden by ad blockers; server events are always counted.`)}</p>`;
+    body.innerHTML = html;
   }
 
   // ------------------------------------------------------------ health
@@ -883,7 +901,8 @@
       else if (target.dataset.metric) { state.metric = target.dataset.metric; writeHash(); renderKpis(); renderChart(); target.ownerDocument.querySelector(`[data-metric="${state.metric}"]`)?.focus(); }
       else if (target.dataset.tab) {
         state.tabs[target.dataset.panel] = target.dataset.tab;
-        renderPanel(PANELS.find(p => p.id === target.dataset.panel));
+        if (target.dataset.panel === 'funnel') renderFunnel();
+        else renderPanel(PANELS.find(p => p.id === target.dataset.panel));
       } else if (target.dataset.country !== undefined) setCountry(target.dataset.country);
       else if (target.id === 'clear-country') {
         state.country = null;

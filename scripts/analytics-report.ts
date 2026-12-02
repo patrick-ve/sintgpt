@@ -13,6 +13,7 @@
 import { ALERT_ERROR_EVENTS, ALERT_MONEY_EVENTS } from '../server/utils/alerts';
 import { DATASET, analyticsCredentials, analyticsQuery as query } from './analyticsSql';
 import { dutchDayStart, dutchTime, sqlTimestamp } from './dutchDay';
+import { FUNNELS, funnelLines, funnelQuery } from './funnels';
 
 analyticsCredentials();
 
@@ -165,5 +166,17 @@ for (const [title, sql] of Object.entries(QUERIES)) {
     else console.log('  (no data)');
   } catch (error) {
     console.log(`  failed: ${(error as Error).message}`);
+  }
+  // The other funnels follow the general one.
+  if (title === 'Funnel') {
+    for (const funnel of FUNNELS.filter(f => f.id !== 'visit')) {
+      console.log(`\nFunnel: ${funnel.label} (totals, not visitors)`);
+      try {
+        const [row] = await query(funnelQuery(funnel, DATASET, since));
+        console.log(funnelLines(funnel, row).join('\n'));
+      } catch (error) {
+        console.log(`  failed: ${(error as Error).message}`);
+      }
+    }
   }
 }

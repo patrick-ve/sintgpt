@@ -17,6 +17,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CLIENT_EVENTS, SERVER_EVENTS } from '../utils/analyticsEvents';
 import { DATASET, analyticsCredentials, analyticsQuery, type Row } from './analyticsSql';
+import { FUNNELS } from './funnels';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -119,7 +120,7 @@ export function renderDashboard(data: DashboardData, period: string): string {
   const js = readFileSync(resolve(ASSETS, 'app.js'), 'utf8');
   // Inside a script element, "<" must not start "</script>".
   const events = [...new Set([...SERVER_EVENTS, ...CLIENT_EVENTS])];
-  const json = JSON.stringify({ ...data, period, events }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ ...data, period, events, funnels: FUNNELS }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">
 <head>
