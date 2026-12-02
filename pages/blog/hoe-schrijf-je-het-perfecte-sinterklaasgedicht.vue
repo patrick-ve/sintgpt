@@ -31,6 +31,9 @@
       <li>Trek het ritme gelijk en schrap stoplappen.</li>
       <li>Lees het gedicht hardop, print het en onderteken het.</li>
     </ol>
+    <p class="leading-relaxed mb-4">
+      Geen tijd om zelf te schrijven? Dan kun je op SintGPT <NuxtLink to="/#poem-form" data-cta="blog:hoe-schrijf-je-het-perfecte-sinterklaasgedicht:tekst" class="text-red-700 underline underline-offset-2 hover:text-red-900">een sinterklaasgedicht laten maken</NuxtLink>: je vult de naam en een paar weetjes in, en de Sint schrijft het in ongeveer een minuut.
+    </p>
 
     <h2 id="sinterklaasgedicht-schrijven-begin-bij-de-voorbereiding" class="text-3xl font-bold mt-8 mb-4">Sinterklaasgedicht schrijven: begin bij de voorbereiding</h2>
     <p class="leading-relaxed mb-4">

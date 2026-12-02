@@ -18,6 +18,9 @@
     <p class="leading-relaxed mb-4">
       Lezen je gasten geen Nederlands? Stuur ze dan naar de Engelse pagina <NuxtLink to="/sinterklaas-poem" lang="en" class="text-red-700 underline underline-offset-2 hover:text-red-900">Sinterklaas poem in English</NuxtLink>.
     </p>
+    <BlogFormOffer cta="blog:sinterklaasgedicht-in-het-engels:blok" title="Liever meteen een gedicht in het Engels?">
+      Vul de naam en een paar weetjes in en kies Engels als taal. De Sint schrijft een rijmend Engels gedicht in ongeveer een minuut. Je eerste gedicht is gratis.
+    </BlogFormOffer>
 
     <h2 id="wanneer-kies-je-voor-een-sinterklaasgedicht-in-het-engels" class="text-3xl font-bold mt-8 mb-4">Wanneer kies je voor een sinterklaasgedicht in het Engels?</h2>
     <p class="leading-relaxed mb-4">

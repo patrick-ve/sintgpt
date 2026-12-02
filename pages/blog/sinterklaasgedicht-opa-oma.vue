@@ -2,8 +2,8 @@
   <BlogPost
     slug="sinterklaasgedicht-opa-oma"
     lead="Een goed sinterklaasgedicht voor opa en oma is warm, plaagt zonder te kwetsen en heeft een rustig ritme. Schrijf over hun gewoontes, verhalen van vroeger en de kleinkinderen, in korte regels die je duidelijk voorleest. Hieronder vind je onderwerpen, tips voor slechthorende luisteraars en drie voorbeeldgedichten."
-    seo-title="Sinterklaasgedicht voor opa en oma met voorbeelden | SintGPT"
-    seo-description="Tips en voorbeelden voor een sinterklaasgedicht voor opa en oma: herkenbare verhalen, een warme toon en een rustig ritme dat fijn voorleest."
+    seo-title="Sinterklaasgedicht opa en oma: 3 voorbeelden | SintGPT"
+    seo-description="Drie voorbeeldgedichten en tips voor een warm sinterklaasgedicht voor opa en oma: verhalen van vroeger, de kleinkinderen en een rustig ritme."
     og-image="blog-sinterklaasgedicht-opa-oma"
     :toc="[
       { id: 'wat-maakt-een-sinterklaasgedicht-voor-opa-en-oma-bijzonder', label: 'Wat maakt een sinterklaasgedicht voor opa en oma bijzonder?' },
@@ -15,6 +15,9 @@
       { id: 'zelf-een-gedicht-schrijven-in-vier-stappen', label: 'Zelf een gedicht schrijven in vier stappen' },
     ]"
   >
+    <BlogFormOffer cta="blog:sinterklaasgedicht-opa-oma:blok" title="Liever meteen een warm gedicht voor opa of oma?" to="/?voor=grootouder#poem-form">
+      Vul de naam en een paar weetjes in, zoals een vaste gewoonte of een verhaal van vroeger. De Sint schrijft het hele gedicht in ongeveer een minuut. Je eerste gedicht is gratis.
+    </BlogFormOffer>
     <h2 id="wat-maakt-een-sinterklaasgedicht-voor-opa-en-oma-bijzonder" class="text-3xl font-bold mt-8 mb-4">Wat maakt een sinterklaasgedicht voor opa en oma bijzonder?</h2>
     <p class="leading-relaxed mb-4">
       Een <strong>sinterklaasgedicht voor opa en oma</strong> vraagt een andere toon dan een gedicht voor een vriend of collega. Bij een broer of vriend kies je vaak scherpe grappen. Bij grootouders staat je waardering voor hen centraal.

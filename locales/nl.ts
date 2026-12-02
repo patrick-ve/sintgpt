@@ -295,7 +295,7 @@ export default {
   },
   seo: {
     title: "Sinterklaasgedicht maken met AI: gratis generator | SintGPT",
-    description: "Lukt dichten met ChatGPT maar niet? SintGPT schrijft leuke en persoonlijke sinterklaasgedichten in ongeveer een minuut. Gratis en geen account nodig.",
+    description: "Sinterklaasgedicht maken met AI? Lukt het niet met ChatGPT, dan schrijft SintGPT in een minuut een persoonlijk gedicht dat echt rijmt. Je eerste is gratis.",
     ogTitle: 'SintGPT: je sinterklaasgedicht in ongeveer een minuut',
     ogDescription:
       'Persoonlijke sinterklaasgedichten die echt rijmen. Klaar in ongeveer een minuut, en je eerste gedicht is gratis.',
@@ -354,6 +354,11 @@ export default {
         question: 'Hoe lang duurt het om een gedicht te schrijven?',
         answer:
           'Meestal ongeveer een minuut. Eerst bedenkt de Sint rijm en grappen, daarna zie je het gedicht regel voor regel verschijnen.',
+      },
+      {
+        question: 'Waarom niet gewoon een sinterklaasgedicht van ChatGPT?',
+        answer:
+          'ChatGPT kan ook een gedicht schrijven. Maar een sinterklaasgedicht vraagt om regels die ongeveer even lang zijn, echt rijm en grappen over de ontvanger. Daarvoor is SintGPT gemaakt. Bij "ChatGPT vs SintGPT" op deze pagina zie je per stijl twee gedichten voor dezelfde vraag naast elkaar. Gebruik je ChatGPT of Claude al? Dan kun je SintGPT daar ook aan toevoegen. De stappen staan op sintgpt.com/ai-assistent.',
       },
       {
         question:

@@ -352,6 +352,11 @@ export default {
           'Usually about a minute. First Sinterklaas works out the rhymes and jokes, then you see the poem appear line by line.',
       },
       {
+        question: 'Why not just a Sinterklaas poem from ChatGPT?',
+        answer:
+          'ChatGPT can write a poem too. But a Sinterklaas poem needs lines of about the same length, real rhyme and jokes about the person who gets it. That is what SintGPT is made for. Under "ChatGPT vs SintGPT" on this page you see, per style, two poems for the same request side by side. Do you already use ChatGPT or Claude? Then you can add SintGPT there too. The steps are on sintgpt.com/ai-assistent.',
+      },
+      {
         question: 'Can I change a poem or have it written again?',
         answer:
           'Yes. "Rewrite this poem" gives you a new version with the same details. It comes with Family and Whole family. You may have your free poem rewritten once for free, with a wish such as "shorter". Want to change something yourself? Choose "Edit" and change the poem however you like.',

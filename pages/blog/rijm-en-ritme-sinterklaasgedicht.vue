@@ -2,8 +2,8 @@
   <BlogPost
     slug="rijm-en-ritme-sinterklaasgedicht"
     lead="Het meest gebruikte rijmschema voor een sinterklaasgedicht is AABB: steeds rijmen twee regels na elkaar. Je kunt ook ABAB, ABBA of de limerick (AABBA) kiezen. Hieronder zie je elk rijmschema met een voorbeeld, en lees je hoe je het ritme laat kloppen."
-    seo-title="Rijmschema sinterklaasgedicht: AABB, ABAB of ABBA? | SintGPT"
-    seo-description="Het meest gebruikte rijmschema voor een sinterklaasgedicht is AABB. Zie AABB, ABAB, ABBA en de limerick met een voorbeeld, plus tips voor ritme."
+    seo-title="Rijmschema sinterklaasgedicht, met 4 voorbeelden | SintGPT"
+    seo-description="Welk rijmschema kies je voor je sinterklaasgedicht? AABB, ABAB, ABBA en de limerick, elk met een voorbeeld en tips voor een ritme dat lekker voorleest."
     og-image="blog-rijm-en-ritme-sinterklaasgedicht"
     :toc="[
       { id: 'waarom-het-rijmschema-van-je-sinterklaasgedicht-het-ritme-bepaalt', label: 'Waarom het rijmschema van je sinterklaasgedicht het ritme bepaalt' },
@@ -14,6 +14,9 @@
       { id: 'het-sinterklaasgedicht-controleren-met-de-voorleestest', label: 'Het sinterklaasgedicht controleren met de voorleestest' },
     ]"
   >
+    <BlogFormOffer cta="blog:rijm-en-ritme-sinterklaasgedicht:blok" title="Liever een gedicht dat meteen rijmt?">
+      Vul de naam en een paar weetjes in en kies het rijmschema. De Sint schrijft het hele gedicht in ongeveer een minuut, met een ritme dat lekker voorleest. Je eerste gedicht is gratis.
+    </BlogFormOffer>
     <h2 id="waarom-het-rijmschema-van-je-sinterklaasgedicht-het-ritme-bepaalt" class="text-3xl font-bold mt-8 mb-4">Waarom het rijmschema van je sinterklaasgedicht het ritme bepaalt</h2>
     <p class="leading-relaxed mb-4">
       Op pakjesavond leest iemand je gedicht hardop voor, vaak voor het eerst en zonder vooraf te oefenen. Struikelt de voorlezer over een regel, dan is de grap weg. Een vast rijmschema voor je sinterklaasgedicht geeft houvast: de voorlezer hoort waar het rijm komt en legt daar de klemtoon.

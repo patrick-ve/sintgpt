@@ -2,8 +2,8 @@
   <BlogPost
     slug="kort-sinterklaasgedicht"
     lead="Een kort sinterklaasgedicht telt 4 of 8 regels: noem één weetje over de ontvanger, maak de stap naar het cadeau en eindig met een grap of een wens. Kort werkt goed op een avond met veel pakjes en voor jonge kinderen. Hieronder staan de opbouw en zes voorbeelden."
-    seo-title="Kort sinterklaasgedicht: tips en voorbeelden | SintGPT"
-    seo-description="Leer hoe je een kort sinterklaasgedicht van 4 of 8 regels schrijft. Bekijk praktische tips, handige opbouw en zes complete voorbeeldgedichten."
+    seo-title="Kort sinterklaasgedicht van 4 of 8 regels | SintGPT"
+    seo-description="Een kort sinterklaasgedicht van 4 of 8 regels: de opbouw in drie stappen en zes complete voorbeelden die je zo kunt aanpassen en voorlezen."
     og-image="blog-kort-sinterklaasgedicht"
     :toc="[
       { id: 'wanneer-kies-je-voor-een-kort-sinterklaasgedicht', label: 'Wanneer kies je voor een kort sinterklaasgedicht?' },
@@ -14,6 +14,9 @@
       { id: 'tips-voor-het-voordragen-tijdens-pakjesavond', label: 'Tips voor het voordragen tijdens pakjesavond' },
     ]"
   >
+    <BlogFormOffer cta="blog:kort-sinterklaasgedicht:blok" title="Liever meteen een kort gedicht?">
+      Kies 8 regels en vul de naam en een paar weetjes in. De Sint schrijft je gedicht in ongeveer een minuut. Je eerste gedicht is gratis.
+    </BlogFormOffer>
     <h2 id="wanneer-kies-je-voor-een-kort-sinterklaasgedicht" class="text-3xl font-bold mt-8 mb-4">Wanneer kies je voor een kort sinterklaasgedicht?</h2>
     <p class="leading-relaxed mb-4">
       Kies een <strong>kort sinterklaasgedicht</strong> als er veel pakjes zijn, als de ontvanger een jong kind is of als het cadeau een kleinigheid is. Denk aan een avond met een grote groep familie of vrienden en een tafel vol surprises. Duurt elk gedicht minuten, dan zakt de aandacht snel weg.

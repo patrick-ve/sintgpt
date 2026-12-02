@@ -2,8 +2,8 @@
   <BlogPost
     slug="sinterklaasgedicht-voor-kinderen"
     lead="Een sinterklaasgedicht voor kinderen stem je af op de leeftijd. Een peuter krijgt korte regels en eenvoudige woorden, een kind dat nog gelooft hoort de Sint zelf spreken, en een tiener mag je plagen. Hieronder vind je tips en een voorbeeld voor peuters, schoolkinderen en tieners."
-    seo-title="Sinterklaasgedicht voor kinderen per leeftijd | SintGPT"
-    seo-description="Leer hoe je een passend sinterklaasgedicht voor kinderen schrijft. Met praktische tips en voorbeelden voor peuters, jonge kinderen en tieners."
+    seo-title="Sinterklaasgedicht voor kinderen met voorbeelden | SintGPT"
+    seo-description="Voorbeelden en tips voor een sinterklaasgedicht voor kinderen: korte rijmpjes voor peuters, de Sint die spreekt voor schoolkinderen en plagen voor tieners."
     og-image="blog-sinterklaasgedicht-voor-kinderen"
     :toc="[
       { id: 'hoe-schrijf-je-een-sinterklaasgedicht-voor-kinderen', label: 'Hoe schrijf je een sinterklaasgedicht voor kinderen?' },
@@ -15,6 +15,9 @@
       { id: 'een-gedicht-voor-een-kind-in-vier-stappen', label: 'Een gedicht voor een kind in vier stappen' },
     ]"
   >
+    <BlogFormOffer cta="blog:sinterklaasgedicht-voor-kinderen:blok" title="Liever meteen een gedicht dat bij je kind past?" to="/?voor=kind#poem-form">
+      Vul de naam en een paar weetjes in, zoals de leeftijd en wat het kind graag doet. De Sint schrijft het hele gedicht in ongeveer een minuut. Je eerste gedicht is gratis.
+    </BlogFormOffer>
     <h2 id="hoe-schrijf-je-een-sinterklaasgedicht-voor-kinderen" class="text-3xl font-bold mt-8 mb-4">Hoe schrijf je een sinterklaasgedicht voor kinderen?</h2>
     <p class="leading-relaxed mb-4">
       Je past lengte, woorden en toon aan op de leeftijd van het kind. Een driejarige luistert vooral naar de klank van woorden, het vaste ritme en dingen uit het eigen leven. Een veertienjarige wil humor over school of de sportclub en een beetje plagerij.

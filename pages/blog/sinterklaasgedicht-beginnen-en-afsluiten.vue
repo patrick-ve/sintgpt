@@ -3,7 +3,7 @@
     slug="sinterklaasgedicht-beginnen-en-afsluiten"
     lead="Een goed begin van een sinterklaasgedicht noemt meteen de Sint, de ontvanger of een grap over de ontvanger. Een goed slot kondigt het cadeau aan of sluit warm af. Hieronder vind je 4 manieren om te beginnen, 15 rijmende openingszinnen en 9 slotzinnen."
     seo-title="Sinterklaasgedicht beginnen en afsluiten: 24 zinnen | SintGPT"
-    seo-description="Beginzinnen en een goede afsluiting voor je sinterklaasgedicht: 4 manieren om te beginnen, 15 rijmende openingszinnen en 9 slotzinnen."
+    seo-description="Openingszinnen en slotzinnen voor je sinterklaasgedicht: 24 rijmende zinnen om te beginnen en af te sluiten, plus tips voor een sterk begin en slot."
     og-image="blog-sinterklaasgedicht-beginnen-en-afsluiten"
     :toc="[
       { id: 'waarom-het-begin-van-een-sinterklaasgedicht-en-het-slot-zo-belangrijk-zijn', label: 'Waarom het begin van een sinterklaasgedicht en het slot zo belangrijk zijn' },
@@ -17,6 +17,9 @@
     <BlogFormOffer cta="blog:sinterklaasgedicht-beginnen-en-afsluiten:blok" title="Liever een begin en slot op maat?">
       Vul de naam en een paar weetjes in. De Sint schrijft je hele gedicht, met een openingszin en een slotzin over de ontvanger, in ongeveer een minuut. Je eerste gedicht is gratis.
     </BlogFormOffer>
+    <p class="leading-relaxed mb-4">
+      Zoek je hele gedichten om op verder te bouwen? Bij de <NuxtLink to="/voorbeelden" class="text-red-700 underline underline-offset-2 hover:text-red-900">voorbeelden van complete sinterklaasgedichten</NuxtLink> staat een gedicht in elke stijl, naast wat er werd ingevuld.
+    </p>
     <h2 id="waarom-het-begin-van-een-sinterklaasgedicht-en-het-slot-zo-belangrijk-zijn" class="text-3xl font-bold mt-8 mb-4">Waarom het begin van een sinterklaasgedicht en het slot zo belangrijk zijn</h2>
     <p class="leading-relaxed mb-4">
       Leest iemand het gedicht hardop voor, dan luistert de hele kamer mee. De <strong>openingszin</strong> zet de toon: na één regel weet iedereen of het gedicht grappig of klassiek wordt. Een warrige eerste regel laat de voorlezer meteen struikelen.
