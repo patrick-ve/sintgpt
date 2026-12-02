@@ -59,6 +59,7 @@ commit `663db0c`; internal links from `d0deddb`, see `seo/internal-links-report.
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
+| [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice built; owner sets `NUXT_PUBLIC_OUTAGE_NOTICE`; fallback model open |
 
 ## Open
 
@@ -763,6 +764,23 @@ Owner steps:
   Business, Enterprise and Edu (Pro read/fetch only); Claude free accounts can
   add 1 custom connector. The directories matter most for the 2027 season.
 - Measure: `MCP tool` per assistant, and page views with `utm_source=mcp`.
+
+### #46 Poem outage on 2 December
+
+- **What:** from 20:04 to 21:02 Dutch time every poem and preview failed with
+  `GatewayInternalServerError` (57 `Poem generation failed`, 45 `Poem stream failed`,
+  9 `Server error` 502 on the preview). Cause: the AI Gateway credits ran out; the
+  owner topped them up. Public texts never name the cause.
+- **Hit:** two Gezin buyers (paid 19:41 and 20:28), about 20 failed tries; their
+  access is unchanged. Free visitors: a failure before the first word is given back at
+  most 2 times per window, so some most likely lost their free poem
+  (8 `Rate limited` `limit`, 6 `preview:limit` in that hour), and the payment window
+  opened 10 times while no poem could be written.
+- **Built:** `components/OutageNotice.vue` above the poem form, set without a deploy
+  with the Worker secret `NUXT_PUBLIC_OUTAGE_NOTICE` (`2026-12-02 20:00-21:00 until 2026-12-03`,
+  `utils/outageNotice.ts`), closable, links to `/contact`. Reuse it for a next outage.
+- **Open:** a fallback model when the poem model fails before the first word (AI Gateway
+  model list); an alert on low gateway credit; the owner contacts the two buyers.
 
 ## Findings
 

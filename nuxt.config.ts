@@ -67,6 +67,10 @@ export default defineNuxtConfig({
     poemPreview: '',
     public: {
       turnstileSiteKey: '',
+      // Sorry for an outage, above the poem form, without a deploy:
+      // NUXT_PUBLIC_OUTAGE_NOTICE="2026-12-02 20:00-21:00 until 2026-12-03"
+      // (utils/outageNotice.ts). Empty: no notice.
+      outageNotice: '',
     },
   },
 

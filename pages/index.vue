@@ -1701,6 +1701,7 @@ useHead({
       class="relative z-10 bg-[#fbf3e2] text-[#3d0716] pt-12 pb-16 md:pt-10 md:pb-20"
     >
       <div class="mx-auto max-w-[1240px] px-4 sm:px-6 flex flex-col gap-9">
+        <OutageNotice />
         <h2
           id="form-title"
           class="font-display font-bold text-[1.75rem] md:text-[2.5rem] leading-tight text-[#8b1538]"

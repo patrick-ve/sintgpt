@@ -29,6 +29,14 @@ export default {
     season: 'De Sint schreef dit seizoen al {count} gedichten.',
     today: '{count} vandaag',
   },
+  // Above the poem form after an outage (components/OutageNotice.vue). Never say why.
+  outage: {
+    label: 'Melding',
+    text: 'Op {date} tussen {from} en {to} kon de Sint even geen gedichten schrijven. Sorry! Alles werkt weer.',
+    help: 'Lukte het toen niet, en heb je betaald of je gratis gedicht verloren?',
+    link: 'Laat het weten →',
+    close: 'Melding sluiten',
+  },
   countdown: {
     days: 'Nog {count} dag tot pakjesavond | Nog {count} dagen tot pakjesavond',
     tomorrow: 'Morgen is het pakjesavond',

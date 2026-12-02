@@ -26,6 +26,13 @@ export default {
     season: 'Sinterklaas has written {count} poems this season.',
     today: '{count} today',
   },
+  outage: {
+    label: 'Notice',
+    text: 'On {date} between {from} and {to}, Sinterklaas could not write poems for a while. Sorry! Everything works again.',
+    help: 'Did it fail then, and did you pay or lose your free poem?',
+    link: 'Let us know →',
+    close: 'Close notice',
+  },
   countdown: {
     days: 'Pakjesavond is in {count} day | Pakjesavond is in {count} days',
     tomorrow: 'Pakjesavond is tomorrow',

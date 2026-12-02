@@ -154,6 +154,9 @@ On `/voorbeelden` each example is a sheet (`components/ExampleSheet.vue`): the f
 
 On the home page the section is "ChatGPT vs SintGPT": per style, ChatGPT's poem for the same request next to SintGPT's (side by side from 1024 px, a ChatGPT/SintGPT switch below that). ChatGPT's poems are in `utils/chatgptPoems.ts`, one per example the home page shows, with the request that was sent and the lines the page underlines (`faults`). They came from GPT-5.6 Luna, the default model of free ChatGPT in Nov 2026, through the API with only the request; the site owner chose one of five versions per style. Do not edit them, and do not put the model name in a string there (a unit test checks). The page does not say where they came from or that they were chosen; see #23 in `ISSUES.md`. When an example poem changes, ask ChatGPT again with the new input.
 
+### Outage notice
+After an hour in which poems failed, `components/OutageNotice.vue` (above the poem form, home page only) says when, says sorry and links to `/contact` ("Lukte het toen niet, en heb je betaald of je gratis gedicht verloren?"). It never says why. The owner sets it without a deploy: `! npx wrangler secret put NUXT_PUBLIC_OUTAGE_NOTICE --name sintgpt` with `<YYYY-MM-DD> <HH:MM>-<HH:MM> until <YYYY-MM-DD>` (`utils/outageNotice.ts`); it hides itself at 23:00 UTC on the last day, and `wrangler secret delete` removes it. It renders only in the browser; a visitor who closes it keeps it closed in localStorage `sintgpt-outage-notice` (the whole setting, so a new outage shows again). Texts: `outage` in the locales.
+
 ### Lootjes trekken
 `/lootjes` draws names in the browser (`utils/lootjes.ts`, Sattolo's shuffle: one circle, nobody draws themselves, and with 3 or more names nobody draws each other). One phone goes round; each person taps their name to see their lootje. The draw stays in localStorage (`sintgpt-lootjes`) until "Nieuwe trekking". Nothing goes to the server. The page's own "Zo werkt het" and FAQ (`lootjes.steps`, `lootjes.faq`, also in its FAQPage JSON-LD) and the blog post `/blog/lootjes-trekken-tips` describe this behaviour, so change them together.
 
@@ -250,6 +253,7 @@ Runtime config is read from `NUXT_*` env vars at runtime (not baked into the bui
 | `NUXT_GIFT_CODES_SEASON` | Optional. Comma-separated season gift codes: Hele familie until `NUXT_GIFT_SEASON_END` (default `2026-12-05`), at most 3 browsers per code |
 | `NUXT_FREE_REWRITE` | Optional. `off` stops the free visitor's free rewrite without a deploy |
 | `NUXT_POEM_PREVIEW` | Optional. `off` stops writing poems before payment (the page then opens the payment window) |
+| `NUXT_PUBLIC_OUTAGE_NOTICE` | Optional. Sorry for an outage above the poem form, without a deploy: `2026-12-02 20:00-21:00 until 2026-12-03` (day and Dutch hours of the outage, last day shown). Empty or malformed: no notice |
 | `NUXT_CLOUDFLARE_ANALYTICS_TOKEN` | Optional. Cloudflare API token with only **Account Analytics Read**, for the alert check and the poem counter in the hero. Without it (or the two below) there are no alerts; without it the counter is hidden |
 | `NUXT_TELEGRAM_BOT_TOKEN` | Optional. Telegram bot from @BotFather that sends the alerts |
 | `NUXT_TELEGRAM_CHAT_ID` | Optional. The Telegram chat that gets the alerts and the contact form messages |
