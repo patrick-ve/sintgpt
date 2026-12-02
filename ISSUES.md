@@ -9,8 +9,8 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 1 December 2026. Live version: `18b84898-1869-4254-ab9e-f458b7dda427` (the MCP server and its blog
-post, #45; commit `ce4713b`).
+Last updated: 2 December 2026. Live version: `064c6e1a-6691-46c0-a831-6b76adced00a` (SEO changes from Search
+Console: offer boxes, titles, FAQ about ChatGPT; commit `3a5a9a7`).
 
 ## Priorities
 
