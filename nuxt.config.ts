@@ -10,6 +10,12 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
+  // No import map for the entry chunk. With it, every chunk imports the bare
+  // name `#entry`, which Safari before 16.4 cannot resolve: the page loads but
+  // no script runs ("Module specifier does not start with …", Safari 15.6 on
+  // 3 Dec 2026). Chunks now import the entry by its file name.
+  experimental: { entryImportMap: false },
+
   // No source maps in the deploy: Wrangler does not upload them, and each one
   // leaves a sourceMappingURL comment. scripts/strip-comments.ts removes the
   // rest of the comments after the build.
