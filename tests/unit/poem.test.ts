@@ -18,6 +18,22 @@ const validRequest = {
   language: 'dutch',
 } as const;
 
+describe('previousShare', () => {
+  const rewrite = { ...validRequest, regenerate: true, rewriteHint: 'korter', previousPoem: 'Een gedicht' };
+
+  it('accepts a rewrite whose poem has no link (null, as pages before 3 Dec 2026 sent it)', () => {
+    const parsed = PoemRequestSchema.safeParse({ ...rewrite, previousShare: null });
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.previousShare).toBeUndefined();
+  });
+
+  it('keeps a signed share and still refuses a malformed one', () => {
+    const share = { s: 'Begin', l: 'nl', d: 'abc', sig: 'def' };
+    expect(PoemRequestSchema.parse({ ...rewrite, previousShare: share }).previousShare).toEqual(share);
+    expect(PoemRequestSchema.safeParse({ ...rewrite, previousShare: 'x' }).success).toBe(false);
+  });
+});
+
 describe('roast style', () => {
   const roast = { ...validRequest, style: 'roast' } as const;
 

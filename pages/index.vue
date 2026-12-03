@@ -692,7 +692,7 @@ const runGeneration = async (request: PoemFormData, regenerate = false, hint?: s
   // The wish needs the poem it changes; read it before the new one replaces it.
   // Its signature shows the server that SintGPT wrote it (the free rewrite).
   const previousPoem = hint ? (poem.value ?? '').slice(0, POEM_INPUT_LIMITS.previousPoem) : '';
-  const previousShare = hint ? currentShare() : null;
+  const previousShare = hint ? currentShare() ?? undefined : undefined;
   activeHistoryId.value = null;
   lastRequest.value = { ...request };
   poemRating.value = null;

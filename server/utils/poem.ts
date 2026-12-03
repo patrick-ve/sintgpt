@@ -103,13 +103,16 @@ export const PoemRequestSchema = z.object({
   rewriteHint: z.string().max(POEM_INPUT_LIMITS.rewriteHint).optional(),
   previousPoem: z.string().max(POEM_INPUT_LIMITS.previousPoem).optional(),
   // The signed share of previousPoem. A free visitor's free rewrite needs it,
-  // to show that SintGPT wrote the poem it changes (freeRewrite.ts).
+  // to show that SintGPT wrote the poem it changes (freeRewrite.ts). Null
+  // when the poem on screen has no link (an edit that was too different, an
+  // old history entry): pages before 3 Dec 2026 sent null, and a buyer's
+  // rewrite with a wish got 400 for it.
   previousShare: z.object({
     s: z.string().max(400),
     l: z.enum(['nl', 'en']),
     d: z.string().max(64),
     sig: z.string().max(64),
-  }).optional(),
+  }).nullish().transform(share => share ?? undefined),
   // One ID per poem from the page, sent again with `retry` after a dropped
   // connection. The rate limit reads them (poemAttempt in rateLimit.ts).
   attempt: z.string().regex(/^[A-Za-z0-9-]{8,64}$/).optional(),
