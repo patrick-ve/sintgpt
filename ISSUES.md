@@ -9,9 +9,10 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 3 December 2026. Live version: `ec469d8f-3cac-4096-9dc4-25fa2a018443` (commit `f656a0d`: no import map for
-the entry chunk, so Safari before 16.4 runs the page; 30 `Client error` "Module specifier does not start with …"
-from 29 Nov to 3 Dec, Safari 15.6 in the Worker logs. Check that they stop).
+Last updated: 3 December 2026. Live version: `65047ad0-75cd-4c35-912f-09c50c7344d3` (commit `873d4c4`: a failed
+preview gives its count back). Before it, `ec469d8f` (commit `f656a0d`): no import map for the entry chunk, so Safari
+before 16.4 runs the page; 30 `Client error` "Module specifier does not start with …" from 29 Nov to 3 Dec, Safari
+15.6 in the Worker logs. Check that they stop.
 
 ## Priorities
 
