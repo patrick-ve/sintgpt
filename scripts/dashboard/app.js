@@ -168,7 +168,7 @@
     { id: 'payments', whole: true, label: 'Payments', value: r => (r.e === 'Payment verified' ? r.n : 0), format: int, axis: v => compact.format(v) },
     { id: 'revenue', label: 'Revenue', value: r => (r.e === 'Payment webhook' && r.detail === 'payment.succeeded' ? r.amount : 0), format: v => eurFormat.format(v), axis: v => `€${compact.format(v)}` },
     { id: 'conversion', label: 'Conversion', ratio: ['payments', 'views'], format: pct, axis: v => pct(v), points: true },
-    { id: 'cost', label: 'AI cost', value: r => (POEM.has(r.e) || r.e === 'Surprise ideas' ? r.cost : 0), format: v => usdFormat.format(v), axis: v => `$${compact.format(v)}`, neutral: true },
+    { id: 'cost', label: 'AI cost', value: r => (POEM.has(r.e) || r.e === 'Surprise ideas' || r.e === 'Surprise teaser' ? r.cost : 0), format: v => usdFormat.format(v), axis: v => `$${compact.format(v)}`, neutral: true },
   ];
   const metricById = id => METRICS.find(m => m.id === id) ?? METRICS[0];
 
@@ -236,7 +236,7 @@
   const EVENT_EMOJI = {
     'Generate poem': '📝', 'Regenerate poem': '🔁', 'Poem generation failed': '💥', 'Rate limited': '🚦',
     'Proceed to payment': '🛒', 'Payments unavailable': '🚫', 'Poem aborted': '🏃', 'Payment verified': '✅',
-    'Payment webhook': '🪝', 'Surprise ideas': '💡', 'Surprise ideas failed': '🫥', 'Gift claimed': '🎁',
+    'Payment webhook': '🪝', 'Surprise ideas': '💡', 'Surprise teaser': '🧩', 'Surprise unlocked': '🔓', 'Surprise ideas failed': '🫥', 'Gift claimed': '🎁',
     'MCP connect': '🔌', 'MCP tool': '🤖', 'Poem preview': '🫣', 'Poem unlocked': '🔓', 'Sale offer': '🏷️',
     'Page view': '👀', 'Form started': '✏️', 'Form refused': '⛔', 'No poems left': '🚧', 'Poem ready': '📜', 'Rate poem': '👍',
     'Edit poem': '✂️', 'Poem stream failed': '📡', 'Open poem from history': '📖', 'Open history': '📚',

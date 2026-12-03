@@ -67,7 +67,8 @@ export const TIERS: Record<TierId, Tier> = {
     poems: null,
     rewrites: true,
     extraDesigns: false,
-    surpriseIdeas: false,
+    // In Gezin since 3 Dec 2026 (the owner's choice); before, Hele familie only.
+    surpriseIdeas: true,
     validity: { kind: 'days', days: 365 },
   },
   familie: {

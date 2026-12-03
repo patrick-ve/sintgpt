@@ -68,9 +68,12 @@ export default defineNuxtConfig({
     // Kill switches, without a deploy: set NUXT_FREE_REWRITE=off to stop the
     // free visitor's free rewrite (server/utils/freeRewrite.ts), and
     // NUXT_POEM_PREVIEW=off to stop writing poems before payment
-    // (server/utils/poemPreview.ts). Both are on when empty.
+    // (server/utils/poemPreview.ts), and NUXT_SURPRISE_TEASER=off to stop
+    // writing surprise ideas after a poem (server/utils/surpriseTeaser.ts).
+    // All are on when empty.
     freeRewrite: '',
     poemPreview: '',
+    surpriseTeaser: '',
     public: {
       turnstileSiteKey: '',
       // Sorry for an outage, above the poem form, without a deploy:

@@ -25,8 +25,8 @@ Op https://sintgpt.com/lootjes vul je 3 tot 50 namen in. Niemand trekt zichzelf,
 SintGPT is nu te gebruiken op https://sintgpt.com. Het eerste gedicht is gratis. Daarna betaal je eenmalig, zonder abonnement:
 
 - **3 gedichten:** €3,99, geldig tot en met pakjesavond.
-- **Gezin:** €4,99, een jaar lang gedichten voor het hele gezin in één browser (hooguit 100 per dag), ook herschrijven.
-- **Hele familie:** €12,99, tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen en surprise-ideeën.
+- **Gezin:** €4,99, een jaar lang gedichten voor het hele gezin in één browser (hooguit 100 per dag), ook herschrijven, met surprise-ideeën.
+- **Hele familie:** €12,99, tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen.
 
 Lootjes trekken is gratis. Voorbeeldgedichten in alle zes stijlen staan op https://sintgpt.com/voorbeelden.
 

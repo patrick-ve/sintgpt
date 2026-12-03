@@ -14,6 +14,11 @@ export const SERVER_EVENTS = [
   'Payment webhook',
   'Surprise ideas',
   'Surprise ideas failed',
+  // Surprise ideas written after a poem for a visitor without Gezin or above
+  // (server/utils/surpriseTeaser.ts; cost fields like Surprise ideas), and the
+  // buyer who gets all 3 after paying.
+  'Surprise teaser',
+  'Surprise unlocked',
   'Gift claimed',
   // "Write first, then pay" (server/utils/poemPreview.ts): a poem written for a
   // free visitor without poems left (cost fields like Generate poem), and the

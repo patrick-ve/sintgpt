@@ -16,7 +16,7 @@ Based on: the code (`CLAUDE.md`, `utils/pricingTiers.ts`, `utils/poemLimits.ts`,
 | Deel gedicht | A short link (valid 90 days), WhatsApp, e-mail, Facebook, or the share sheet on a phone; the reader sees the poem on its own page. | all | live | `server/utils/poemShortLink.ts`, `components/SharedPoemView.vue` |
 | Mijn gedichten | Keeps your last 50 poems on your own device; no account. | all | live | `composables/usePoemHistory.ts` |
 | Eerst lezen, dan betalen | When the free poem is used, the Sint still writes the new poem; you read the first stanza and pay to read the rest (kept 2 hours). | Free | live | `server/utils/poemPreview.ts` |
-| Surprise-ideeën | 3 ideas for a surprise that fits the poem. | Hele familie | live | `server/utils/surprise.ts` |
+| Surprise-ideeën | 3 ideas for a surprise that fits the poem. | Gezin, Hele familie | live | `server/utils/surprise.ts` |
 | Lootjes trekken | Draws names on one phone; nobody draws their own name; nothing goes to the server. | all (free) | live | `pages/lootjes.vue`, `utils/lootjes.ts` |
 | Voorbeelden | Example poems in the six styles, each next to the input it came from (the people are made up). | all | live | `pages/voorbeelden.vue`, `utils/examplePoems.ts` |
 | Betaalde gedichten | 1 gedicht €1,99 and 3 gedichten €3,99 (until pakjesavond); Gezin €4,99 (365 days, at most 100 poems a day); Hele familie €12,99 (until pakjesavond next year). One payment, no subscription. | paid | live | `utils/pricingTiers.ts` |

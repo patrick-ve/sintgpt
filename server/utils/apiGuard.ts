@@ -73,7 +73,7 @@ export type ApiLimiter = 'PAYMENT_BURST' | 'LINKS_BURST';
  * surprise ideas, edits and events have their own limits in their handlers.
  */
 export function apiLimiter(method: string, path: string): ApiLimiter | null {
-  if (method === 'POST' && ['/api/payment/create-checkout', '/api/payment/claim-access', '/api/payment/claim-gift', '/api/poem/unlock'].includes(path)) {
+  if (method === 'POST' && ['/api/payment/create-checkout', '/api/payment/claim-access', '/api/payment/claim-gift', '/api/poem/unlock', '/api/poem/surprise-unlock'].includes(path)) {
     return 'PAYMENT_BURST';
   }
   if (path === '/api/share/links' || path.startsWith('/api/share/links/') || path === '/api/share/verify') {

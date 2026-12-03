@@ -61,6 +61,9 @@ const onAfterLeave = () => {
 const clearAll = () => {
   track('Clear history', { value: entries.value.length });
   clear();
+  // The privacy text promises that this button empties the browser's storage
+  // of what the visitor wrote: the surprise ideas hold the name too.
+  useSurpriseTeaser().clear();
   confirmingClear.value = false;
 };
 </script>

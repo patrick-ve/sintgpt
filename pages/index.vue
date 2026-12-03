@@ -14,6 +14,7 @@ import { hasOwnPhoto, sintStyleAvatar, sintStylePhoto, type SintStyle } from '~/
 import { isSignatureLine, poemFrame, salutation } from '~/utils/poemFrame';
 import { SURVEY_STORAGE_KEY, surveyOpen } from '~/utils/surveyForm';
 import type { PoemHistoryEntry } from '~/composables/usePoemHistory';
+import type { SurpriseIdea, SurpriseIdeaShape } from '~/composables/useSurpriseTeaser';
 import type { PaymentTrigger } from '~/components/PaymentModal.vue';
 
 const { generatePoem, isLoading, error, poem, isRateLimitError, rateLimitReason, retrying, share: generatedShare } =
@@ -49,6 +50,8 @@ const boughtPoems = computed(() => (ownedTier.value ? TIERS[ownedTier.value].poe
 // The lowest price on sale now, for "Vanaf €… schrijf je verder" and the preview button.
 const fromPrice = computed(() => formatPrice(lowestPriceCents.value, locale.value));
 const poemPreview = usePoemPreview();
+const surpriseTeaser = useSurpriseTeaser();
+const { writing: teaserWriting } = surpriseTeaser;
 const { preview: previewState, writing: previewWriting, unlocking: previewUnlocking } = poemPreview;
 
 // The free-poem counter reads localStorage, which the server cannot: until the
@@ -104,6 +107,9 @@ onMounted(async () => {
     poem.value = null;
     displayedRecipient.value = poemPreview.preview.value.recipient;
   }
+  // Surprise ideas from before a payment, for a buyer of Gezin or above whose
+  // access is known already. Otherwise the watch below opens them.
+  openTeaserIdeas();
 
   // Always take the draft, so an old one does not linger; use it only when
   // the visitor comes back from the payment page.
@@ -742,6 +748,7 @@ const runGeneration = async (request: PoemFormData, regenerate = false, hint?: s
       value: historyEntries.value.length,
     });
     offerSale();
+    writeSurpriseTeaser(request);
     if (hint) closeHint();
 
     // Save trial poem for unpaid users so it persists across page refreshes
@@ -995,22 +1002,32 @@ const copyShareLink = async () => {
   }, 2000);
 };
 
-// Surprise ideas for the poem on screen: part of Hele familie. Others see the
-// button too, and it opens the payment window with that tier selected.
-interface SurpriseIdea { title: string; materials: string; steps: string }
+// Surprise ideas for the poem on screen: part of Gezin and Hele familie. A
+// visitor without them gets the ideas written after each poem ("write first, then pay",
+// server/utils/surpriseTeaser.ts): the page shows the first one, and the other
+// two as blurred shapes that open the payment window with that tier selected.
+// Without a teaser (the limit, an error, the kill switch) they see the button
+// with a lock, as before.
 const surpriseIdeas = ref<SurpriseIdea[] | null>(null);
+// Whose ideas they are: ideas opened after a payment can be on screen without
+// the poem (the page reloaded on the way back).
+const surpriseRecipient = ref('');
 const surpriseLoading = ref(false);
 const surpriseError = ref(false);
+const surpriseRef = ref<HTMLElement | null>(null);
 const resetSurprise = () => {
   surpriseIdeas.value = null;
+  surpriseRecipient.value = '';
   surpriseError.value = false;
+  // Ideas opened after a payment stay in the browser until the next poem.
+  if (surpriseTeaser.teaser.value?.ideas) surpriseTeaser.clear();
 };
 
 const askSurpriseIdeas = async () => {
   if (!lastRequest.value || surpriseLoading.value) return;
   if (!hasFeature('surpriseIdeas')) {
     track('Show surprise ideas', { detail: 'locked' });
-    openPaymentModal('surprise', 'familie');
+    openPaymentModal('surprise', 'gezin');
     return;
   }
   track('Show surprise ideas', { detail: 'open' });
@@ -1023,12 +1040,70 @@ const askSurpriseIdeas = async () => {
       body: { name, present, revealPresent, funFacts, language },
     });
     surpriseIdeas.value = ideas;
+    surpriseRecipient.value = name.trim();
   } catch {
     surpriseError.value = true;
   } finally {
     surpriseLoading.value = false;
   }
 };
+
+// Ideas show under the poem they are for, or without a poem on screen.
+const showSurpriseIdeas = computed(() =>
+  !!surpriseIdeas.value && (!poem.value || !surpriseRecipient.value || surpriseRecipient.value === displayedRecipient.value));
+
+// The teaser of the poem on screen.
+const shownTeaser = computed(() => {
+  const teaser = surpriseTeaser.teaser.value;
+  return teaser && !teaser.ideas && poem.value && teaser.recipient === displayedRecipient.value && !hasFeature('surpriseIdeas')
+    ? teaser
+    : null;
+});
+const gezinPrice = computed(() => formatPrice(currentPriceCents('gezin'), locale.value));
+
+// After a finished poem. The server refuses when it has no ideas to give (the
+// limit of 3 a day, payments that do not work, the kill switch).
+const writeSurpriseTeaser = (request: PoemFormData) => {
+  if (hasFeature('surpriseIdeas') || paymentsUnavailable.value || !tiersOnSale.value.includes('gezin')) return;
+  // A rewrite for the same person keeps the ideas.
+  if (surpriseTeaser.teaser.value?.recipient === request.name.trim()) return;
+  const { name, present, revealPresent, funFacts, language } = request;
+  void surpriseTeaser.write({ name, present, revealPresent, funFacts, language });
+};
+
+// The shape of a hidden idea: the lines of its text, then what you need.
+// Widths in percent.
+const lockedBars = (shape: SurpriseIdeaShape): number[] => {
+  const lines = Math.min(4, Math.max(1, Math.ceil(shape.steps / 70)));
+  return [
+    ...Array.from({ length: lines }, (_, index) => (index === lines - 1 && lines > 1 ? 62 : 100)),
+    Math.min(80, Math.max(30, Math.round(shape.materials * 0.9))),
+  ];
+};
+
+const openSurpriseOffer = () => {
+  track('Show surprise ideas', { detail: 'teaser' });
+  openPaymentModal('surprise', 'gezin');
+};
+
+// With Gezin or above (a payment, a gift or a restore): open the ideas that
+// were written before. Expired or an error: the buyer asks for new ideas with
+// the button.
+const openTeaserIdeas = async () => {
+  const teaser = surpriseTeaser.teaser.value;
+  if (!teaser || !hasFeature('surpriseIdeas') || surpriseIdeas.value) return;
+  const openedBefore = !!teaser.ideas;
+  const result = await surpriseTeaser.unlock();
+  if (typeof result === 'string') return;
+  surpriseIdeas.value = result;
+  surpriseRecipient.value = teaser.recipient;
+  if (!openedBefore) {
+    nextTick(() => surpriseRef.value?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' }));
+  }
+};
+watch(() => hasFeature('surpriseIdeas'), (has) => {
+  if (has) openTeaserIdeas();
+});
 
 // The text under the submit button.
 const accessHint = computed(() => {
@@ -2444,34 +2519,17 @@ useHead({
               </button>
             </div>
 
-            <!-- Surprise ideas (Hele familie) for the poem from the form -->
+            <!-- Surprise ideas for the poem from the form. Gezin and Hele
+                 familie ask for them; others get one idea and the shape of the
+                 other two. -->
             <div
-              v-if="poem && lastRequest && !isLoading && !error && !isRateLimitError && !editing"
+              v-if="!isLoading && !error && !isRateLimitError && !editing && !showingPreview && (showSurpriseIdeas || shownTeaser || (poem && lastRequest))"
+              ref="surpriseRef"
               class="surprise"
             >
-              <button
-                v-if="!surpriseIdeas"
-                type="button"
-                class="poem-action"
-                :disabled="surpriseLoading"
-                :aria-haspopup="hasFeature('surpriseIdeas') ? undefined : 'dialog'"
-                @click="askSurpriseIdeas"
-              >
-                <UIcon
-                  :name="surpriseLoading ? 'i-heroicons-arrow-path' : hasFeature('surpriseIdeas') ? 'i-heroicons-gift' : 'i-heroicons-lock-closed'"
-                  class="size-[1.125rem]"
-                  :class="{ 'motion-safe:animate-spin': surpriseLoading }"
-                  aria-hidden="true"
-                />
-                {{ surpriseLoading ? t('poem.surprise.loading') : t('poem.surprise.button') }}
-                <span v-if="!hasFeature('surpriseIdeas')" class="surprise-tag">{{ t('payment.tiers.familie.name') }}</span>
-              </button>
-              <p v-if="surpriseError" role="alert" class="text-sm font-medium text-[#8b1538]">
-                {{ t('poem.surprise.error') }}
-              </p>
-              <section v-if="surpriseIdeas" aria-labelledby="surprise-title" class="surprise-ideas">
+              <section v-if="showSurpriseIdeas" aria-labelledby="surprise-title" class="surprise-ideas">
                 <h4 id="surprise-title" class="font-display font-bold text-xl text-[#8b1538]">
-                  {{ t('poem.surprise.title', { name: displayedRecipient }) }}
+                  {{ t('poem.surprise.title', { name: surpriseRecipient || displayedRecipient }) }}
                 </h4>
                 <ol class="surprise-list">
                   <li v-for="idea in surpriseIdeas" :key="idea.title" class="surprise-idea">
@@ -2481,6 +2539,64 @@ useHead({
                   </li>
                 </ol>
               </section>
+
+              <!-- Written before payment: the first idea, and the shape of the others -->
+              <section v-else-if="shownTeaser" aria-labelledby="surprise-teaser-title" class="surprise-ideas">
+                <h4 id="surprise-teaser-title" class="font-display font-bold text-xl text-[#8b1538]">
+                  {{ t('poem.surprise.teaserTitle', { name: shownTeaser.recipient }) }}
+                </h4>
+                <p class="mt-1 text-sm text-[#5c4a3d]">{{ t('poem.surprise.teaserIntro') }}</p>
+                <ol class="surprise-list">
+                  <li class="surprise-idea">
+                    <p class="font-bold text-[#3d0716]">{{ shownTeaser.idea.title }}</p>
+                    <p class="text-[0.9375rem] text-[#3b2a1f]">{{ shownTeaser.idea.steps }}</p>
+                    <p class="text-sm text-[#5c4a3d]"><strong>{{ t('poem.surprise.materials') }}:</strong> {{ shownTeaser.idea.materials }}</p>
+                  </li>
+                  <li v-for="(shape, index) in shownTeaser.hidden" :key="index" class="surprise-idea surprise-locked" aria-hidden="true">
+                    <span class="surprise-locked-label">
+                      <UIcon name="i-heroicons-lock-closed" class="size-3.5" aria-hidden="true" />
+                      {{ t('poem.surprise.lockedLabel', { number: index + 2 }) }}
+                    </span>
+                    <span class="surprise-bar surprise-bar-title" :style="{ width: `${Math.min(90, Math.max(30, Math.round(shape.title * 1.6)))}%` }" />
+                    <span v-for="(width, line) in lockedBars(shape)" :key="line" class="surprise-bar" :style="{ width: `${width}%` }" />
+                  </li>
+                </ol>
+                <div class="surprise-offer">
+                  <p class="sr-only">{{ t('poem.surprise.hidden') }}</p>
+                  <button type="button" class="btn-festive px-5 min-h-11" aria-haspopup="dialog" @click="openSurpriseOffer">
+                    {{ t('poem.surprise.unlock') }}
+                  </button>
+                  <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.surprise.unlockNote', { price: gezinPrice }) }}</p>
+                  <p v-if="gezinSale" class="m-0 text-sm font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}</p>
+                </div>
+              </section>
+
+              <p v-else-if="teaserWriting" role="status" class="surprise-wait">
+                <UIcon name="i-heroicons-arrow-path" class="size-[1.125rem] motion-safe:animate-spin" aria-hidden="true" />
+                {{ t('poem.surprise.teaserLoading') }}
+              </p>
+
+              <template v-else-if="poem && lastRequest">
+                <button
+                  type="button"
+                  class="poem-action"
+                  :disabled="surpriseLoading"
+                  :aria-haspopup="hasFeature('surpriseIdeas') ? undefined : 'dialog'"
+                  @click="askSurpriseIdeas"
+                >
+                  <UIcon
+                    :name="surpriseLoading ? 'i-heroicons-arrow-path' : hasFeature('surpriseIdeas') ? 'i-heroicons-gift' : 'i-heroicons-lock-closed'"
+                    class="size-[1.125rem]"
+                    :class="{ 'motion-safe:animate-spin': surpriseLoading }"
+                    aria-hidden="true"
+                  />
+                  {{ surpriseLoading ? t('poem.surprise.loading') : t('poem.surprise.button') }}
+                  <span v-if="!hasFeature('surpriseIdeas')" class="surprise-tag">{{ t('payment.tiers.gezin.name') }}</span>
+                </button>
+                <p v-if="surpriseError" role="alert" class="text-sm font-medium text-[#8b1538]">
+                  {{ t('poem.surprise.error') }}
+                </p>
+              </template>
             </div>
 
             <p
@@ -3373,6 +3489,48 @@ useHead({
   flex-direction: column;
   gap: 0.25rem;
   line-height: 1.45;
+}
+/* The ideas that come after payment: only their shape */
+.surprise-locked {
+  gap: 0.5rem;
+}
+.surprise-locked-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8b1538;
+}
+.surprise-bar {
+  display: block;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #8b1538 20%, transparent);
+  filter: blur(1.5px);
+}
+.surprise-bar-title {
+  height: 0.9rem;
+  background: color-mix(in srgb, #3d0716 34%, transparent);
+}
+.surprise-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d9c49a;
+}
+.surprise-wait {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #5c0f26;
 }
 .history-trigger:focus-visible {
   outline: 2px solid #f4cd60;

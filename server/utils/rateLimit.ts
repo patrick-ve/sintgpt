@@ -116,6 +116,17 @@ export const POEM_PREVIEW_LIMIT = {
   debounceMs: 10_000,
 } as const satisfies RateLimitRule;
 
+/**
+ * Visitors without Gezin or Hele familie, per IP: surprise ideas written
+ * after a poem, of which the page shows the first (surpriseTeaser.ts). A free
+ * visitor has a poem and a rewrite; a buyer of 3 gedichten has 3 poems.
+ */
+export const SURPRISE_TEASER_LIMIT = {
+  maxRequests: 3,
+  windowMs: DAY_MS,
+  debounceMs: 10_000,
+} as const satisfies RateLimitRule;
+
 /** The rule for a free visitor. */
 export function freeRateLimit(paymentsOn: boolean): RateLimitRule {
   return paymentsOn ? POEM_RATE_LIMIT : PAYMENTS_DOWN_RATE_LIMIT;

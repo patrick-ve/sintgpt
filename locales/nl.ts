@@ -248,6 +248,13 @@ export default {
       title: 'Surprise-ideeën voor {name}',
       materials: 'Nodig',
       error: 'Het bedenken lukte niet. Probeer het nog eens.',
+      teaserLoading: 'De Sint bedenkt ook een surprise…',
+      teaserTitle: 'De Sint bedacht ook 3 surprises voor {name}',
+      teaserIntro: 'Het eerste idee krijg je van de Sint.',
+      lockedLabel: 'Idee {number}',
+      hidden: 'De andere 2 ideeën lees je met Gezin.',
+      unlock: 'Lees alle 3 ideeën',
+      unlockNote: 'Met Gezin ({price}) krijg je bij elk gedicht 3 surprise-ideeën en schrijf je zoveel gedichten als je wilt.',
     },
     wait: 'Even geduld: je kunt over {seconds} seconden een nieuw gedicht maken.',
     fairUse: 'Je hebt de afgelopen 24 uur 100 gedichten gemaakt. Dat is het maximum per dag. Probeer het later opnieuw.',
@@ -325,7 +332,7 @@ export default {
       {
         question: 'Is SintGPT gratis?',
         answer:
-          'Je eerste gedicht is gratis, met alles erop en eraan: delen, kopiëren en opslaan als PDF. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen en surprise-ideeën)..',
+          'Je eerste gedicht is gratis, met alles erop en eraan: delen, kopiëren en opslaan als PDF. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven, met surprise-ideeën bij elk gedicht) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen).',
       },
       {
         question:
@@ -403,7 +410,7 @@ export default {
     intro: {
       rewriteTier: 'Gedichten herschrijven met AI zit in Gezin en Hele familie. Wat je invulde, blijft staan.',
       credits: 'Je gedicht is geschreven. Wil je verder schrijven? Wat je invulde, blijft staan. | Je {count} gedichten zijn geschreven. Wil je verder schrijven? Wat je invulde, blijft staan.',
-      surprise: 'Surprise-ideeën bij je gedicht horen bij Hele familie.',
+      surprise: 'Surprise-ideeën bij je gedicht horen bij Gezin en Hele familie.',
       design: 'Dit PDF-ontwerp hoort bij Hele familie.',
       preview: 'Je eerste gedicht kreeg je van de Sint. Je nieuwe gedicht is al geschreven en staat voor je klaar: na het betalen lees je het meteen helemaal.',
     },
@@ -423,24 +430,24 @@ export default {
         name: '1 gedicht',
         note: '',
         features: ['1 gedicht, voor wie je maar wilt', 'Tot en met pakjesavond {season}'],
-        missing: ['Gedichten herschrijven met AI'],
+        missing: ['Gedichten herschrijven met AI', 'Surprise-ideeën'],
       },
       drie: {
         name: '3 gedichten',
         note: '',
         features: ['3 gedichten, voor wie je maar wilt', "Alle stijlen en rijmschema's", 'Tot en met pakjesavond {season}'],
-        missing: ['Gedichten herschrijven met AI'],
+        missing: ['Gedichten herschrijven met AI', 'Surprise-ideeën'],
       },
       gezin: {
         name: 'Gezin',
         note: 'Bij {count} gedichten minder dan €1 per gedicht',
-        features: ['Zoveel gedichten als je wilt', 'Gedichten herschrijven met AI', 'Een jaar lang'],
+        features: ['Zoveel gedichten als je wilt', 'Gedichten herschrijven met AI', 'Surprise-ideeën bij elk gedicht', 'Een jaar lang'],
         missing: [],
       },
       familie: {
         name: 'Hele familie',
         note: 'Ook volgend jaar',
-        features: ['Alles van Gezin', 'Tot en met pakjesavond {nextSeason}', '2 extra PDF-ontwerpen', 'Surprise-ideeën bij elk gedicht'],
+        features: ['Alles van Gezin', 'Tot en met pakjesavond {nextSeason}', '2 extra PDF-ontwerpen'],
         missing: [],
       },
     },
@@ -480,7 +487,7 @@ export default {
     giftFailedMessage: 'De link is verlopen of niet compleet. Vraag degene die hem stuurde om een nieuwe.',
     giftFullTitle: 'Deze cadeaulink is al in gebruik',
     giftFullMessage: 'De link werkt in 3 browsers, en die zijn al gekozen. Open SintGPT op een van die apparaten, of stuur ons een bericht via de contactpagina.',
-    successMessage: 'Schrijf zoveel gedichten als je wilt, voor het hele gezin.',
+    successMessage: 'Schrijf zoveel gedichten als je wilt, voor het hele gezin. Bij elk gedicht kun je surprise-ideeën vragen.',
     successMessageCredits: 'Je kunt nog {count} gedicht schrijven, tot en met pakjesavond. | Je kunt nog {count} gedichten schrijven, tot en met pakjesavond.',
     successMessageFamilie: 'Schrijf zoveel gedichten als je wilt, ook volgend jaar. Bij elk gedicht kun je surprise-ideeën vragen.',
     successMessageFamilieSeason: 'Schrijf zoveel gedichten als je wilt, tot en met pakjesavond. Bij elk gedicht kun je surprise-ideeën vragen.',
@@ -795,6 +802,7 @@ export default {
           heading: 'Wat je invult voor een gedicht',
           body: [
             'Om een gedicht te schrijven sturen we wat je in het formulier invult (zoals de naam, het cadeau en de weetjes, en bij herschrijven je wens en het vorige gedicht) naar onze AI-diensten: Vercel AI Gateway en het AI-model van Google. Bij een storing gebruiken we het model van OpenAI. Deze diensten kunnen de gegevens buiten de Europese Unie verwerken.',
+            'Na een gedicht bedenkt SintGPT met dezelfde gegevens (de naam, het cadeau en de weetjes) ook 3 surprise-ideeën, via dezelfde AI-diensten. Het eerste idee zie je meteen. De andere krijgt je browser versleuteld mee; je leest ze met Gezin of Hele familie. We bewaren ze niet op een server.',
             'SintGPT bewaart wat je invult niet op een server. We schrijven het ook niet in onze logs. Vul geen gevoelige gegevens in, zoals gezondheid, geloof of adressen.',
             'Vraag je een gedicht aan in een AI-assistent, zoals ChatGPT of Claude, dan stuurt die assistent wat je vertelde (zoals de naam en de weetjes) naar onze MCP-server. Die maakt er een link van naar het ingevulde formulier en bewaart niets. De gegevens staan in de link na het #-teken; dat deel stuurt je browser niet naar onze server. Wat de assistent zelf bewaart, regelt de privacyverklaring van die assistent.',
             'Grondslag: het uitvoeren van de dienst waar je om vraagt.',
@@ -803,7 +811,7 @@ export default {
         {
           heading: 'Op je eigen apparaat',
           body: [
-            'Je gedichten, je taalkeuze, het aantal gratis gedichten dat je gebruikte en of je je gratis herschrijving gebruikte staan in de opslag van je browser (localStorage). Is je gratis gedicht op en schrijf je toch een nieuw gedicht, dan staan ook het begin ervan en een code om het na het betalen te openen in die opslag, tot hooguit 2 uur. Ze verlaten je apparaat niet. Je wist ze met "Alles wissen" onder Mijn gedichten, of door de websitegegevens in je browser te wissen.',
+            'Je gedichten, je taalkeuze, het aantal gratis gedichten dat je gebruikte en of je je gratis herschrijving gebruikte staan in de opslag van je browser (localStorage). Is je gratis gedicht op en schrijf je toch een nieuw gedicht, dan staan ook het begin ervan en een code om het na het betalen te openen in die opslag, tot hooguit 2 uur. De surprise-ideeën bij je laatste gedicht staan er hooguit 7 dagen. Ze verlaten je apparaat niet. Je wist ze met "Alles wissen" onder Mijn gedichten, of door de websitegegevens in je browser te wissen.',
             'Ga je betalen, dan bewaren we ook wat je in het formulier invulde, zodat het er nog staat als je terugkomt. We wissen het zodra je terug bent. Kom je niet binnen 2 uur terug, dan gebruiken we het niet meer en wissen we het bij je volgende bezoek.',
             'Trek je lootjes op sintgpt.com/lootjes, dan staan de namen en de lootjes alleen op je apparaat, tot je een nieuwe trekking begint. We sturen ze niet naar een server.',
           ],
@@ -896,8 +904,8 @@ export default {
             'Na je gratis gedicht kies je uit de mogelijkheden hieronder. Het betaalvenster toont welke er nu te koop zijn. Je betaalt één keer; de prijzen zijn inclusief btw. Er is geen abonnement.',
             '1 gedicht kost €1,99. Je schrijft 1 gedicht, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
             '3 gedichten kost €3,99. Je schrijft 3 gedichten, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
-            'Gezin kost €6,99. Tot en met 5 december 2026 geldt de Sinterklaasprijs van €3,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt, en je kunt gedichten herschrijven.',
-            'Hele familie kost €12,99. Je krijgt alles van Gezin, tot en met de tweede pakjesavond na je betaling: betaal je vóór 6 december 2026, dan tot en met 5 december 2027. Je krijgt ook 2 extra PDF-ontwerpen en surprise-ideeën bij je gedichten.',
+            'Gezin kost €6,99. Tot en met 5 december 2026 geldt de Sinterklaasprijs van €3,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt. Je kunt gedichten herschrijven en bij elk gedicht surprise-ideeën vragen.',
+            'Hele familie kost €12,99. Je krijgt alles van Gezin, tot en met de tweede pakjesavond na je betaling: betaal je vóór 6 december 2026, dan tot en met 5 december 2027. Je krijgt ook 2 extra PDF-ontwerpen.',
             'Bij Gezin en Hele familie schrijf je zoveel gedichten als je redelijkerwijs nodig hebt, met een maximum van 100 gedichten per 24 uur; surprise-ideeën tellen mee. Zo houden we de dienst betaalbaar.',
             'Je schrijft in de browser waarmee je betaalde. In een andere browser ga je verder met je betalings-ID. Wil je later meer, dan koop je een andere mogelijkheid los; wat je al betaalde, verrekenen we niet.',
             'Je betaalt aan Dodo Payments. Dodo is de verkoper (merchant of record) en stuurt je de factuur. Voor de betaling gelden ook de voorwaarden van Dodo.',

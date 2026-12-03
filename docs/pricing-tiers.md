@@ -11,7 +11,7 @@ Open Dodo and Cloudflare steps: `docs/dodo-payments-todo.md`.
 | Poems | 3 in total | as many as you like, max 100/day | as many as you like, max 100/day |
 | Valid | until the next pakjesavond | 365 days from payment | until the second pakjesavond |
 | Rewrites ("Gedichten herschrijven met AI") | no | yes | yes |
-| Extra | – | – | 2 extra PDF designs, surprise ideas |
+| Extra | – | surprise ideas (since 3 Dec 2026; before, Hele familie only) | surprise ideas, 2 extra PDF designs |
 
 Source of truth: `utils/pricingTiers.ts`.
 

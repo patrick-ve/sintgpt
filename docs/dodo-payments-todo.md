@@ -79,8 +79,8 @@ With `npm run dev` (or the local Worker preview), buy each tier with a Dodo test
 
 - [ ] 3 gedichten: the page says "Je kunt nog 3 gedichten schrijven". After 3 poems the
       payment window opens with Gezin selected. "Herschrijf dit gedicht" opens the window too.
-- [ ] Gezin: as many poems as you like; rewrites work.
-- [ ] Hele familie: "Bedenk een surprise" gives 3 ideas; the PDF designs Goudfolie and
+- [ ] Gezin: as many poems as you like; rewrites work; "Bedenk een surprise" gives 3 ideas.
+- [ ] Hele familie: the PDF designs Goudfolie and
       Stoomboot download.
 - [ ] Restore access with the payment ID in another browser, for each tier.
 - [ ] Refund a test payment in Dodo; check that the ID can no longer restore access.

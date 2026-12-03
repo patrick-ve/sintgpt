@@ -1,16 +1,16 @@
 import { consola } from 'consola';
-import { createGateway, generateText, Output } from 'ai';
 import { trackServerEvent } from '../../utils/analytics';
 import { paidAccess } from '../../utils/paymentCookie';
 import { checkPoemRateLimit } from '../../utils/poemRateLimit';
 import { FLASH_MODEL, estimateCostUsd } from '../../utils/poem';
 import { BUYER_RATE_LIMIT } from '../../utils/rateLimit';
-import { buildSurprisePrompt, SurpriseIdeasSchema, SurpriseRequestSchema, trimIdeas } from '../../utils/surprise';
+import { SurpriseRequestSchema } from '../../utils/surprise';
+import { writeSurpriseIdeas } from '../../utils/surpriseIdeas';
 import { TIERS } from '../../../utils/pricingTiers';
 
 /**
- * Three surprise ideas for the recipient of the poem on screen. Part of the
- * Hele familie tier; it counts towards the buyer's daily cap like a poem.
+ * Three surprise ideas for the recipient of the poem on screen. Part of
+ * Gezin and Hele familie; it counts towards the buyer's daily cap like a poem.
  */
 export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig(event);
@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   if (!access || !TIERS[access.tier].surpriseIdeas) {
     throw createError({
       statusCode: 403,
-      statusMessage: 'Surprise ideas are part of Hele familie',
+      statusMessage: 'Surprise ideas are part of Gezin and Hele familie',
       data: { reason: 'tier' },
     });
   }
@@ -44,27 +44,18 @@ export default defineEventHandler(async (event) => {
 
   const startedAt = Date.now();
   try {
-    const gateway = createGateway({ apiKey: runtimeConfig.aiGatewayApiKey || undefined });
-    const result = await generateText({
-      model: gateway(FLASH_MODEL),
-      prompt: buildSurprisePrompt(parsed.data),
-      output: Output.object({ schema: SurpriseIdeasSchema }),
-      temperature: 1,
-      maxRetries: 2,
-      // Ideas need little thought; keep the wait short.
-      providerOptions: { google: { thinkingConfig: { thinkingLevel: 'low' } } },
-    });
+    const { ideas, usage } = await writeSurpriseIdeas(runtimeConfig.aiGatewayApiKey, parsed.data);
     trackServerEvent(event, 'Surprise ideas', {
       language: parsed.data.language,
       plan: 'paid',
       tier: access.tier,
       detail: FLASH_MODEL,
-      inputTokens: result.usage.inputTokens ?? 0,
-      outputTokens: result.usage.outputTokens ?? 0,
-      costUsd: estimateCostUsd(result.usage, FLASH_MODEL),
+      inputTokens: usage.inputTokens ?? 0,
+      outputTokens: usage.outputTokens ?? 0,
+      costUsd: estimateCostUsd(usage, FLASH_MODEL),
       totalSeconds: Math.round((Date.now() - startedAt) / 100) / 10,
     });
-    return trimIdeas(result.output);
+    return { ideas };
   } catch (error: any) {
     // The message only: AI SDK errors can carry the whole prompt.
     consola.error('Surprise ideas failed:', error?.message);

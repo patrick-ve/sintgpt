@@ -174,6 +174,17 @@ describe('pricing tiers', () => {
     expect(currentPriceCents('familie', new Date(end - 1))).toBe(1299);
   });
 
+  // 3 Dec 2026: surprise ideas moved from Hele familie to Gezin.
+  it('gives surprise ideas with Gezin and Hele familie, not with a fixed number of poems', () => {
+    expect(TIERS.gezin.surpriseIdeas).toBe(true);
+    expect(TIERS.familie.surpriseIdeas).toBe(true);
+    expect(TIERS.drie.surpriseIdeas).toBe(false);
+    expect(TIERS.een.surpriseIdeas).toBe(false);
+    // What Hele familie still has above Gezin.
+    expect(TIERS.gezin.extraDesigns).toBe(false);
+    expect(TIERS.familie.extraDesigns).toBe(true);
+  });
+
   it('sells a single poem for €1,99, until pakjesavond, without rewrites', () => {
     expect(TIERS.een).toMatchObject({ priceCents: 199, poems: 1, rewrites: false, extraDesigns: false, surpriseIdeas: false });
     // "Voor €2 meer schrijf je 3 gedichten".

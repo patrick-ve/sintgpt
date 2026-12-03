@@ -7,6 +7,7 @@ import {
   GIFT_CLAIM_RULE,
   POEM_PREVIEW_LIMIT,
   POEM_RATE_LIMIT,
+  SURPRISE_TEASER_LIMIT,
   type PoemAttempt,
   type RateLimitRule,
   type RateLimitVerdict,
@@ -16,9 +17,10 @@ import {
  * Who a limit applies to: a free visitor by IP, a buyer by payment, or the
  * browsers that claimed one season gift code (by gift ID). `rewrite` and
  * `preview` count a free visitor's free rewrite and poems written before
- * payment, by IP, apart from the free poem.
+ * payment, by IP, apart from the free poem. `surprise` counts the surprise
+ * ideas written after a poem for a visitor without Gezin or Hele familie, by IP.
  */
-export type RateLimitSubject = { kind: 'ip' | 'buyer' | 'gift' | 'rewrite' | 'preview'; id: string };
+export type RateLimitSubject = { kind: 'ip' | 'buyer' | 'gift' | 'rewrite' | 'preview' | 'surprise'; id: string };
 
 interface DurableObjectNamespaceLike {
   idFromName(name: string): unknown;
@@ -40,6 +42,7 @@ const RULES: Record<RateLimitSubject['kind'], RateLimitRule> = {
   gift: GIFT_CLAIM_RULE,
   rewrite: FREE_REWRITE_LIMIT,
   preview: POEM_PREVIEW_LIMIT,
+  surprise: SURPRISE_TEASER_LIMIT,
 };
 
 // Per isolate: for the Node build, and when Cloudflare cannot be reached.
@@ -50,6 +53,7 @@ const memory = {
   gift: createRateLimiter(GIFT_CLAIM_RULE),
   rewrite: createRateLimiter(FREE_REWRITE_LIMIT),
   preview: createRateLimiter(POEM_PREVIEW_LIMIT),
+  surprise: createRateLimiter(SURPRISE_TEASER_LIMIT),
 };
 
 /**

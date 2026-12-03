@@ -7,6 +7,7 @@ import { VUE_MARKER } from '../../scripts/strip-comments';
 import { signAccessToken, signLegacyAccessToken } from '../../server/utils/paymentAccess';
 import type { TierId } from '../../utils/pricingTiers';
 import { signPoemShare } from '../../server/utils/poemShare';
+import { sealIdeas } from '../../server/utils/surpriseTeaser';
 import { encodePoem, encodeText } from '../../utils/poemLink';
 import { readPoemStream } from '../../utils/poemStream';
 
@@ -27,6 +28,10 @@ await setup({
 async function createPage(path?: string, options?: Parameters<typeof createNuxtPage>[1]) {
   const page = await createNuxtPage(undefined, options);
   await page.route('**/*.mp4', route => route.abort());
+  // After each poem the page asks for surprise ideas (a model call). Off,
+  // unless a test gives its own answer.
+  await page.route('**/api/poem/surprise-teaser', route =>
+    route.fulfill({ status: 503, json: { statusCode: 503, data: { reason: 'unavailable' } } }));
   // test-utils' own goto waits for hydration with this value.
   if (path) await page.goto(url(path), options?.javaScriptEnabled === false ? {} : { waitUntil: 'hydration' as never });
   return page;
@@ -2183,7 +2188,7 @@ describe('pricing tiers', () => {
     await page.close();
   }, 30_000);
 
-  it('opens with Hele familie selected for a locked surprise or PDF design', async () => {
+  it('opens with Gezin selected for a locked surprise and Hele familie for a PDF design', async () => {
     const page = await createPage();
     await paymentsWork(page);
     await page.route('**/api/poem/generate', route =>
@@ -2195,8 +2200,10 @@ describe('pricing tiers', () => {
 
     await page.getByRole('button', { name: /Bedenk een surprise/ }).click();
     const dialog = page.locator('dialog[open]');
-    await dialog.getByText('Surprise-ideeën bij je gedicht horen bij Hele familie.').waitFor();
-    expect(await dialog.locator('input[value=familie]').isChecked()).toBe(true);
+    await dialog.getByText('Surprise-ideeën bij je gedicht horen bij Gezin en Hele familie.').waitFor();
+    expect(await dialog.locator('input[value=gezin]').isChecked()).toBe(true);
+    // 3 gedichten says that it has none.
+    expect(await dialog.locator('[data-tier=drie]').textContent()).toContain('Surprise-ideeën');
     await page.keyboard.press('Escape');
 
     await page.getByRole('button', { name: 'Opslaan als PDF' }).click();
@@ -2266,17 +2273,114 @@ describe('pricing tiers', () => {
     expect(await res.json()).toMatchObject({ hasAccess: true, tier: 'gezin', poemsLeft: null });
   });
 
-  it('keeps surprise ideas for Hele familie', async () => {
+  it('keeps surprise ideas for Gezin and Hele familie', async () => {
     const ask = async (tier: TierId) => fetch('/api/poem/surprise', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', cookie: `sintgpt-access=${await buyerToken(`pay_surprise_${tier}`, tier)}` },
       body: JSON.stringify({ name: '' }),
     });
     expect((await fetch('/api/poem/surprise', { method: 'POST', body: '{}' })).status).toBe(403);
-    expect((await ask('gezin')).status).toBe(403);
-    // Hele familie gets past the tier check; the empty name stops it before the AI.
+    expect((await ask('drie')).status).toBe(403);
+    // Gezin and Hele familie get past the tier check; the empty name stops them before the AI.
+    expect((await ask('gezin')).status).toBe(400);
     expect((await ask('familie')).status).toBe(400);
   });
+
+  const SURPRISE_IDEAS = [
+    { title: 'Een reuzenkoffiebeker', materials: 'karton, bruine verf, watten', steps: 'Rol het karton tot een beker. Verf hem bruin. Leg het cadeau onder de watten.' },
+    { title: 'De racefiets van wc-rollen', materials: 'wc-rollen, ijzerdraad', steps: 'Buig twee wielen van ijzerdraad. Plak de rollen als frame.' },
+    { title: 'Een gouden laptop', materials: 'schoenendoos, goudverf', steps: 'Knip de doos open als een laptop en verf hem goud.' },
+  ];
+
+  it('opens surprise ideas written before payment only for Gezin and Hele familie', async () => {
+    const { locked } = await sealIdeas(SURPRISE_IDEAS, 'e2e-access-secret');
+    const unlock = async (token: string, tier?: TierId) => fetch('/api/poem/surprise-unlock', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(tier ? { cookie: `sintgpt-access=${await buyerToken(`pay_teaser_${tier}`, tier)}` } : {}),
+      },
+      body: JSON.stringify({ locked: token }),
+    });
+    expect((await unlock(locked)).status).toBe(403);
+    expect((await unlock(locked, 'drie')).status).toBe(403);
+    const opened = await unlock(locked, 'gezin');
+    expect(opened.status).toBe(200);
+    expect(await opened.json()).toEqual({ ideas: SURPRISE_IDEAS });
+    expect((await unlock(locked, 'familie')).status).toBe(200);
+
+    expect((await unlock('v1.AAAA.BBBB', 'familie')).status).toBe(400);
+    expect((await unlock('', 'familie')).status).toBe(400);
+    const old = await sealIdeas(SURPRISE_IDEAS, 'e2e-access-secret', Date.now() - 8 * 24 * 60 * 60 * 1000);
+    expect((await unlock(old.locked, 'familie')).status).toBe(410);
+
+    // Gezin asks for ideas directly, so it gets no teaser.
+    const teaser = await fetch('/api/poem/surprise-teaser', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', cookie: `sintgpt-access=${await buyerToken('pay_teaser_direct', 'gezin')}` },
+      body: JSON.stringify({ name: 'Sanne', language: 'dutch' }),
+    });
+    expect(teaser.status).toBe(409);
+  });
+
+  it('shows one surprise idea after a poem and the other two with Gezin', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.route('**/api/poem/generate', route =>
+      route.fulfill({ status: 200, contentType: 'text/event-stream', body: poemStream('Een gratis gedicht.') }));
+    const { locked, expiresAt } = await sealIdeas(SURPRISE_IDEAS, 'e2e-access-secret');
+    const sent: unknown[] = [];
+    await page.route('**/api/poem/surprise-teaser', (route) => {
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({ json: {
+        idea: SURPRISE_IDEAS[0],
+        hidden: [{ title: 26, steps: 58, materials: 21 }, { title: 17, steps: 49, materials: 22 }],
+        locked,
+        expiresAt,
+      } });
+    });
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.fill('#poem-facts', 'drinkt veel koffie');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.getByText('Een gratis gedicht.').waitFor({ timeout: 15_000 });
+
+    await page.getByRole('heading', { name: 'De Sint bedacht ook 3 surprises voor Sanne' }).waitFor();
+    await page.getByText('Een reuzenkoffiebeker').waitFor();
+    expect(sent).toHaveLength(1);
+    // Only what the ideas need: no style, rhyme scheme or length.
+    expect(sent[0]).toEqual({ name: 'Sanne', present: '', revealPresent: true, funFacts: 'drinkt veel koffie', language: 'dutch' });
+    expect(await page.locator('.surprise-locked').count()).toBe(2);
+    expect(await page.getByText('racefiets').count()).toBe(0);
+    expect(await page.getByText('gouden laptop').count()).toBe(0);
+    // The locked button made way for the ideas.
+    expect(await page.getByRole('button', { name: /Bedenk een surprise/ }).count()).toBe(0);
+
+    await page.getByRole('button', { name: 'Lees alle 3 ideeën' }).click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByText('Surprise-ideeën bij je gedicht horen bij Gezin en Hele familie.').waitFor();
+    expect(await dialog.locator('input[value=gezin]').isChecked()).toBe(true);
+    await page.keyboard.press('Escape');
+    // The price of Gezin: the Sinterklaasprijs while it runs, the usual price after it.
+    await page.getByText(/Met Gezin \(€[36],99\) krijg je bij elk gedicht 3 surprise-ideeën en schrijf je zoveel gedichten als je wilt\./).waitFor();
+
+    // After a reload the free poem and its idea are back, without a new call.
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.getByText('Een reuzenkoffiebeker').waitFor();
+    expect(sent).toHaveLength(1);
+
+    // Back from the payment page with Gezin: the server opens all 3.
+    await page.context().addCookies([{ name: 'sintgpt-access', value: await buyerToken('pay_teaser_ui', 'gezin'), url: url('/') }]);
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.getByRole('heading', { name: 'Surprise-ideeën voor Sanne' }).waitFor();
+    await page.getByText('De racefiets van wc-rollen').waitFor();
+    await page.getByText('Een gouden laptop').waitFor();
+    expect(await page.locator('.surprise-locked').count()).toBe(0);
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('sintgpt-surprise-teaser') || 'null'));
+    expect(stored.locked).toBeUndefined();
+    expect(stored.ideas).toHaveLength(3);
+    await page.close();
+  }, 60_000);
 
   it('sells only tiers with a product, and never takes a product ID from the browser', async () => {
     const status = (await (await fetch('/api/payment/status')).json()) as { tiers: string[] };

@@ -69,6 +69,17 @@ export const FUNNELS: Funnel[] = [
     note: 'The last two steps count every Gezin checkout and payment, also those that did not come from the offer. "Dismissed" is not a step: see the event list.',
   },
   {
+    id: 'surprise',
+    label: 'Surprise ideas',
+    steps: [
+      { name: 'Got one idea after a poem', hint: 'server', events: ['Surprise teaser'] },
+      { name: 'Asked for all 3', hint: 'browser', events: ['Show surprise ideas'], details: ['teaser'] },
+      { name: 'Read all 3 after paying', hint: 'server', events: ['Surprise unlocked'] },
+    ],
+    costEvent: 'Surprise teaser',
+    note: 'A visitor without Gezin or Hele familie gets one surprise idea after a poem and the other two as blurred shapes. "Read all 3" is the ideas opened after a payment, a gift or a restore. A checkout does not say which window it came from: the payment window of this funnel is "Show payment modal" with "surprise", which also counts the locked button.',
+  },
+  {
     id: 'shared',
     label: 'Shared poems',
     steps: [

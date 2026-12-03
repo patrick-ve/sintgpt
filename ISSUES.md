@@ -61,6 +61,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
+| [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Built 3 Dec, not deployed; surprise ideas moved to Gezin |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -166,7 +167,11 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 
 ### #7 Surprise ideas not tested with a real AI call
 
-- **Status:** open.
+- **Status:** open for the button of Hele familie; the model call itself is tested.
+- **3 Dec 2026:** two live calls of `writeSurpriseIdeas` (the call both routes use)
+  with made-up input: 3 ideas each, 13.2 s and 3.6 s, $0.0020 and $0.0012, Dutch and
+  English, in the order easy, medium, striking. The button in the page with a real
+  Hele familie cookie is still not tested.
 - **What:** the e2e tests check access (403 for others, 400 for an empty form)
   but never call the model. The prompt, the structured output and the
   `thinkingLevel: 'low'` option through AI Gateway are not tested live.
@@ -785,6 +790,40 @@ Owner steps:
   hourly, below $5 every 10 minutes. Balance on 2 Dec at 22:45: $13.37.
 - **Open:** a fallback model when the poem model fails before the first word (AI Gateway
   model list); the owner contacts the two buyers.
+
+### #47 Surprise ideas: one free, two with Gezin
+
+- **Status:** built 3 Dec 2026, not deployed.
+- **Why:** on 3 Dec the payment window was not the leak (5 opened, 4 paid) and a
+  preview sold 3 of 4 payments, but a visitor with one finished poem had no reason
+  to want more (sale card: 31 shown, 1 opened). The surprise ideas sat behind a lock
+  at €12,99 and nobody saw one.
+- **What:** after each poem from the form, a visitor without Gezin or Hele familie
+  gets 3 surprise ideas written (`POST /api/poem/surprise-teaser`). The page shows the
+  first and the other two as blurred shapes; "Lees alle 3 ideeën" opens the payment
+  window with Gezin. After the payment the page opens all 3 without a new model call.
+  Details and safeguards: "Surprise teaser" in `CLAUDE.md`.
+- **Tier (the owner's decision, 3 Dec 2026):** surprise ideas moved from Hele familie
+  to Gezin (`TIERS.gezin.surpriseIdeas`), so the 2 other ideas cost €3,99 until the end
+  of 5 Dec and €6,99 after it, not €12,99. Every Gezin buyer, also one from before,
+  now has "Bedenk een surprise". Hele familie keeps the second season and the 2 extra
+  PDF designs. Changed with it: the tier cards, the FAQ, the terms, the privacy text,
+  `llms.txt`, the JSON-LD (from the cards), `docs/pricing-tiers.md`, the press release
+  draft. Not changed: the gift mail text (`scripts/giftMail.ts`, sent on 17 Nov) and
+  the survey reward, which name surprise ideas as part of Hele familie; that is still true.
+- **Cost:** about $0.002 per poem (Flash, low thinking), at most 3 per IP per day.
+  Nothing is stored on the server.
+- **Decisions for the owner:**
+  1. The page asks for the ideas by itself after a poem, with the same form data. The
+     privacy text now says so. The other way is a button the visitor presses.
+  2. Under a free poem the Sinterklaasprijs card and this block now both show, and both
+     offer Gezin.
+  3. Hele familie now has 2 extras above Gezin (a second season, 2 extra PDF designs)
+     for €6 to €9 more.
+- **Measure:** the "Surprise ideas" funnel (`Surprise teaser` → `Show surprise ideas`
+  `teaser` → `Surprise unlocked`) and the Gezin payments.
+- **Off without a deploy:** `! npx wrangler secret put NUXT_SURPRISE_TEASER --name sintgpt`
+  with the value `off`.
 
 ## Findings
 
