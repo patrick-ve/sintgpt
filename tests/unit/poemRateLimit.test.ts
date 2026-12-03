@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { checkPoemRateLimit, rateLimitIp } from '../../server/utils/poemRateLimit';
+import { checkPoemRateLimit, rateLimitIp, releasePoemCount } from '../../server/utils/poemRateLimit';
+import { POEM_PREVIEW_LIMIT } from '../../server/utils/rateLimit';
 
 describe('rateLimitIp', () => {
   it('keeps an IPv4 address as it is', () => {
@@ -100,5 +101,26 @@ describe('checkPoemRateLimit', () => {
   it('uses memory outside Cloudflare', async () => {
     const event = { context: {} } as unknown as H3Event;
     expect(await checkPoemRateLimit(event, { kind: 'buyer', id: 'pay_mem' })).toEqual({ ok: true });
+  });
+
+  // 2 Dec 2026: previews that failed in the outage still used one of the 2.
+  it('gives a failed preview back, so the visitor can try again', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-03T12:00:00Z') });
+    try {
+      const event = { context: {} } as unknown as H3Event;
+      const subject = { kind: 'preview', id: '198.51.100.4' } as const;
+      const attempt = (id: string) => ({ id, retry: false });
+      expect(await checkPoemRateLimit(event, subject, POEM_PREVIEW_LIMIT, attempt('preview-a'))).toEqual({ ok: true });
+      vi.advanceTimersByTime(11_000);
+      expect(await checkPoemRateLimit(event, subject, POEM_PREVIEW_LIMIT, attempt('preview-b'))).toEqual({ ok: true });
+      expect(await releasePoemCount(event, subject, 'preview-b')).toBe(true);
+      vi.advanceTimersByTime(11_000);
+      expect(await checkPoemRateLimit(event, subject, POEM_PREVIEW_LIMIT, attempt('preview-c'))).toEqual({ ok: true });
+      vi.advanceTimersByTime(11_000);
+      expect(await checkPoemRateLimit(event, subject, POEM_PREVIEW_LIMIT, attempt('preview-d')))
+        .toMatchObject({ ok: false, reason: 'limit' });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

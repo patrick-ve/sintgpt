@@ -4,7 +4,7 @@ import { formFacts, trackServerEvent } from '../../utils/analytics';
 import { clientDisconnectSignal } from '../../utils/clientDisconnect';
 import { paidAccess } from '../../utils/paymentCookie';
 import { paymentsAvailable } from '../../utils/paymentsStatus';
-import { checkPoemRateLimit, rateLimitIp } from '../../utils/poemRateLimit';
+import { checkPoemRateLimit, rateLimitIp, releasePoemCount } from '../../utils/poemRateLimit';
 import { POEM_PREVIEW_LIMIT } from '../../utils/rateLimit';
 import {
   newPreviewId,
@@ -45,8 +45,15 @@ export default defineEventHandler(async (event) => {
   }
 
   const ip = getHeader(event, 'cf-connecting-ip') || getRequestIP(event, { xForwardedFor: true }) || 'unknown';
+  // Gives the preview back when no poem came (set below once it counted).
+  let releasePreview = async (): Promise<boolean> => false;
   if (!import.meta.dev) {
-    const verdict = await checkPoemRateLimit(event, { kind: 'preview', id: rateLimitIp(ip) }, POEM_PREVIEW_LIMIT);
+    // The server's own attempt ID: the page does not retry a preview, so it
+    // only serves to give back this one count (releaseAttempt in rateLimit.ts).
+    const subject = { kind: 'preview', id: rateLimitIp(ip) } as const;
+    const attemptId = crypto.randomUUID();
+    const verdict = await checkPoemRateLimit(event, subject, POEM_PREVIEW_LIMIT, { id: attemptId, retry: false });
+    if (verdict.ok) releasePreview = () => releasePoemCount(event, subject, attemptId);
     if (!verdict.ok) {
       consola.warn(`Preview limit: ${verdict.reason}`);
       trackServerEvent(event, 'Rate limited', { detail: `preview:${verdict.reason}`, plan: 'free' });
@@ -78,6 +85,7 @@ export default defineEventHandler(async (event) => {
   // Always the poem model, also with an NUXT_AI_GATEWAY_MODEL override.
   const modelId = POEM_MODEL;
   const startedAt = Date.now();
+  const disconnect = clientDisconnectSignal(event);
 
   try {
     const result = await generateText({
@@ -88,7 +96,7 @@ export default defineEventHandler(async (event) => {
       temperature: 1,
       maxRetries: 3,
       providerOptions: poemProviderOptions(modelId),
-      abortSignal: clientDisconnectSignal(event),
+      abortSignal: disconnect,
     });
     const text = result.text.trim();
     if (!text) throw new Error('Empty poem');
@@ -118,6 +126,10 @@ export default defineEventHandler(async (event) => {
     // The message only: AI SDK errors can carry the whole prompt.
     consola.error('Preview failed:', error?.message);
     trackServerEvent(event, 'Poem generation failed', { ...fields, detail: `preview:${error?.name ?? 'error'}` });
+    // No poem (a gateway failure, an empty answer): the try does not use one
+    // of the 2 previews. On 2 Dec 2026 failed previews used them up in the
+    // outage. A visitor who left keeps the count, as with a poem.
+    if (!disconnect.aborted) await releasePreview().catch(() => false);
     throw createError({ statusCode: 502, statusMessage: 'The poem service is not available' });
   }
 });
