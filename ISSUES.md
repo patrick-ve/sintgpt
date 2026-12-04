@@ -9,8 +9,9 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 4 December 2026. Live version: `69697a64-686b-4bab-83d8-1ddc361a2255` (hourly Telegram
-update, #46). Before it, `4bc102e0` (commit `ccd8244`:
+Last updated: 4 December 2026. Live version: `d383df96-9a48-411c-92e0-f9e6c5539aa4` (commit `f8c8774`: conversion
+changes, #49). Before it, `69697a64` (commit `bbc55d3`: hourly Telegram
+update, #46). Before that, `4bc102e0` (commit `ccd8244`:
 Sinterklaasprijs by count, 100 places, #43). Before that, `8afb51e1` (commit `d1b8ec6`: A/B test
 copy gate, #48). Before that, `924e3545` (commit `78d6ebb`: Telegram 3-hourly update, silent outage alert, short
 sale lines, quiet night, credit alert below $7.50; #46). Before that,
@@ -68,7 +69,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
 | [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate live 4 Dec (8afb51e1); preview test is a plan for Nov 2027 |
-| [#49](#49-conversion-review-4-december-and-tests-for-november-2027) | High | Conversion review 4 Dec; tests for Nov 2027 | Built 4 Dec, not deployed; tests for 2027 are a plan |
+| [#49](#49-conversion-review-4-december-and-tests-for-november-2027) | High | Conversion review 4 Dec; tests for Nov 2027 | Live 4 Dec (d383df96); measure "Saw the preview" and `Sale offer` `write`; tests for 2027 are a plan |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -958,7 +959,9 @@ Owner steps:
     checkouts within 30 s of the window. The rewrite window: 37 opens, 0 checkouts all season.
   - 6 of 13 checkouts from a preview window were for 1 gedicht; at the Sinterklaasprijs the
     nudge said "Voor €2 meer schrijf je 3 gedichten" while €2 more bought Gezin.
-- **Built 4 Dec 2026 (not deployed):**
+- **Live 4 Dec 2026, about 14:45 Dutch time, as `d383df96` (commit `f8c8774`):** smoke test passed; checked live in a
+  new browser with the owner cookie and every poem, checkout and event route mocked (texts, nudge, sale card;
+  the events are covered by the e2e tests, because the owner cookie sends none).
   1. Event `Preview shown` (`visible`/`hidden`/`restored`) and a step "Saw the preview" in the
      preview funnel. `Poem preview` minus it is the visitors who left during the wait.
   2. No price in the preview's wait text and button. The price is a line under the button.
