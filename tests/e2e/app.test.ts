@@ -2678,6 +2678,54 @@ describe('A/B test copy gate', () => {
     await page.close();
   }, 45_000);
 
+  it('group B, whole flow: lock → payment window → checkout → back → the free poem copies', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.addInitScript(() => localStorage.setItem('sintgpt-experiment',
+      JSON.stringify({ ...JSON.parse(localStorage.getItem('sintgpt-experiment') ?? '{}'), copyGate: 'B' })));
+    const checkouts: Record<string, unknown>[] = [];
+    await page.route('**/api/payment/create-checkout', (route) => {
+      checkouts.push(route.request().postDataJSON());
+      return route.fulfill({ json: { checkoutUrl: url('/?payment_id=pay_ok&status=succeeded') } });
+    });
+    await page.route('**/api/payment/claim-access', route => route.fulfill({ json: { status: 'granted', tier: 'gezin' } }));
+    await page.route('**/api/poem/generate', route => route.fulfill({
+      status: 200, contentType: 'text/event-stream', body: poemStream('Lieve Sanne,\nje bent een schat.'),
+    }));
+    const events: Record<string, unknown>[] = [];
+    await page.route('**/api/events', route => route.continue());
+    page.on('request', (request) => {
+      if (request.url().endsWith('/api/events')) events.push(JSON.parse(request.postData() ?? '{}'));
+    });
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.evaluate(() => navigator.clipboard.writeText('leeg'));
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.locator('.copy-gate-note').waitFor({ timeout: 15_000 });
+
+    await page.getByRole('button', { name: 'Kopieer gedicht' }).click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByText('Kopiëren en opslaan als PDF kan na een aankoop').waitFor();
+    expect(await dialog.locator('input[value=gezin]').isChecked()).toBe(true);
+    await dialog.getByRole('button', { name: 'Verder met Gezin · €3,99' }).click();
+
+    await page.getByText('Gelukt!').first().waitFor({ timeout: 15_000 });
+    expect(checkouts).toEqual([expect.objectContaining({ tier: 'gezin' })]);
+    // The free poem is still on screen, and now copies.
+    await page.getByText('je bent een schat.').first().waitFor();
+    expect(await page.locator('.copy-gate-note').count()).toBe(0);
+    await page.getByRole('button', { name: 'Kopieer gedicht' }).click();
+    await page.getByText('Gekopieerd! Hoe vind je dit gedicht?').waitFor();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('je bent een schat.');
+    // The payment counts for group B, and the browser is marked as paid.
+    await expect.poll(() => named(events, 'Payment succeeded')).toHaveLength(1);
+    expect(named(events, 'Payment succeeded')[0]).toMatchObject({ experiment: 'copy-gate:B' });
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('sintgpt-experiment') ?? 'null')))
+      .toEqual({ copyGate: 'B', paid: true });
+    await page.close();
+  }, 60_000);
+
   it('group B with a purchase: copy works', async () => {
     const page = await createPage();
     await page.addInitScript(() => localStorage.setItem('sintgpt-experiment', JSON.stringify({ copyGate: 'B' })));
