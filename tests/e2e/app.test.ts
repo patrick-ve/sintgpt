@@ -2726,6 +2726,98 @@ describe('A/B test copy gate', () => {
     await page.close();
   }, 60_000);
 
+  it('group B on a phone: the share sheet stays free, copy and PDF are locked', async () => {
+    const page = await createPage(undefined, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await paymentsWork(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('sintgpt-experiment', JSON.stringify({ copyGate: 'B' }));
+      const w = window as unknown as { shares: ShareData[] };
+      w.shares = [];
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: ShareData) => { w.shares.push(data); } });
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    });
+    const poem = 'De Sint zag oma Truus met een taart op het plein,\nzij at hem alleen op, want hij was nogal klein.';
+    const share = await signPoemShare(poem, 'nl', 'e2e-access-secret');
+    const chunks = poem.match(/\S+\s*/g)!.map(delta => ({ type: 'text-delta', id: '0', delta }));
+    const sse = [...chunks, { type: 'data-share', data: share }]
+      .map(chunk => `data: ${JSON.stringify(chunk)}\n\n`).join('') + 'data: [DONE]\n\n';
+    await page.route('**/api/poem/generate', route => route.fulfill({ status: 200, contentType: 'text/event-stream', body: sse }));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Oma Truus');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.locator('.copy-gate-note').waitFor({ timeout: 15_000 });
+
+    await page.getByRole('button', { name: 'Deel gedicht' }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { shares: ShareData[] }).shares.length)).toBe(1);
+    expect(await page.locator('dialog[open]').count()).toBe(0);
+    const shared = (await page.evaluate(() => (window as unknown as { shares: ShareData[] }).shares))[0]!;
+    expect(`${shared.text ?? ''} ${shared.url ?? ''}`).toMatch(/gedicht|sintgpt/i);
+
+    await page.getByRole('button', { name: 'Kopieer gedicht' }).click();
+    await page.locator('dialog[open]').getByText('Kopiëren en opslaan als PDF kan na een aankoop').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('dialog[open]').waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: 'Opslaan als PDF' }).click();
+    await page.locator('dialog[open]').getByText('Kopiëren en opslaan als PDF kan na een aankoop').waitFor();
+    // The page is not wider than the phone.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.close();
+  }, 45_000);
+
+  it('group B in English: the note and the window explain the lock', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('locale', 'en');
+      localStorage.setItem('sintgpt-experiment', JSON.stringify({ copyGate: 'B' }));
+    });
+    await page.route('**/api/poem/generate', route => route.fulfill({
+      status: 200, contentType: 'text/event-stream', body: poemStream('Dear Emma,\nyou are a star.'),
+    }));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Emma');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.getByText('Reading and sharing are free. Copying and saving as PDF come with a purchase').waitFor({ timeout: 15_000 });
+    await page.getByRole('button', { name: 'Copy poem' }).click();
+    await page.locator('dialog[open]').getByText('Copying and saving it as a PDF come with a purchase').waitFor();
+    await page.close();
+  }, 45_000);
+
+  it('group B: the note names the lowest price on sale, and payments that do not work remove the lock', async () => {
+    const page = await createPage();
+    let available = true;
+    await page.route('**/api/payment/status', route =>
+      route.fulfill({ json: { available, tiers: ['een', 'drie', 'gezin', 'familie'] } }));
+    await page.addInitScript(() => localStorage.setItem('sintgpt-experiment', JSON.stringify({ copyGate: 'B' })));
+    await page.route('**/api/poem/generate', route => route.fulfill({
+      status: 200, contentType: 'text/event-stream', body: poemStream('Lieve Sanne,\nje bent een schat.'),
+    }));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.getByText('kan na een aankoop, vanaf €1,99').waitFor({ timeout: 15_000 });
+
+    // Dodo refuses checkouts now: the window says so, and after it the lock is gone.
+    available = false;
+    await page.getByRole('button', { name: 'Kopieer gedicht' }).click();
+    await page.locator('dialog[open]').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('dialog[open]').waitFor({ state: 'detached' });
+    await expect.poll(() => page.locator('.copy-gate-note').count()).toBe(0);
+    await page.close();
+  }, 45_000);
+
+  it('the events endpoint takes the group and refuses anything else', async () => {
+    const post = (body: unknown) => fetch('/api/events', {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.77' }, body: JSON.stringify(body),
+    });
+    expect((await post({ name: 'Copy gate', detail: 'copy', experiment: 'copy-gate:B' })).status).toBe(204);
+    expect((await post({ name: 'Experiment', detail: 'copy-gate:A', experiment: 'copy-gate:A' })).status).toBe(204);
+    expect((await post({ name: 'Copy to clipboard' })).status).toBe(204);
+    expect((await post({ name: 'Copy gate', experiment: 'copy-gate:C' })).status).toBe(400);
+    expect((await post({ name: 'Copy gate', experiment: 'Oma Truus' })).status).toBe(400);
+  });
+
   it('group B with a purchase: copy works', async () => {
     const page = await createPage();
     await page.addInitScript(() => localStorage.setItem('sintgpt-experiment', JSON.stringify({ copyGate: 'B' })));

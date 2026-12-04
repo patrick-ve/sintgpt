@@ -85,6 +85,11 @@ const { preview: previewState, writing: previewWriting, unlocking: previewUnlock
 // The free-poem counter reads localStorage, which the server cannot: until the
 // page is mounted it shows what the server rendered, so hydration matches.
 const mounted = ref(false);
+// When the lock shows, ask which tiers are on sale and whether payments work:
+// the note names the lowest real price, and the lock goes away while Dodo is down.
+watch(copyLocked, (locked) => {
+  if (locked) refreshPaymentsStatus();
+});
 onMounted(() => {
   mounted.value = true;
 });
