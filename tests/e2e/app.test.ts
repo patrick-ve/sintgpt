@@ -1972,6 +1972,12 @@ describe('free rewrite and write first, then pay', () => {
     await page.addInitScript(() => {
       localStorage.setItem('sinterklaas-payment', JSON.stringify({ poemCount: 1 }));
     });
+    const events: Array<{ name?: string; detail?: string }> = [];
+    // Chromium shows a beacon's body only to a routed request.
+    await page.route('**/api/events', route => route.continue());
+    page.on('request', (request) => {
+      if (request.url().endsWith('/api/events')) events.push(JSON.parse(request.postData() ?? '{}'));
+    });
     const sent: unknown[] = [];
     await page.route('**/api/poem/preview', async (route) => {
       sent.push(route.request().postDataJSON());
@@ -1989,10 +1995,18 @@ describe('free rewrite and write first, then pay', () => {
     // Every poem, the preview too, comes from Gemini 3.1 Pro: about a minute.
     await page.locator('#poem-form').getByText('Klaar in ongeveer een minuut.').waitFor();
     await page.locator('#poem-form button[type=submit]').click();
-    // The wait says up front what comes: the first lines, then the whole poem after paying.
-    await page.getByText('Over ongeveer een minuut zie je hier de eerste regels van je nieuwe gedicht. Het hele gedicht lees je daarna, vanaf €3,99.').waitFor();
+    // The wait says up front what comes: the start for free, then a choice. No price yet.
+    const writing = page.locator('.poem-writing-container');
+    await writing.getByText('Over ongeveer een minuut lees je hier gratis het begin van je nieuwe gedicht. Daarna kies je of je het hele gedicht wilt lezen.').waitFor();
+    expect(await writing.innerText()).not.toContain('€');
     await page.getByText('Regel twee rijmt erop.').waitFor({ timeout: 15_000 });
-    await page.getByRole('button', { name: 'Lees het hele gedicht · vanaf €3,99' }).waitFor();
+    // The button has no price in it; the price is the line under it, then the
+    // Sinterklaasprijs and what lowers the risk: Gezin rewrites the poem.
+    const offer = page.locator('.preview-offer');
+    expect(await offer.getByRole('button').innerText()).toBe('Lees het hele gedicht');
+    expect(await offer.locator('.preview-price').innerText()).toBe('Vanaf €3,99, eenmalig.');
+    expect(await offer.locator('.preview-rewrite').innerText()).toBe('Nog niet naar wens? Met Gezin herschrijf je het gedicht zo vaak je wilt.');
+    await expect.poll(() => events).toContainEqual(expect.objectContaining({ name: 'Preview shown', detail: 'visible' }));
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ name: 'Sanne' });
     expect(await page.locator('.preview-bar').count()).toBe(7);
@@ -2150,7 +2164,8 @@ describe('pricing tiers', () => {
     expect(await dialog.locator('input[value=gezin]').isChecked()).toBe(true);
     expect(await dialog.locator('.pay-method-ideal').isVisible()).toBe(true);
     await dialog.getByText('1 gedicht · €1,99').click();
-    await dialog.getByText('Voor €2 meer schrijf je 3 gedichten.').waitFor();
+    // At the Sinterklaasprijs Gezin costs the same as 3 gedichten: the step up names Gezin.
+    await dialog.getByText('Voor €2 meer kies je Gezin: zoveel gedichten als je wilt, met herschrijven en surprise-ideeën.').waitFor();
     const bodies: unknown[] = [];
     await page.route('**/api/payment/create-checkout', (route) => {
       bodies.push(route.request().postDataJSON());
@@ -2201,7 +2216,7 @@ describe('pricing tiers', () => {
   it('shows Gezin at the usual price, without a sale or a bar, when its places are sold', async () => {
     const page = await createPage();
     await page.route('**/api/payment/status', route =>
-      route.fulfill({ json: { available: true, tiers: ['drie', 'gezin', 'familie'], sales: { gezin: 0 } } }));
+      route.fulfill({ json: { available: true, tiers: ['een', 'drie', 'gezin', 'familie'], sales: { gezin: 0 } } }));
     await page.addInitScript(() => {
       localStorage.setItem('sinterklaas-payment', JSON.stringify({ poemCount: 1 }));
     });
@@ -2214,8 +2229,60 @@ describe('pricing tiers', () => {
     expect(await dialog.locator('.sale-meter, .tier-sale').count()).toBe(0);
     await dialog.locator('[data-tier=drie]').click();
     await dialog.getByText('Voor €3 meer schrijf je met Gezin zoveel gedichten als je wilt.').waitFor();
+    // The single poem names 3 gedichten again: Gezin now costs more than that.
+    await dialog.getByText('1 gedicht · €1,99').click();
+    await dialog.getByText('Voor €2 meer schrijf je 3 gedichten.').waitFor();
     await page.close();
   }, 30_000);
+
+  it('starts the next poem from the Sinterklaasprijs card under a free poem, and still opens Gezin from it', async () => {
+    const open = async () => {
+      const page = await createPage();
+      await page.route('**/api/payment/status', route =>
+        route.fulfill({ json: { available: true, tiers: ['een', 'drie', 'gezin', 'familie'], sales: { gezin: 97 } } }));
+      await page.route('**/api/poem/generate', route => route.fulfill({
+        status: 200, contentType: 'text/event-stream', body: poemStream('Lieve Sanne,\nje bent een schat.'),
+      }));
+      const events: Record<string, unknown>[] = [];
+      // Chromium shows a beacon's body only to a routed request.
+      await page.route('**/api/events', route => route.continue());
+      page.on('request', (request) => {
+        if (request.url().endsWith('/api/events')) events.push(JSON.parse(request.postData() ?? '{}'));
+      });
+      await page.goto(url('/'), { waitUntil: 'networkidle' });
+      await page.fill('#poem-name', 'Sanne');
+      await page.fill('#poem-facts', 'Drinkt te veel koffie');
+      await page.locator('#poem-form button[type=submit]').click();
+      const card = page.locator('.sale-offer');
+      await card.waitFor({ timeout: 15_000 });
+      return { page, card, events };
+    };
+
+    // The main button: a clean form for the next recipient, no payment window.
+    const { page, card, events } = await open();
+    await card.getByText('Nog 97 van de 100 voor deze prijs.').waitFor();
+    expect(await card.getByRole('button').allInnerTexts()).toEqual(['Schrijf nog een gedicht', 'Bekijk Gezin', 'Nee, dank je']);
+    await card.getByRole('button', { name: 'Schrijf nog een gedicht' }).click();
+    await card.waitFor({ state: 'detached' });
+    expect(await page.locator('dialog[open]').count()).toBe(0);
+    expect(await page.inputValue('#poem-name')).toBe('');
+    expect(await page.inputValue('#poem-facts')).toBe('');
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('poem-name');
+    // The poem stays on screen, and the card does not come back.
+    await page.getByText('je bent een schat.').waitFor();
+    expect(await page.evaluate(() => localStorage.getItem('sintgpt-sale-offer'))).toBe('write');
+    await expect.poll(() => events.filter(event => event.name === 'Sale offer').map(event => event.detail)).toEqual(['shown', 'write']);
+    expect(events.some(event => event.name === 'New poem')).toBe(false);
+    await page.close();
+
+    // "Bekijk Gezin" opens the payment window with Gezin, as before.
+    const second = await open();
+    await second.card.getByRole('button', { name: 'Bekijk Gezin' }).click();
+    const dialog = second.page.locator('dialog[open]');
+    await dialog.getByRole('button', { name: 'Verder met Gezin · €3,99' }).waitFor();
+    await expect.poll(() => second.events.filter(event => event.name === 'Sale offer').map(event => event.detail)).toEqual(['shown', 'opened']);
+    await second.page.close();
+  }, 60_000);
 
   it('opens with Gezin selected for a locked surprise and Hele familie for a PDF design', async () => {
     const page = await createPage();

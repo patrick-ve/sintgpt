@@ -199,7 +199,7 @@ describe('pricing tiers', () => {
 
   it('sells a single poem for €1,99, until pakjesavond, without rewrites', () => {
     expect(TIERS.een).toMatchObject({ priceCents: 199, poems: 1, rewrites: false, extraDesigns: false, surpriseIdeas: false });
-    // "Voor €2 meer schrijf je 3 gedichten".
+    // "Voor €2 meer schrijf je 3 gedichten" (or Gezin, while it costs no more than 3 gedichten).
     expect(TIERS.drie.priceCents - TIERS.een.priceCents).toBe(200);
     expect(decidePaymentAccess(
       { status: 'succeeded', created_at: '2026-11-27T12:00:00Z', product_cart: [{ product_id: 'pdt_een' }] },

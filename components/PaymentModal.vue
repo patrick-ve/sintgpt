@@ -102,7 +102,16 @@ const upgradeNudge = computed(() => {
     return t(key, { difference: amount });
   };
   if (selectedTier.value === 'drie' && tiersOnSale.value.includes('gezin')) return nudge('drie', 'gezin', 'payment.tiers.nudge');
-  if (selectedTier.value === 'een' && tiersOnSale.value.includes('drie')) return nudge('een', 'drie', 'payment.tiers.singleNudge');
+  if (selectedTier.value === 'een' && tiersOnSale.value.includes('drie')) {
+    // While Gezin costs no more than 3 gedichten (the Sinterklaasprijs), the same
+    // step up buys Gezin: name the better offer (6 of 13 checkouts after a
+    // preview were for 1 gedicht, 4 Dec 2026).
+    const gezinIsBetter = tiersOnSale.value.includes('gezin')
+      && currentPriceCents('gezin', salesLeft.value) <= currentPriceCents('drie', salesLeft.value);
+    return gezinIsBetter
+      ? nudge('een', 'gezin', 'payment.tiers.singleNudgeGezin')
+      : nudge('een', 'drie', 'payment.tiers.singleNudge');
+  }
   return '';
 });
 

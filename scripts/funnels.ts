@@ -50,23 +50,24 @@ export const FUNNELS: Funnel[] = [
     steps: [
       { name: 'Tried without poems left', hint: 'browser', events: ['No poems left'], detailPrefix: 'free' },
       { name: 'Got a preview', hint: 'server', events: ['Poem preview'] },
+      { name: 'Saw the preview', hint: 'browser', events: ['Preview shown'], details: ['visible', 'hidden'] },
       { name: 'Opened the window from it', hint: 'browser', events: ['Show payment modal'], details: ['preview'] },
       { name: 'Read the whole poem', hint: 'server', events: ['Poem unlocked'], details: ['new'] },
     ],
     costEvent: 'Poem preview',
-    note: '"Read the whole poem" is a preview unlocked after a payment, a gift or a restore. A checkout does not say which window it came from, so the funnel ends at the unlock. One visitor can try several times without poems left.',
+    note: '"Read the whole poem" is a preview unlocked after a payment, a gift or a restore. A checkout does not say which window it came from, so the funnel ends at the unlock. One visitor can try several times without poems left. "Saw the preview" exists since 4 Dec 2026 (0 before): it counts previews that reached an open page, so "Got a preview" minus this step is the visitors who left during the wait. Until 27 Nov 2026 and since 4 Dec 2026 the button of the preview has no price in it.',
   },
   {
     id: 'sale',
     label: 'Sinterklaasprijs',
     steps: [
       { name: 'Saw the offer', hint: 'browser', events: ['Sale offer'], details: ['shown'] },
-      { name: 'Opened it', hint: 'browser', events: ['Sale offer'], details: ['opened'] },
+      { name: 'Started a next poem or opened Gezin', hint: 'browser', events: ['Sale offer'], details: ['write', 'opened'] },
       { name: 'Saw the window from it', hint: 'browser', events: ['Show payment modal'], details: ['sale'] },
       { name: 'Went to checkout for Gezin', hint: 'server', events: ['Proceed to payment'], tier: 'gezin' },
       { name: 'Paid for Gezin', hint: 'server', events: ['Payment verified'], details: ['return'], tier: 'gezin' },
     ],
-    note: 'The last two steps count every Gezin checkout and payment, also those that did not come from the offer. "Dismissed" is not a step: see the event list.',
+    note: 'The last two steps count every Gezin checkout and payment, also those that did not come from the offer. "Dismissed" is not a step: see the event list. Since 4 Dec 2026 the main button of the card starts the next poem ("write"), which leads to the preview funnel; "Bekijk Gezin" ("opened") opens the window.',
   },
   {
     id: 'surprise',

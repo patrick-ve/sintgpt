@@ -74,6 +74,11 @@ export const CLIENT_EVENTS = [
   // The line after a copy that offers the survey: shown, opened or dismissed.
   'Survey offer',
   'Sale offer',
+  // "Write first, then pay": the start of the poem is on the page. Detail
+  // visible/hidden (was the tab in view when it arrived) or restored (a
+  // preview from before a reload or the payment page). The server's
+  // "Poem preview" minus these is the visitors who left during the wait.
+  'Preview shown',
   'PDF failed',
   'Copy failed',
   'Copy share link',

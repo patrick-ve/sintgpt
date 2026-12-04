@@ -141,6 +141,7 @@ onMounted(async () => {
     showingPreview.value = true;
     poem.value = null;
     displayedRecipient.value = poemPreview.preview.value.recipient;
+    track('Preview shown', { detail: 'restored' });
   }
   // Surprise ideas from before a payment, for a buyer of Gezin or above whose
   // access is known already. Otherwise the watch below opens them.
@@ -512,7 +513,11 @@ watch(gezinSale, (sale) => {
   if (sale && poem.value && !isLoading.value) offerSale();
 });
 
-function closeSaleOffer(how: 'opened' | 'dismissed') {
+// `write`: the main button. It starts the next poem, which a visitor without
+// poems left gets as a preview ("write first, then pay"): the card opened the
+// payment window 4 times in 465 shows, while about 9 in 10 payments followed a
+// preview (4 Dec 2026). `opened`: "Bekijk Gezin", the payment window as before.
+function closeSaleOffer(how: 'write' | 'opened' | 'dismissed') {
   saleOffer.value = false;
   track('Sale offer', { detail: how });
   try {
@@ -521,6 +526,23 @@ function closeSaleOffer(how: 'opened' | 'dismissed') {
     // Private mode: the offer may show once more.
   }
   if (how === 'opened') openPaymentModal('sale', 'gezin');
+  if (how === 'write') emptyRecipient();
+}
+
+// A clean form for the next recipient, with the name field in focus.
+function emptyRecipient() {
+  formData.value = {
+    ...formData.value,
+    name: '',
+    present: '',
+    funFacts: '',
+    revealPresent: true,
+    writtenBy: '',
+    writtenForAudience: '',
+  };
+  showNameError.value = false;
+  scrollToForm();
+  nextTick(() => document.getElementById('poem-name')?.focus({ preventScroll: true }));
 }
 
 function offerSurvey() {
@@ -616,6 +638,9 @@ const startPreview = async (request: PoemFormData = { ...formData.value }, after
   const result = await poemPreview.write(request);
   if (result === 'ok') {
     poemAnnouncement.value = t('poem.preview.ready');
+    // The server counts every preview it writes; this counts the ones that
+    // reached a page, and whether the tab was in view after the minute of waiting.
+    track('Preview shown', { detail: document.visibilityState === 'visible' ? 'visible' : 'hidden' });
     return;
   }
   // No preview (KV off, the limit, an error): the payment window as before,
@@ -824,19 +849,8 @@ const regeneratePoem = async () => {
 // language stay, because people often keep them for the whole family. The
 // poem on screen stays too (it is in the history), and so does its rewrite.
 const startNewPoem = () => {
-  formData.value = {
-    ...formData.value,
-    name: '',
-    present: '',
-    funFacts: '',
-    revealPresent: true,
-    writtenBy: '',
-    writtenForAudience: '',
-  };
-  showNameError.value = false;
+  emptyRecipient();
   track('New poem');
-  scrollToForm();
-  nextTick(() => document.getElementById('poem-name')?.focus({ preventScroll: true }));
 };
 
 const ratePoem = (vote: 'up' | 'down') => {
@@ -2282,9 +2296,11 @@ useHead({
                     <p class="m-0 font-display font-bold text-xl text-[#8b1538]">{{ t('poem.preview.title') }}</p>
                     <p class="m-0 text-[#5c0f26]">{{ t('poem.preview.text') }}</p>
                     <button type="button" class="btn-festive px-6 min-h-12 text-lg" @click="openPaymentModal('preview')">
-                      {{ t('poem.preview.button', { fromPrice }) }}
+                      {{ t('poem.preview.button') }}
                     </button>
+                    <p class="preview-price m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.price', { fromPrice }) }}</p>
                     <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
+                    <p v-if="tiersOnSale.includes('gezin')" class="preview-rewrite m-0 text-[#5c0f26]">{{ t('poem.preview.rewrite') }}</p>
                     <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.keep') }}</p>
                   </div>
                 </div>
@@ -2436,7 +2452,10 @@ useHead({
                     <SaleMeter v-bind="gezinSaleLeft" />
                   </template>
                   <p class="sale-offer-actions">
-                    <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('opened')">
+                    <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('write')">
+                      {{ t('payment.sale.offerWrite') }}
+                    </button>
+                    <button type="button" class="survey-offer-dismiss sale-offer-open" @click="closeSaleOffer('opened')">
                       {{ t('payment.sale.offerButton') }}
                     </button>
                     <button type="button" class="survey-offer-dismiss" @click="closeSaleOffer('dismissed')">

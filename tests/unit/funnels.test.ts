@@ -38,10 +38,11 @@ describe('funnels', () => {
 
   it('print each step with the share of the step before', () => {
     const preview = FUNNELS.find(f => f.id === 'preview')!;
-    const lines = funnelLines(preview, { step_1: '40', step_2: 20, step_3: 0, step_4: '2', cost_usd: 1.234 });
+    const lines = funnelLines(preview, { step_1: '40', step_2: 20, step_3: 0, step_4: '2', step_5: 1, cost_usd: 1.234 });
     expect(lines[0]).toBe(`  1. ${preview.steps[0]!.name}: 40`);
     expect(lines[1]).toContain(': 20 (50% of the step before)');
     expect(lines[3]).toContain(': 2 (nobody at the step before)');
+    expect(lines[4]).toContain(': 1 (50% of the step before)');
     expect(lines.at(-1)).toBe('  Cost of "Poem preview": $1.23');
   });
 });

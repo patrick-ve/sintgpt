@@ -54,7 +54,7 @@ const TIMELINE_EVENTS = [
   'Generate poem', 'Regenerate poem', 'Poem aborted', 'Rate limited', 'No poems left', 'Form refused',
   'Show payment modal', 'Close payment modal', 'Proceed to payment', 'Payment returned', 'Payment verified',
   'Payment succeeded', 'Access restored', 'Restore failed', 'Poem retry', 'Rate poem', 'Edit poem',
-  'Contact sent', 'Contact refused', 'Contact failed', 'Surprise ideas', 'Surprise unlocked', 'Poem preview', 'Poem unlocked',
+  'Contact sent', 'Contact refused', 'Contact failed', 'Surprise ideas', 'Surprise unlocked', 'Poem preview', 'Preview shown', 'Poem unlocked',
   'MCP connect', 'MCP tool',
 ];
 
@@ -74,7 +74,7 @@ const QUERIES: Record<string, string> = {
     SELECT blob1 AS event, blob9 AS detail, blob8 AS plan, SUM(_sample_interval) AS count,
       round(SUM(_sample_interval * double4), 4) AS cost_usd
     FROM ${DATASET}
-    WHERE ${since} AND (blob1 IN ('Poem preview', 'Poem unlocked')
+    WHERE ${since} AND (blob1 IN ('Poem preview', 'Poem unlocked', 'Preview shown')
       OR (blob1 = 'Regenerate poem' AND blob8 = 'free')
       OR (blob1 = 'Poem ready' AND blob9 IN ('free rewrite', 'preview'))
       OR (blob1 = 'Show payment modal' AND blob9 = 'preview')

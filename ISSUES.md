@@ -9,8 +9,10 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 4 December 2026. Live version: `8afb51e1-bbea-4cde-910d-98a82cd4c496` (commit `d1b8ec6`: A/B test
-copy gate, #48). Before it, `924e3545` (commit `78d6ebb`: Telegram 3-hourly update, silent outage alert, short
+Last updated: 4 December 2026. Live version: `69697a64-686b-4bab-83d8-1ddc361a2255` (hourly Telegram
+update, #46). Before it, `4bc102e0` (commit `ccd8244`:
+Sinterklaasprijs by count, 100 places, #43). Before that, `8afb51e1` (commit `d1b8ec6`: A/B test
+copy gate, #48). Before that, `924e3545` (commit `78d6ebb`: Telegram 3-hourly update, silent outage alert, short
 sale lines, quiet night, credit alert below $7.50; #46). Before that,
 `affd068d` (commit `2f1b1cf`: surprise ideas, one free after a poem and the other two with Gezin; #47). Before that, `65047ad0` (commit `873d4c4`): a failed
 preview gives its count back. Before that, `ec469d8f` (commit `f656a0d`): no import map for the entry chunk, so Safari
@@ -66,6 +68,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
 | [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate live 4 Dec (8afb51e1); preview test is a plan for Nov 2027 |
+| [#49](#49-conversion-review-4-december-and-tests-for-november-2027) | High | Conversion review 4 Dec; tests for Nov 2027 | Built 4 Dec, not deployed; tests for 2027 are a plan |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -828,7 +831,9 @@ Owner steps:
   hourly, below $5 every 10 minutes. Balance on 2 Dec at 22:45: $13.37.
   On 4 Dec the owner lowered it to $7.50 (below $1.88 every 10 minutes), and added a silent
   outage alert (5 form starts and no finished poem in 45 minutes) and a 3-hourly update with
-  the credit runway. See "Errors and alerts" in `CLAUDE.md`.
+  the credit runway. The same afternoon the owner made the update hourly (after each full hour
+  from 07:00 to 23:00 Dutch time, none in the night; the 07:00 update covers 23:00 to 07:00;
+  live 4 Dec 13:06 as `69697a64`). See "Errors and alerts" in `CLAUDE.md`.
 - **Open:** a fallback model when the poem model fails before the first word (AI Gateway
   model list); the owner contacts the two buyers.
 
@@ -937,6 +942,73 @@ Owner steps:
   or test a larger change only.
 - **Kill switch:** like `NUXT_POEM_PREVIEW`, one Worker secret that puts every browser
   back in A without a deploy.
+
+### #49 Conversion review (4 December) and tests for November 2027
+
+- **Data** (29 Nov 20:00 to 4 Dec 14:00, the €3,99 period; totals of events, not visitors):
+  358 first poems, 14 payments, €56,86. AI cost $43, of which $37 for free visitors.
+  - Done after one poem: 121 copies, 27 👍. Sale card 465 shown, 4 opened. Surprise teaser
+    103 shown, 2 clicks.
+  - Wants a second poem: 232 tries → 175 previews → 23 preview windows (13%) → about half to
+    checkout. About 9 in 10 payments followed a preview.
+  - The preview step broke on 28 Nov: until 27 Nov 33 previews gave 22 windows (67%), since
+    28 Nov 197 gave 25 (13%). On 27 Nov (`3e29b33`) the wait text and the button got
+    "vanaf {price}", and 1 gedicht went on sale in the same deploy. The cause is a guess.
+  - Buyers decide fast: 10 of 14 unlocks within 3 minutes of the preview; 14 of 22
+    checkouts within 30 s of the window. The rewrite window: 37 opens, 0 checkouts all season.
+  - 6 of 13 checkouts from a preview window were for 1 gedicht; at the Sinterklaasprijs the
+    nudge said "Voor €2 meer schrijf je 3 gedichten" while €2 more bought Gezin.
+- **Built 4 Dec 2026 (not deployed):**
+  1. Event `Preview shown` (`visible`/`hidden`/`restored`) and a step "Saw the preview" in the
+     preview funnel. `Poem preview` minus it is the visitors who left during the wait.
+  2. No price in the preview's wait text and button. The price is a line under the button.
+  3. The 1 gedicht nudge names Gezin while Gezin costs no more than 3 gedichten
+     (`singleNudgeGezin`); after the sale it names 3 gedichten again.
+  4. Under the preview button: "Nog niet naar wens? Met Gezin herschrijf je het gedicht zo
+     vaak je wilt." (true; shown only while Gezin is on sale). A money-back promise was
+     considered and not built: it changes the terms and is the owner's decision.
+  5. The sale card's main button is "Schrijf nog een gedicht" (empties the recipient fields;
+     the next poem is a preview for a visitor without poems left); "Bekijk Gezin" stays as
+     a second link. Event `Sale offer` `write`.
+- **Measure:** "Saw the preview" against "Got a preview" (wait losses) and "Opened the window
+  from it" against "Saw the preview" (offer losses); `Sale offer` `write` and the previews
+  after it. With 1.5 days left, read the numbers as a hint only.
+
+**Tests for November 2027 (plan, not built).** Each test needs a fixed start and end date
+chosen in advance, a kill switch, the group on every event (like `blob19`), and euros per
+browser as the main number. The rough traffic sum in #48 applies.
+
+1. **The first poem.** A: as now. B: the first poem is a preview (the plan in #48).
+   C (new): the free poem has at most 8 lines; a longer one needs a payment. 357 of 381
+   free poems from 29 Nov to 4 Dec had 12 lines or more. C keeps "Je eerste gedicht is
+   gratis" true, but the hero, FAQ, terms and `llms.txt` must say "tot 8 regels". Check
+   the claim with #5 first.
+2. **Rewrite as a preview.** A free visitor's rewrite (after the free one) is written and
+   its start shown, as for a second poem, instead of the payment window. The rewrite window
+   had 37 opens and 0 checkouts; a written poem sells (commitment). Cost: one Pro call per
+   try, so it needs the preview limit per IP.
+3. **A personal preview.** Under the blurred lines, show 3 words from the visitor's own fun
+   facts that the hidden part uses (for example "koffie · fiets · Ajax"). The server checks
+   which words of the fun facts occur in the hidden lines and returns only those words, never
+   poem text. The privacy text must say this. Liking and curiosity: now the free part is the
+   opening, the least personal part.
+4. **Two previews, one price.** When a visitor has 2 previews open (94 of 175 previews had
+   another one in the 15 minutes before), show both and the sum: "2 × €1,99 = €3,98. Met
+   Gezin lees je ze allebei, en schrijf je verder, voor €X." Needs the page to keep more than
+   one preview (`sintgpt-poem-preview` holds one now) and the unlock to take a list.
+5. **Real social proof.** After a 👍, ask for one sentence and permission to show it with a
+   first name and a town, sent like the survey (Telegram, nothing stored). Show only real,
+   approved quotes in the payment window and the preview, with the date. **Start collecting
+   on 5 Dec 2026 if the owner wants it**: the peak brings the most ratings. Privacy text and
+   terms must name it.
+6. **A reminder list.** In November 2027, one e-mail when the season starts, only with
+   consent. Needs storage of addresses (the site has no database), a privacy text and an
+   unsubscribe link. Collect from 5 Dec 2026 at the earliest.
+7. **A tip for the Sint.** After a copy or a 👍, an optional fixed €1,99 thank-you (a Dodo
+   product without access). Reciprocity. Expected result is small; test it last.
+
+Not proposed: lower prices (AI cost already equals revenue), a ticking timer, "meest
+gekozen", reviews or counts without real data.
 
 ## Findings
 

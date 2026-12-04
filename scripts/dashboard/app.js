@@ -237,7 +237,7 @@
     'Generate poem': '📝', 'Regenerate poem': '🔁', 'Poem generation failed': '💥', 'Rate limited': '🚦',
     'Proceed to payment': '🛒', 'Payments unavailable': '🚫', 'Poem aborted': '🏃', 'Payment verified': '✅',
     'Payment webhook': '🪝', 'Surprise ideas': '💡', 'Surprise teaser': '🧩', 'Surprise unlocked': '🔓', 'Surprise ideas failed': '🫥', 'Gift claimed': '🎁',
-    'MCP connect': '🔌', 'MCP tool': '🤖', 'Poem preview': '🫣', 'Poem unlocked': '🔓', 'Sale offer': '🏷️',
+    'MCP connect': '🔌', 'MCP tool': '🤖', 'Poem preview': '🫣', 'Poem unlocked': '🔓', 'Preview shown': '👁️', 'Sale offer': '🏷️',
     'Page view': '👀', 'Form started': '✏️', 'Form refused': '⛔', 'No poems left': '🚧', 'Poem ready': '📜', 'Rate poem': '👍',
     'Edit poem': '✂️', 'Poem stream failed': '📡', 'Open poem from history': '📖', 'Open history': '📚',
     'Delete poem': '🗑️', 'Clear history': '🧹', 'New poem': '🆕', 'Switch language': '🌐', 'Payment succeeded': '💳',
