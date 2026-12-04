@@ -82,7 +82,7 @@ const time = (seconds: number) =>
 
 export const LOGS_URL = `https://dash.cloudflare.com/${ALERT_ACCOUNT_ID}/workers/services/view/sintgpt/production/observability/logs`;
 
-/** Errors that cannot wait for the morning update. */
+/** Errors that cannot wait for the first update of the morning. */
 export const ALERT_URGENT_EVENTS = ['Payments unavailable'] as const;
 
 /** Quiet night (owner's choice, 4 Dec 2026): from 00:00 to 07:00 Dutch time only urgent alerts. */

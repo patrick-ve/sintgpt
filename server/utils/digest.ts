@@ -1,10 +1,11 @@
-// The update to Telegram every 3 hours (owner's choice, 4 Dec 2026): poems
-// and cost, revenue and sales, traffic, errors and the AI Gateway credit, in
-// one message. It goes out at 09:00, 12:00, 15:00, 18:00, 21:00 and 00:00
-// Dutch time, from the alert cron (server/plugins/alerts.ts) on its first run
-// at least 10 minutes after the hour, so Analytics Engine has the last events.
-// The 09:00 update covers the night (00:00 to 09:00): in the quiet night the
-// instant alerts send only urgent messages, and this update lists the rest.
+// The hourly update to Telegram (owner's choice, 4 Dec 2026; every 3 hours
+// until that afternoon): poems and cost, revenue and sales, traffic, errors
+// and the AI Gateway credit, in one message. It goes out after each full hour
+// from 07:00 to 23:00 Dutch time, from the alert cron (server/plugins/alerts.ts)
+// on its first run at least 10 minutes after the hour, so Analytics Engine has
+// the last events. None goes out in the quiet night (00:00 to 07:00, see
+// `isQuietNight`): the 07:00 update covers 23:00 to 07:00 and lists what the
+// instant alerts held back.
 //
 // Like the alerts, it holds no personal data: counts, tiers, referring
 // domains, campaigns and countries.
@@ -14,6 +15,7 @@ import {
   ALERT_ERROR_EVENTS,
   DATASET,
   FINISHED_POEM_EVENTS,
+  QUIET_UNTIL_HOUR,
   TIER_LABELS,
   euro,
   queryAnalytics,
@@ -22,8 +24,8 @@ import {
 } from './alerts';
 import { seasonStart } from './poemCounter';
 
-/** Dutch hours at which the update goes out. */
-export const DIGEST_HOURS = [0, 9, 12, 15, 18, 21] as const;
+/** Dutch hours at which the update goes out: every hour from the end of the quiet night to 23:00. */
+export const DIGEST_HOURS: readonly number[] = Array.from({ length: 24 - QUIET_UNTIL_HOUR }, (_, i) => QUIET_UNTIL_HOUR + i);
 /** The cron runs every 10 minutes; the run at :10 sends the update. */
 const DIGEST_MINUTE = 10;
 const HOUR = 3600;
@@ -39,10 +41,10 @@ export interface DigestWindow {
 export function lastDigestWindow(now: number): DigestWindow {
   // The Dutch offset is a whole number of hours, so a full UTC hour is a full Dutch hour.
   let to = Math.floor(now / 1000 / HOUR) * HOUR;
-  while (!(DIGEST_HOURS as readonly number[]).includes(dutchHour(to * 1000))) to -= HOUR;
-  // Back to the update before it: 3 hours, or 9 hours for the night before 09:00.
+  while (!DIGEST_HOURS.includes(dutchHour(to * 1000))) to -= HOUR;
+  // Back to the update before it: 1 hour, or the whole night before the first update of the day.
   let from = to - HOUR;
-  while (!(DIGEST_HOURS as readonly number[]).includes(dutchHour(from * 1000))) from -= HOUR;
+  while (!DIGEST_HOURS.includes(dutchHour(from * 1000))) from -= HOUR;
   return { from, to };
 }
 

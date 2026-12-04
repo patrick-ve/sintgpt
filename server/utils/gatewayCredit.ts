@@ -43,7 +43,7 @@ export interface CreditAlertConfig {
   telegramChatId?: string;
 }
 
-/** The AI Gateway balance in dollars (also for the 3-hourly update). */
+/** The AI Gateway balance in dollars (also for the hourly update). */
 export async function readCreditBalance(apiKey: string): Promise<number> {
   return Number((await createGateway({ apiKey }).getCredits()).balance);
 }

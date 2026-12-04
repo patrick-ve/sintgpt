@@ -7,7 +7,7 @@
 //
 // Without a flag it prints the alert for the 10-minute window that ended
 // <minutes-ago> minutes ago (default: the window the next cron run checks).
-// --digest prints the 3-hourly update of the last period (without the credit
+// --digest prints the hourly update of the last period (without the credit
 // line: that needs the AI Gateway key). --outage prints the outage message if
 // the rule fires at that moment. With --send it also sends the message to
 // Telegram, or a test message when there is none. Reads

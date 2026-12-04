@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   checkDigest,
+  DIGEST_HOURS,
   digestEventsQuery,
   digestMessage,
   digestSeasonQuery,
@@ -15,37 +16,52 @@ const at = (iso: string) => Date.parse(iso);
 const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
 
 describe('digest window', () => {
-  it('covers the 3 hours before 12:00, 15:00, 18:00, 21:00 and 00:00 Dutch time', () => {
+  it('covers the hour before each full hour from 08:00 to 23:00 Dutch time', () => {
     // 12:10 in the Netherlands (winter: UTC+1).
     const w = digestWindow(at('2026-12-04T11:10:00Z'))!;
-    expect(iso(w.from)).toBe('2026-12-04T08:00:00.000Z');
+    expect(iso(w.from)).toBe('2026-12-04T10:00:00.000Z');
     expect(iso(w.to)).toBe('2026-12-04T11:00:00.000Z');
-    const midnight = digestWindow(at('2026-12-04T23:15:00Z'))!;
-    expect(iso(midnight.from)).toBe('2026-12-04T20:00:00.000Z');
-    expect(iso(midnight.to)).toBe('2026-12-04T23:00:00.000Z');
+    const afternoon = digestWindow(at('2026-12-04T12:15:00Z'))!; // 13:15
+    expect(iso(afternoon.from)).toBe('2026-12-04T11:00:00.000Z');
+    expect(iso(afternoon.to)).toBe('2026-12-04T12:00:00.000Z');
+    const last = digestWindow(at('2026-12-04T22:10:00Z'))!; // 23:10, the last one of the day
+    expect(iso(last.from)).toBe('2026-12-04T21:00:00.000Z');
+    expect(iso(last.to)).toBe('2026-12-04T22:00:00.000Z');
   });
 
-  it('covers the night in the 09:00 update', () => {
-    const w = digestWindow(at('2026-12-04T08:10:00Z'))!;
-    expect(iso(w.from)).toBe('2026-12-03T23:00:00.000Z');
-    expect(iso(w.to)).toBe('2026-12-04T08:00:00.000Z');
+  it('sends no update in the night, from 00:00 to 07:00', () => {
+    for (let hour = 0; hour < 7; hour += 1) {
+      // 00:10, 01:10 … 06:10 Dutch time.
+      expect(digestWindow(at('2026-12-03T23:10:00Z') + hour * 3_600_000)).toBeNull();
+    }
+    expect(DIGEST_HOURS).toEqual([7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
   });
 
-  it('sends only on the run at 10 past a digest hour', () => {
+  it('covers the night in the 07:00 update', () => {
+    const w = digestWindow(at('2026-12-04T06:10:00Z'))!;
+    expect(iso(w.from)).toBe('2026-12-03T22:00:00.000Z'); // 23:00
+    expect(iso(w.to)).toBe('2026-12-04T06:00:00.000Z'); // 07:00
+  });
+
+  it('sends only on the run at 10 past the hour', () => {
     expect(digestWindow(at('2026-12-04T11:00:00Z'))).toBeNull();
     expect(digestWindow(at('2026-12-04T11:20:00Z'))).toBeNull();
-    expect(digestWindow(at('2026-12-04T12:10:00Z'))).toBeNull(); // 13:10
-    expect(digestWindow(at('2026-12-04T03:10:00Z'))).toBeNull(); // 04:10, in the night
+    expect(digestWindow(at('2026-12-04T11:50:00Z'))).toBeNull();
   });
 
   it('follows summer time', () => {
     const w = digestWindow(at('2026-06-01T10:10:00Z'))!; // 12:10 in summer (UTC+2)
     expect(iso(w.to)).toBe('2026-06-01T10:00:00.000Z');
+    expect(digestWindow(at('2026-06-01T04:10:00Z'))).toBeNull(); // 06:10 in summer
+    expect(iso(digestWindow(at('2026-06-01T05:10:00Z'))!.from)).toBe('2026-05-31T21:00:00.000Z'); // 07:10: from 23:00
   });
 
   it('finds the last period at any minute (for the local script)', () => {
     const w = lastDigestWindow(at('2026-12-04T13:47:00Z')); // 14:47
-    expect(iso(w.to)).toBe('2026-12-04T11:00:00.000Z');
+    expect(iso(w.from)).toBe('2026-12-04T12:00:00.000Z');
+    expect(iso(w.to)).toBe('2026-12-04T13:00:00.000Z');
+    const night = lastDigestWindow(at('2026-12-04T02:30:00Z')); // 03:30: the 23:00 update was the last
+    expect(iso(night.to)).toBe('2026-12-03T22:00:00.000Z');
   });
 });
 
@@ -151,7 +167,7 @@ describe('digest check', () => {
       analyticsToken: 'cf', telegramBotToken: 'b', telegramChatId: '1',
       getBalance: async () => { throw new Error('gateway down'); },
     }, at('2026-12-04T11:10:00Z'), fetcher as never);
-    expect(text).toContain('📊 SintGPT 09:00–12:00');
+    expect(text).toContain('📊 SintGPT 11:00–12:00');
     expect(fetcher).toHaveBeenCalledTimes(5);
   });
 });
