@@ -101,6 +101,14 @@ const QUERIES: Record<string, string> = {
     SELECT blob9 AS type, SUM(_sample_interval) AS count, round(SUM(_sample_interval * double5), 2) AS amount
     FROM ${DATASET} WHERE ${since} AND blob1 = 'Payment webhook'
     GROUP BY type ORDER BY count DESC`,
+  // A/B test copy gate (utils/copyGate.ts, #48): browser events per group.
+  // Payment succeeded carries the tier; webhooks have no group.
+  'A/B test copy gate (per group)': `
+    SELECT blob19 AS grp, blob1 AS event, blob9 AS detail, blob17 AS tier, SUM(_sample_interval) AS count
+    FROM ${DATASET} WHERE ${since} AND blob19 != '' AND blob1 IN ('Experiment', 'Poem ready', 'Copy to clipboard',
+      'Save as PDF', 'Copy gate', 'Show payment modal', 'Payment succeeded',
+      'Shared via share sheet', 'Copy share link', 'Shared via WhatsApp')
+    GROUP BY grp, event, detail, tier ORDER BY grp, event, count DESC`,
   'Where writers come from': `
     SELECT blob1 AS event, blob9 AS source, SUM(_sample_interval) AS count
     FROM ${DATASET} WHERE ${since} AND blob1 IN ('Scroll to poem form', 'Go to poem form', 'Shared poem to form')

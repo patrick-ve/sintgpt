@@ -92,6 +92,11 @@ export const CLIENT_EVENTS = [
   'Show example',
   'Draw lootjes',
   'Show surprise ideas',
+  // A/B test copy gate (utils/copyGate.ts): the browser got its group
+  // (detail copy-gate:A or copy-gate:B), and a group-B visitor pressed copy or
+  // PDF and got the payment window instead (detail copy or pdf).
+  'Experiment',
+  'Copy gate',
   'Open devtools',
   'New poem',
   // A script error in the browser (plugins/errors.client.ts); detail is the

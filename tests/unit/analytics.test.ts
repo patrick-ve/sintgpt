@@ -38,6 +38,7 @@ describe('analyticsDataPoint', () => {
       audience: 'no',
       tier: 'familie',
       greeting: 'yes',
+      experiment: 'copy-gate:B',
       firstTextSeconds: 2.4,
       totalSeconds: 18.1,
     })).toEqual({
@@ -45,7 +46,7 @@ describe('analyticsDataPoint', () => {
       blobs: [
         'Generate poem', '/', 'nl', 'NL', 'roast', 'AABB', 'dutch', 'paid', 'google/gemini-3.7-flash',
         'newsletter', 'email', 'pakjesavond', 'long', 'secret', 'yes', 'no', 'familie',
-        'yes',
+        'yes', 'copy-gate:B',
       ],
       doubles: [12, 900, 400, 0.0021, 3, 2.4, 18.1],
     });
@@ -53,7 +54,7 @@ describe('analyticsDataPoint', () => {
 
   it('fills empty columns, so later columns never shift', () => {
     const point = analyticsDataPoint('Save as PDF', { detail: 'x' });
-    expect(point.blobs).toHaveLength(18);
+    expect(point.blobs).toHaveLength(19);
     expect(point.blobs[8]).toBe('x');
     expect(point.doubles).toEqual([0, 0, 0, 0, 0, 0, 0]);
   });

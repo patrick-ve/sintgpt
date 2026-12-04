@@ -64,6 +64,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
+| [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate built 4 Dec, not deployed; preview test is a plan for Nov 2027 |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -841,6 +842,77 @@ Owner steps:
   `teaser` → `Surprise unlocked`) and the Gezin payments.
 - **Off without a deploy:** `! npx wrangler secret put NUXT_SURPRISE_TEASER --name sintgpt`
   with the value `off`.
+
+### #48 A/B test copy gate; next season: the first poem as a preview
+
+- **Copy gate, status:** built and tested 4 Dec 2026, **not deployed** (the owner decided to
+  run it, against the advice below, on 4 Dec). See "Copy gate, A/B test" in `CLAUDE.md`.
+  - Group A as before. Group B (50% of the browsers, picked once at random): reading and
+    sharing free; "Kopieer gedicht" and "Opslaan als PDF" open the payment window
+    (trigger `copy`) with the usual tiers and prices. Any purchase opens them.
+  - Events: `Experiment` (`copy-gate:A`/`B`, once per browser), `Copy gate` (`copy`/`pdf`),
+    and the group on every browser event in the new column `blob19`. The text report has
+    "A/B test copy gate (per group)".
+  - Texts changed for B: the pricing FAQ, the terms, the privacy text, `llms.txt`. The hero,
+    the shared poem page and the blog still say "Je eerste gedicht is gratis", which stays true
+    for reading and sharing.
+  - Buyers are not affected (owner's requirement, checked 4 Dec): only the free poem itself
+    (the trial poem) is ever locked, the lock waits for the server's access answer, and a
+    browser that ever had access is marked `paid` and stays out. E2e tests cover a buyer,
+    a buyer of 3 gedichten, access that ended (with and without the mark, and a bought
+    poem from the history), and a failed access check. Limit: a buyer in another browser
+    or a private window is a free visitor there until they restore their payment (the
+    payment window has "Al betaald? Ga verder met je betalings-ID").
+  - Off without a deploy: `! npx wrangler secret put NUXT_PUBLIC_COPY_GATE --name sintgpt`
+    with the value `off`.
+  - How to read it: compare `Payment succeeded` per group against the `Experiment` count per
+    group (browsers in the test). With about 3 payments a day from free visitors before
+    pakjesavond, the result can only show a very large difference.
+- **Advice before the decision (4 Dec 2026):** a free visitor sees the whole first poem, but
+  must pay to copy it or save it as a PDF; the share sheet stays free. Advised against, because:
+  1. No time to measure: on 4 Dec there were 2 days to pakjesavond, with about 3
+     payments a day from free visitors.
+  2. Easy to get around: the poem is on screen (select by hand, screenshot, the share
+     sheet to yourself). Since 29 Nov 20:00, free visitors had 359 new poems, 118 copies,
+     10 PDFs and 8 share-sheet shares: 2 in 3 free poems were never copied, so the gate
+     touches 1 in 3 and the share sheet would become the way around it.
+  3. "Je eerste gedicht is gratis" is on the hero, the shared poem page, the FAQ, the
+     terms and `llms.txt`. A poem you can read but not take can feel like a trick, and
+     can be a misleading "free" claim (see #5).
+  4. The preview already does the same thing better: the rest of the poem is hidden, so
+     nobody gets around it. In the €3,99 period 9 of 10 payments came from a preview.
+- **The test instead:** the honest version of the idea.
+  - **A (control):** as now. The first poem is free in full, the next one is a preview.
+  - **B:** the first poem is a preview too: the greeting and the first stanza are
+    free, the whole poem needs a payment (`POST /api/poem/preview`, "write first, then pay").
+- **When:** from early November, with a fixed end date chosen in advance (for example
+  1 to 21 Nov), so it does not run into the peak and nobody stops it on a lucky day.
+  Do not decide on numbers before the end date.
+- **How to build it:**
+  - The browser picks a group once (50/50) and keeps it in localStorage, for example
+    `sintgpt-experiment`. The group only decides which free path the page takes; it
+    never gives access, so a visitor who changes it gets nothing they could not get
+    before.
+  - The server sees the group in the request and keeps the free counter per IP as now.
+    In B, the first try goes straight to the preview route.
+  - Analytics: one event when the group is chosen (`detail` `first-poem:A` or `:B`),
+    and the group on every event of that browser. Columns are only appended (see the top
+    of `server/utils/analytics.ts`), so this is a new blob at the end. The privacy text
+    must name it.
+  - Texts per group: B must not see "Je eerste gedicht is gratis". Check which pages say
+    "gratis" (hero, shared poem page, FAQ, blog offer boxes, `llms.txt`, JSON-LD) and
+    what B sees there. Have the "gratis" claims in a test checked first (#5).
+- **Measure:** the main number is euros per browser in each group (not payments per
+  poem: B writes fewer free poems). Also: payments, form starts to poems, readers of
+  shared poems (B shares fewer poems, so fewer new visitors), contact messages and
+  👎 ratings.
+- **How much traffic:** the site has no visitor IDs, so the browsers that started the
+  form are the base. Rough sum, before the real rates are known: to see a change from 2%
+  to 3% paying browsers, each group needs about 4,000 browsers. Check this against the
+  rates of early November 2027 before the start; if the traffic is too low, run it longer
+  or test a larger change only.
+- **Kill switch:** like `NUXT_POEM_PREVIEW`, one Worker secret that puts every browser
+  back in A without a deploy.
 
 ## Findings
 

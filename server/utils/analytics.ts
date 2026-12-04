@@ -10,6 +10,7 @@ import {
   type AnalyticsEventName,
 } from '../../utils/analyticsEvents';
 import type { TierId } from '../../utils/pricingTiers';
+import { EXPERIMENT_TAGS, type ExperimentTag } from '../../utils/copyGate';
 import { isInternalCookie } from '../../utils/internalTraffic';
 
 /**
@@ -26,6 +27,7 @@ import { isInternalCookie } from '../../utils/internalTraffic';
  *   blob12  utm_campaign    blob15 written by: yes | no   blob16 audience: yes | no
  *   blob17  tier: een | drie | gezin | familie, empty for free visitors
  *   blob18  greeting ("Lieve <name>," and "Van Sint & Piet"): yes | no
+ *   blob19  A/B test group of the browser: copy-gate:A | copy-gate:B, or empty
  *   double1 poem lines      double3 output tokens   double5 value
  *   double2 input tokens    double4 estimated cost in USD
  *   double6 seconds to the first text               double7 seconds in total
@@ -51,6 +53,7 @@ export interface AnalyticsFields {
   audience?: 'yes' | 'no';
   tier?: TierId;
   greeting?: 'yes' | 'no';
+  experiment?: ExperimentTag;
   lines?: number;
   inputTokens?: number;
   outputTokens?: number;
@@ -95,6 +98,7 @@ export function analyticsDataPoint(name: AnalyticsEventName, fields: AnalyticsFi
     fields.audience,
     fields.tier,
     fields.greeting,
+    fields.experiment,
   ].map(value => (value ?? '').slice(0, BLOB_MAX));
   return {
     indexes: [name],
@@ -148,6 +152,7 @@ export const ClientEventSchema = z.object({
   source: z.string().regex(CAMPAIGN_PATTERN).optional(),
   medium: z.string().regex(CAMPAIGN_PATTERN).optional(),
   campaign: z.string().regex(CAMPAIGN_PATTERN).optional(),
+  experiment: z.enum(EXPERIMENT_TAGS).optional(),
 });
 
 /** How much of the form was used, in coarse steps: never the text itself. */

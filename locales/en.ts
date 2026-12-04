@@ -129,6 +129,9 @@ export default {
     defaultTitle: 'Your poem',
     copy: 'Copy poem',
     copied: 'Copied!',
+    copyGate: {
+      note: 'Reading and sharing are free. Copying and saving as PDF come with a purchase, from {price}.',
+    },
     copyLink: 'Copy link',
     savePdf: 'Save as PDF',
     pdfError: 'Saving did not work. Please try again.',
@@ -328,7 +331,7 @@ export default {
       {
         question: 'Is SintGPT free?',
         answer:
-          'Your first poem is free, with everything included: sharing, copying and saving as a PDF. After that, you choose what suits you, with one payment including VAT: 1 poem for €1.99, 3 poems for €3.99, Family for €6.99, and until 5 December 2026 for €3.99 (as many poems as you like for a year, rewrites included, with surprise ideas for every poem) or Whole family for €12.99 (everything in Family until pakjesavond next year, with 2 extra PDF designs).',
+          'Your first poem is free to read and share. For most visitors copying and saving as a PDF are free too; since 4 December 2026 they come with a purchase for some visitors, because we are testing what works best. The buttons under your poem show what applies to you. After that, you choose what suits you, with one payment including VAT: 1 poem for €1.99, 3 poems for €3.99, Family for €6.99, and until 5 December 2026 for €3.99 (as many poems as you like for a year, rewrites included, with surprise ideas for every poem) or Whole family for €12.99 (everything in Family until pakjesavond next year, with 2 extra PDF designs).',
       },
       {
         question: 'What poem styles are available?',
@@ -403,6 +406,7 @@ export default {
     },
     intro: {
       rewriteTier: 'Rewriting poems with AI comes with Family and Whole family. What you filled in stays.',
+      copy: 'Reading and sharing your poem are free. Copying and saving it as a PDF come with a purchase: after that your poem is still here and you copy it right away.',
       preview: 'Your first poem was a gift from Sinterklaas. Your new poem is already written and waiting for you: after paying, you read all of it right away.',
       credits: 'You have written your poem. Want to keep writing? What you filled in stays. | You have written your {count} poems. Want to keep writing? What you filled in stays.',
       surprise: 'Surprise ideas for your poem come with Family and Whole family.',
@@ -805,7 +809,7 @@ export default {
         {
           heading: 'On your own device',
           body: [
-            'Your poems, your language choice, the number of free poems you used and whether you used your free rewrite are kept in your browser\'s storage (localStorage). When your free poem is used and you write a new poem anyway, the start of it and a code to open it after paying are kept there too, for at most 2 hours. The surprise ideas for your last poem are kept there for at most 7 days. They do not leave your device. You delete them with "Clear all" under My poems, or by clearing the site data in your browser.',
+            'Your poems, your language choice, the number of free poems you used, whether you used your free rewrite and your group in our test (A or B, see the terms) are kept in your browser\'s storage (localStorage). When your free poem is used and you write a new poem anyway, the start of it and a code to open it after paying are kept there too, for at most 2 hours. The surprise ideas for your last poem are kept there for at most 7 days. They do not leave your device. You delete them with "Clear all" under My poems, or by clearing the site data in your browser.',
             'When you go to pay, we also keep what you filled in on the form, so it is still there when you come back. We delete it as soon as you are back. If you do not come back within 2 hours, we no longer use it and delete it on your next visit.',
             'When you draw names on sintgpt.com/lootjes, the names and the draw stay on your device only, until you start a new draw. We do not send them to a server.',
           ],
@@ -844,7 +848,7 @@ export default {
         {
           heading: 'Statistics',
           body: [
-            'We count visits and a few actions, such as "poem made" and "PDF saved". We do this ourselves, with Cloudflare Workers Analytics Engine. For each action we keep what it was, the page, your language choice, your country, the website you came from, the campaign code in the link (such as utm_source), the poem settings (such as style and length), whether you filled in fields such as the fun facts (not what you wrote), how long the writing took, whether you found the poem good or not, which poem on your device it is, whether you paid and what you bought. When something goes wrong on the page, we keep the kind of error, never what you typed. Cloudflare works out your country from your IP address; we do not keep the IP address itself.',
+            'We count visits and a few actions, such as "poem made" and "PDF saved". We do this ourselves, with Cloudflare Workers Analytics Engine. For each action we keep what it was, the page, your language choice, your country, the website you came from, the campaign code in the link (such as utm_source), the poem settings (such as style and length), whether you filled in fields such as the fun facts (not what you wrote), how long the writing took, whether you found the poem good or not, which poem on your device it is, whether you paid and what you bought, and your group in our test (A or B). When something goes wrong on the page, we keep the kind of error, never what you typed. Cloudflare works out your country from your IP address; we do not keep the IP address itself.',
             'We keep no names, no text you fill in, no payment ID and no IP address. We use no cookies for this and do not follow you across other websites. Cloudflare deletes this data after 3 months.',
             'Legal basis: our legitimate interest in improving the website.',
           ],
@@ -889,7 +893,7 @@ export default {
         {
           heading: 'Free use',
           body: [
-            'Your first poem is free. Each internet connection can make at most 1 free poem per 7 days, or 3 a day while payments do not work. You may have your free poem rewritten once for free, with a wish (at most once per internet connection per 7 days). When your free poem is used, SintGPT writes a new poem ahead and shows you its start; you read the whole poem after paying. We keep it for 2 hours.',
+            'Your first poem is free. Each internet connection can make at most 1 free poem per 7 days, or 3 a day while payments do not work. Reading and sharing (with a link or the share menu of your phone) are always free. Since 4 December 2026 we test, in half of the browsers, that copying and saving as a PDF come with a purchase; any purchase opens them. Your browser picks its group once, at random, and the buttons under your poem show it. You may have your free poem rewritten once for free, with a wish (at most once per internet connection per 7 days). When your free poem is used, SintGPT writes a new poem ahead and shows you its start; you read the whole poem after paying. We keep it for 2 hours.',
           ],
         },
         {

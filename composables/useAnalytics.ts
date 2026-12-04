@@ -1,5 +1,6 @@
 import type { ClientEventName, ClientEventProps } from '~/utils/analyticsEvents';
 import { isInternalCookie } from '../utils/internalTraffic';
+import { experimentTag, readCopyGateGroup } from '../utils/copyGate';
 
 const ENDPOINT = '/api/events';
 
@@ -21,10 +22,19 @@ export const useAnalytics = () => {
     if (import.meta.server) return;
     // The site owner's own browser (`?intern=1`, utils/internalTraffic.ts).
     if (isInternalCookie(document.cookie)) return;
+    // The A/B test group of this browser, on every event (utils/copyGate.ts).
+    let storage: Storage | undefined;
+    try {
+      storage = window.localStorage;
+    } catch {
+      storage = undefined;
+    }
+    const group = readCopyGateGroup(storage);
     const body = JSON.stringify({
       name,
       path: analyticsPath(window.location.pathname),
       locale: locale.value,
+      ...(group ? { experiment: experimentTag(group) } : {}),
       ...props,
     });
     try {

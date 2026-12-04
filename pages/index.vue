@@ -51,6 +51,34 @@ const boughtPoems = computed(() => (ownedTier.value ? TIERS[ownedTier.value].poe
 const fromPrice = computed(() => formatPrice(lowestPriceCents.value, locale.value));
 const poemPreview = usePoemPreview();
 const surpriseTeaser = useSurpriseTeaser();
+
+// A/B test copy gate (utils/copyGate.ts, #48): in group B a free visitor reads
+// and shares the poem for free, but copy and PDF open the payment window.
+// Only the free poem itself is ever locked: the page keeps it as the trial
+// poem (`saveTrialPoem`, only without access), and never a poem written with
+// access. So a bought poem from the history stays free to copy, also after
+// the access ended and the cookie is gone.
+const copyGate = useCopyGate();
+const copyGateApplies = () => !isPaid.value && !paymentsUnavailable.value && tiersOnSale.value.length > 0;
+const freePoemOnScreen = computed(() => !!poem.value && poem.value === storedTrialPoem.value);
+// Back from the checkout or with a gift link: no lock while that claim runs,
+// and none for the rest of the page when the payment is still pending, so
+// nobody who just paid sees the payment window again.
+const claimOnLoad = ref(['payment_id', 'cadeau'].some(key => typeof useRoute().query[key] === 'string'));
+const copyLocked = computed(() => mounted.value && !claimOnLoad.value && copyGate.gated.value && copyGateApplies() && freePoemOnScreen.value);
+/** A free visitor with a poem on screen joins the test (once per browser). */
+const joinCopyGate = () => {
+  if (copyGateApplies()) copyGate.join();
+};
+/** Group B: open the payment window instead of copy or PDF. True when it did. */
+const stopAtCopyGate = (action: 'copy' | 'pdf') => {
+  if (!freePoemOnScreen.value || claimOnLoad.value) return false;
+  joinCopyGate();
+  if (!copyLocked.value) return false;
+  track('Copy gate', { detail: action });
+  openPaymentModal('copy');
+  return true;
+};
 const { writing: teaserWriting } = surpriseTeaser;
 const { preview: previewState, writing: previewWriting, unlocking: previewUnlocking } = poemPreview;
 
@@ -99,6 +127,7 @@ onMounted(async () => {
       formData.value.name = storedTrialPoemName.value;
       displayedRecipient.value = storedTrialPoemName.value;
     }
+    joinCopyGate();
   }
   // A poem written before payment (the visitor came back without paying, or
   // reloaded): show its start again. After payment, the watch on isPaid opens it.
@@ -169,6 +198,7 @@ onMounted(async () => {
     const { cadeau: _cadeau, ...rest } = route.query;
     router.replace({ query: rest, hash: shownHash });
     const gift = await claimGift(giftCode);
+    claimOnLoad.value = false;
     if (gift === 'granted') {
       giftReceived.value = true;
       paymentStatus.value = 'success';
@@ -181,6 +211,7 @@ onMounted(async () => {
   if (typeof paymentId === 'string') {
     paymentStatus.value = 'pending';
     const claim = await claimPayment(paymentId);
+    if (claim !== 'pending') claimOnLoad.value = false;
     if (claim === 'granted') {
       paymentStatus.value = 'success';
       track('Payment succeeded');
@@ -742,6 +773,8 @@ const runGeneration = async (request: PoemFormData, regenerate = false, hint?: s
       share: generatedShare.value,
     });
     activeHistoryId.value = saved.id;
+    // Before the event, so it carries the test group.
+    joinCopyGate();
     // How many poems this device has (the history keeps up to 50).
     track('Poem ready', {
       detail: freeRewrite ? 'free rewrite' : regenerate ? (hint ? 'rewrite hint' : 'rewrite') : 'new',
@@ -890,13 +923,16 @@ const saveEdit = async () => {
     detail = 'no link';
   }
 
+  // Only the free poem stays the trial poem after an edit; an edited poem from
+  // the history (maybe one bought earlier) never becomes one (copy gate, #48).
+  const editedTrialPoem = storedTrialPoem.value !== null && poem.value === storedTrialPoem.value;
   poem.value = text;
   if (entry) {
     poemHistory.update(entry.id, reverted
       ? { poem: text, share: originalShare, original: undefined, originalShare: undefined }
       : { poem: text, share, original, originalShare });
   }
-  if (!isPaid.value) saveTrialPoem(text, displayedRecipient.value);
+  if (!isPaid.value && editedTrialPoem) saveTrialPoem(text, displayedRecipient.value);
   track('Edit poem', { detail });
   stopEditing();
   editStatus.value = t('poem.edit.saved');
@@ -907,6 +943,7 @@ const saveEdit = async () => {
 // and the stanzas. Browsers without ClipboardItem get the plain text only.
 const copyToClipboard = async () => {
   if (!poem.value) return;
+  if (stopAtCopyGate('copy')) return;
   const text = poem.value;
 
   try {
@@ -1135,6 +1172,7 @@ const upgradeForDesign = () => {
 };
 
 const openPdfDialog = () => {
+  if (stopAtCopyGate('pdf')) return;
   pdfFailed.value = false;
   pdfDialogOpen.value = true;
 };
@@ -2353,11 +2391,13 @@ useHead({
                 <button
                   type="button"
                   class="poem-action poem-action-copy"
+                  :aria-haspopup="copyLocked ? 'dialog' : undefined"
                   @click="copyToClipboard"
                 >
-                  <UIcon name="i-heroicons-clipboard-document" class="size-5" aria-hidden="true" />
+                  <UIcon :name="copyLocked ? 'i-heroicons-lock-closed' : 'i-heroicons-clipboard-document'" class="size-5" aria-hidden="true" />
                   {{ copySuccess ? t('poem.copied') : t('poem.copy') }}
                 </button>
+                <p v-if="copyLocked" class="copy-gate-note">{{ t('poem.copyGate.note', { price: fromPrice }) }}</p>
                 <div v-if="askRatingAfterCopy" class="poem-rating poem-rating-after-copy">
                   <template v-if="!poemRating">
                     <span id="poem-rating-copy-question">{{ t('poem.rating.afterCopy') }}</span>
@@ -2467,7 +2507,7 @@ useHead({
                 aria-haspopup="dialog"
                 @click="openPdfDialog"
               >
-                <UIcon name="i-heroicons-arrow-down-tray" class="size-[1.125rem]" aria-hidden="true" />
+                <UIcon :name="copyLocked ? 'i-heroicons-lock-closed' : 'i-heroicons-arrow-down-tray'" class="size-[1.125rem]" aria-hidden="true" />
                 {{ t('poem.savePdf') }}
               </button>
               <button
@@ -3524,6 +3564,13 @@ useHead({
   padding-top: 1rem;
   border-top: 1px solid #d9c49a;
 }
+.copy-gate-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5c0f26;
+  text-align: center;
+}
+
 .surprise-wait {
   display: flex;
   align-items: center;

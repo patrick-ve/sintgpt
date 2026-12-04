@@ -133,6 +133,9 @@ export default {
     defaultTitle: 'Jouw gedicht',
     copy: 'Kopieer gedicht',
     copied: 'Gekopieerd!',
+    copyGate: {
+      note: 'Lezen en delen is gratis. Kopiëren en opslaan als PDF kan na een aankoop, vanaf {price}.',
+    },
     copyLink: 'Kopieer link',
     savePdf: 'Opslaan als PDF',
     pdfError: 'Het opslaan is niet gelukt. Probeer het nog eens.',
@@ -332,7 +335,7 @@ export default {
       {
         question: 'Is SintGPT gratis?',
         answer:
-          'Je eerste gedicht is gratis, met alles erop en eraan: delen, kopiëren en opslaan als PDF. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven, met surprise-ideeën bij elk gedicht) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen).',
+          'Je eerste gedicht is gratis om te lezen en te delen. Kopiëren en opslaan als PDF zijn bij de meeste bezoekers ook gratis; bij een deel horen ze sinds 4 december 2026 bij een aankoop, omdat we testen wat het beste werkt. Wat bij jou geldt, zie je bij de knoppen onder je gedicht. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven, met surprise-ideeën bij elk gedicht) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen).',
       },
       {
         question:
@@ -412,6 +415,7 @@ export default {
       credits: 'Je gedicht is geschreven. Wil je verder schrijven? Wat je invulde, blijft staan. | Je {count} gedichten zijn geschreven. Wil je verder schrijven? Wat je invulde, blijft staan.',
       surprise: 'Surprise-ideeën bij je gedicht horen bij Gezin en Hele familie.',
       design: 'Dit PDF-ontwerp hoort bij Hele familie.',
+      copy: 'Je gedicht lezen en delen is gratis. Kopiëren en opslaan als PDF kan na een aankoop: daarna staat je gedicht hier nog en kopieer je het meteen.',
       preview: 'Je eerste gedicht kreeg je van de Sint. Je nieuwe gedicht is al geschreven en staat voor je klaar: na het betalen lees je het meteen helemaal.',
     },
     rewriteUsedTitle: 'Je gratis herschrijving is al gebruikt',
@@ -811,7 +815,7 @@ export default {
         {
           heading: 'Op je eigen apparaat',
           body: [
-            'Je gedichten, je taalkeuze, het aantal gratis gedichten dat je gebruikte en of je je gratis herschrijving gebruikte staan in de opslag van je browser (localStorage). Is je gratis gedicht op en schrijf je toch een nieuw gedicht, dan staan ook het begin ervan en een code om het na het betalen te openen in die opslag, tot hooguit 2 uur. De surprise-ideeën bij je laatste gedicht staan er hooguit 7 dagen. Ze verlaten je apparaat niet. Je wist ze met "Alles wissen" onder Mijn gedichten, of door de websitegegevens in je browser te wissen.',
+            'Je gedichten, je taalkeuze, het aantal gratis gedichten dat je gebruikte, of je je gratis herschrijving gebruikte en je groep in onze test (A of B, zie de voorwaarden) staan in de opslag van je browser (localStorage). Is je gratis gedicht op en schrijf je toch een nieuw gedicht, dan staan ook het begin ervan en een code om het na het betalen te openen in die opslag, tot hooguit 2 uur. De surprise-ideeën bij je laatste gedicht staan er hooguit 7 dagen. Ze verlaten je apparaat niet. Je wist ze met "Alles wissen" onder Mijn gedichten, of door de websitegegevens in je browser te wissen.',
             'Ga je betalen, dan bewaren we ook wat je in het formulier invulde, zodat het er nog staat als je terugkomt. We wissen het zodra je terug bent. Kom je niet binnen 2 uur terug, dan gebruiken we het niet meer en wissen we het bij je volgende bezoek.',
             'Trek je lootjes op sintgpt.com/lootjes, dan staan de namen en de lootjes alleen op je apparaat, tot je een nieuwe trekking begint. We sturen ze niet naar een server.',
           ],
@@ -850,7 +854,7 @@ export default {
         {
           heading: 'Statistieken',
           body: [
-            'We tellen bezoeken en een paar handelingen, zoals "gedicht gemaakt" en "PDF opgeslagen". Dat doen we zelf, met Cloudflare Workers Analytics Engine. Per handeling bewaren we wat het was, de pagina, je taalkeuze, je land, de website waar je vandaan kwam, de campagnecode in de link (zoals utm_source), de instellingen van het gedicht (zoals stijl en lengte), of je velden zoals de weetjes hebt ingevuld (niet wat erin staat), hoe lang het schrijven duurde, of je het gedicht goed of niet goed vond, het hoeveelste gedicht op je apparaat het is, of je betaald hebt en wat je kocht. Gaat er iets mis op de pagina, dan bewaren we het soort fout, nooit wat je typte. Cloudflare leidt je land af uit je IP-adres; het IP-adres zelf bewaren we niet.',
+            'We tellen bezoeken en een paar handelingen, zoals "gedicht gemaakt" en "PDF opgeslagen". Dat doen we zelf, met Cloudflare Workers Analytics Engine. Per handeling bewaren we wat het was, de pagina, je taalkeuze, je land, de website waar je vandaan kwam, de campagnecode in de link (zoals utm_source), de instellingen van het gedicht (zoals stijl en lengte), of je velden zoals de weetjes hebt ingevuld (niet wat erin staat), hoe lang het schrijven duurde, of je het gedicht goed of niet goed vond, het hoeveelste gedicht op je apparaat het is, of je betaald hebt en wat je kocht, en je groep in onze test (A of B). Gaat er iets mis op de pagina, dan bewaren we het soort fout, nooit wat je typte. Cloudflare leidt je land af uit je IP-adres; het IP-adres zelf bewaren we niet.',
             'We bewaren geen namen, geen ingevulde teksten, geen betalings-ID en geen IP-adres. We gebruiken er geen cookies voor en volgen je niet over andere websites. Cloudflare wist deze gegevens na 3 maanden.',
             'Grondslag: ons gerechtvaardigd belang om de website te verbeteren.',
           ],
@@ -895,7 +899,7 @@ export default {
         {
           heading: 'Gratis gebruik',
           body: [
-            'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 7 dagen maken. Werkt betalen tijdelijk niet, dan zijn dat er 3 per dag. Je gratis gedicht mag je 1 keer gratis laten herschrijven met een wens (hooguit 1 keer per internetaansluiting per 7 dagen). Is je gratis gedicht op, dan schrijft SintGPT een nieuw gedicht alvast en zie je het begin ervan; het hele gedicht lees je na het betalen. We bewaren het 2 uur.',
+            'Je eerste gedicht is gratis. Per internetaansluiting kun je hooguit 1 gratis gedicht per 7 dagen maken. Werkt betalen tijdelijk niet, dan zijn dat er 3 per dag. Lezen en delen (met een link of via het deelmenu van je telefoon) is altijd gratis. Sinds 4 december 2026 testen we bij de helft van de browsers dat kopiëren en opslaan als PDF bij een aankoop horen; elke aankoop opent ze. Je browser kiest zijn groep één keer, bij toeval, en dat zie je bij de knoppen onder je gedicht. Je gratis gedicht mag je 1 keer gratis laten herschrijven met een wens (hooguit 1 keer per internetaansluiting per 7 dagen). Is je gratis gedicht op, dan schrijft SintGPT een nieuw gedicht alvast en zie je het begin ervan; het hele gedicht lees je na het betalen. We bewaren het 2 uur.',
           ],
         },
         {

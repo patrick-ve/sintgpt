@@ -80,6 +80,9 @@ export default defineNuxtConfig({
       // NUXT_PUBLIC_OUTAGE_NOTICE="2026-12-02 20:00-21:00 until 2026-12-03"
       // (utils/outageNotice.ts). Empty: no notice.
       outageNotice: '',
+      // A/B test copy gate (utils/copyGate.ts): `off` puts every browser in
+      // group A without a deploy (NUXT_PUBLIC_COPY_GATE=off).
+      copyGate: '',
     },
   },
 

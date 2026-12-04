@@ -39,6 +39,10 @@ const freePoemAt = ref<number | undefined>(undefined);
 // True while Dodo refuses checkouts. Then the page does not offer payment and
 // only the server's daily limit applies.
 const paymentsUnavailable = ref(false);
+// True once the server answered what this browser may do (check-access, a
+// claim or a gift). Until then, and after a failed check, `isPaid` is false for
+// a buyer too: the copy gate (utils/copyGate.ts) waits for this.
+const accessKnown = ref(false);
 // Counts changes of access in this page (a granted payment or gift, a reset).
 // A check-access answer whose request left before the last change is stale:
 // it was sent without the cookie the claim set, so it would take the access
@@ -95,6 +99,7 @@ export const usePaymentTracking = () => {
       tier.value = response.hasAccess ? response.tier : null;
       expiresAt.value = response.expiresAt;
       poemsLeft.value = response.poemsLeft;
+      accessKnown.value = true;
     } catch (error) {
       console.error('Error checking access:', error);
       if (changesBefore === accessChanges) tier.value = null;
@@ -214,6 +219,7 @@ export const usePaymentTracking = () => {
           // The server set the cookie. A payment from before the tiers is Gezin.
           accessChanges += 1;
           tier.value = claim.tier ?? RECOMMENDED_TIER;
+          accessKnown.value = true;
           expiresAt.value = claim.expiresAt ?? null;
           poemsLeft.value = TIERS[tier.value].poems;
           // A Drie payment may have poems written already; the server knows.
@@ -244,6 +250,7 @@ export const usePaymentTracking = () => {
       if (claim.status !== 'granted' || !claim.tier) return 'denied';
       accessChanges += 1;
       tier.value = claim.tier;
+      accessKnown.value = true;
       expiresAt.value = claim.expiresAt ?? null;
       poemsLeft.value = TIERS[claim.tier].poems;
       storedTrialPoem.value = null;
@@ -279,6 +286,7 @@ export const usePaymentTracking = () => {
 
   return {
     isPaid,
+    accessKnown: readonly(accessKnown),
     tier: readonly(tier),
     currentTier,
     expiresAt: readonly(expiresAt),

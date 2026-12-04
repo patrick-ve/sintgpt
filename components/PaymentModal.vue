@@ -14,7 +14,7 @@ import {
   type TierId,
 } from '~/utils/pricingTiers';
 
-export type PaymentTrigger = 'submit' | 'rewrite' | 'limit' | 'credits' | 'surprise' | 'design' | 'preview' | 'sale';
+export type PaymentTrigger = 'submit' | 'rewrite' | 'limit' | 'credits' | 'surprise' | 'design' | 'preview' | 'sale' | 'copy';
 
 const { t, locale } = useI18n();
 
@@ -104,7 +104,7 @@ const upgradeNudge = computed(() => {
 const intro = computed(() => {
   if (props.trigger === 'rewrite' && ownedTier.value) return t('payment.intro.rewriteTier');
   if (props.trigger === 'credits') return t('payment.intro.credits', { count: (ownedTier.value ? TIERS[ownedTier.value].poems : null) ?? 3 });
-  if (props.trigger === 'surprise' || props.trigger === 'design' || props.trigger === 'preview') {
+  if (props.trigger === 'surprise' || props.trigger === 'design' || props.trigger === 'preview' || props.trigger === 'copy') {
     return t(`payment.intro.${props.trigger}`);
   }
   return t('payment.nextStep');
