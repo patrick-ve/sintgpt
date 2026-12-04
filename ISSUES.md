@@ -9,8 +9,9 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 3 December 2026. Live version: `affd068d-7829-4a29-9ad4-6b3cea6e9a65` (commit `2f1b1cf`: surprise
-ideas, one free after a poem and the other two with Gezin; #47). Before it, `65047ad0` (commit `873d4c4`): a failed
+Last updated: 4 December 2026. Live version: `924e3545-a25e-4776-beec-9a7b9b4e1cff` (commit `78d6ebb`: Telegram
+3-hourly update, silent outage alert, short sale lines, quiet night, credit alert below $7.50; #46). Before it,
+`affd068d` (commit `2f1b1cf`: surprise ideas, one free after a poem and the other two with Gezin; #47). Before that, `65047ad0` (commit `873d4c4`): a failed
 preview gives its count back. Before that, `ec469d8f` (commit `f656a0d`): no import map for the entry chunk, so Safari
 before 16.4 runs the page; 30 `Client error` "Module specifier does not start with …" from 29 Nov to 3 Dec, Safari
 15.6 in the Worker logs. Check that they stop.
