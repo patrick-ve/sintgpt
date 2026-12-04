@@ -6,6 +6,12 @@ import {
   alertQuery,
   alertWindow,
   checkAlerts,
+  checkOutage,
+  isQuietNight,
+  outageMessage,
+  outageQuery,
+  outageWindows,
+  type OutageRow,
 } from '../../server/utils/alerts';
 import { SERVER_EVENTS, CLIENT_EVENTS } from '../../utils/analyticsEvents';
 import { cleanDetail, errorDetail, routeDetail } from '../../utils/errorDetail';
@@ -48,22 +54,92 @@ describe('alert message', () => {
 
   it('lists errors first, with counts and a link to the logs', () => {
     const text = alertMessage([
-      { event: 'Payment webhook', detail: 'payment.succeeded', tier: '', n: '1', amount: 6.99 },
+      { event: 'Payment webhook', detail: 'payment.succeeded', tier: 'gezin', n: '1', amount: 3.99 },
       { event: 'PDF failed', detail: 'pakjesavond', tier: 'familie', n: '3', amount: 0 },
     ], window)!;
     expect(text.split('\n')).toEqual([
       'SintGPT 22:20–22:30',
       '❌ PDF failed · pakjesavond (familie) ×3',
-      '💶 Payment webhook · payment.succeeded €6.99',
+      '💶 Gezin €3,99',
       '',
       expect.stringMatching(/^Logs: https:\/\/dash\.cloudflare\.com\/.+\/observability\/logs$/),
     ]);
   });
 
-  it('marks refunds and disputes as a warning and adds no log link for money alone', () => {
-    const text = alertMessage([{ event: 'Payment webhook', detail: 'refund.succeeded', tier: '', n: 1, amount: 6.99 }], window)!;
-    expect(text).toContain('⚠️ Payment webhook · refund.succeeded');
-    expect(text).not.toContain('Logs:');
+  it('gives a sale one short line, without a header or log link', () => {
+    expect(alertMessage([
+      { event: 'Payment webhook', detail: 'payment.succeeded', tier: 'een', n: 2, amount: 3.98 },
+      { event: 'Payment webhook', detail: 'payment.succeeded', tier: '', n: 1, amount: 6.99 },
+    ], window)).toBe('💶 1 gedicht €1,99 ×2\n💶 Payment €6,99');
+  });
+
+  it('marks refunds and disputes as a warning', () => {
+    expect(alertMessage([{ event: 'Payment webhook', detail: 'refund.succeeded', tier: '', n: 1, amount: 6.99 }], window))
+      .toBe('⚠️ Refund €6,99');
+    expect(alertMessage([{ event: 'Payment webhook', detail: 'dispute.opened', tier: '', n: 1, amount: 0 }], window))
+      .toBe('⚠️ Dispute (opened)');
+    expect(alertMessage([{ event: 'Gift claimed', detail: 'granted', tier: 'familie', n: 1, amount: 0 }], window))
+      .toBe('🎁 Gift claimed · granted (familie)');
+  });
+
+  it('sends only urgent errors in the quiet night', () => {
+    const rows = [
+      { event: 'Payment webhook', detail: 'payment.succeeded', tier: 'gezin', n: 1, amount: 3.99 },
+      { event: 'Client error', detail: 'chunk:TypeError', tier: '', n: 1, amount: 0 },
+    ];
+    expect(alertMessage(rows, window, { quiet: true })).toBeNull();
+    const text = alertMessage([...rows, { event: 'Payments unavailable', detail: 'live payments not enabled', tier: '', n: 1, amount: 0 }], window, { quiet: true })!;
+    expect(text).toContain('❌ Payments unavailable');
+    expect(text).not.toContain('Client error');
+    expect(text).not.toContain('Gezin');
+  });
+
+  it('knows the quiet night in Dutch time', () => {
+    expect(isQuietNight(at('2026-12-03T23:00:00Z'))).toBe(true); // 00:00
+    expect(isQuietNight(at('2026-12-04T05:59:00Z'))).toBe(true); // 06:59
+    expect(isQuietNight(at('2026-12-04T06:00:00Z'))).toBe(false); // 07:00
+    expect(isQuietNight(at('2026-12-03T22:59:00Z'))).toBe(false); // 23:59
+  });
+});
+
+describe('silent outage alert', () => {
+  // A check at 20:30 UTC covers 19:40–20:25 and, for the check before, 19:30–20:15.
+  const now = at('2026-12-02T20:30:00Z');
+  const t = (iso: string) => at(iso) / 1000;
+  const starts = (iso: string, n: number): OutageRow => ({ t: t(iso), event: 'Form started', n });
+  const poem = (iso: string): OutageRow => ({ t: t(iso), event: 'Generate poem', n: 1 });
+
+  it('covers 45 minutes and the 45 minutes of the check before', () => {
+    const { current, previous } = outageWindows(now);
+    expect(current).toEqual({ from: t('2026-12-02T19:40:00Z'), to: t('2026-12-02T20:25:00Z') });
+    expect(previous).toEqual({ from: t('2026-12-02T19:30:00Z'), to: t('2026-12-02T20:15:00Z') });
+    expect(outageQuery(now)).toContain("'Form started', 'Generate poem', 'Regenerate poem', 'Poem preview'");
+  });
+
+  it('fires when visitors start the form 5 times and no poem finishes', () => {
+    const text = outageMessage([starts('2026-12-02T20:00:00Z', 3), starts('2026-12-02T20:20:00Z', 2), poem('2026-12-02T19:35:00Z')], now)!;
+    expect(text).toContain('🚨 SintGPT: no poem finished in the last 45 minutes (until 21:25)');
+    expect(text).toContain('started the form 5 times');
+  });
+
+  it('stays quiet with a finished poem or fewer than 5 form starts', () => {
+    expect(outageMessage([starts('2026-12-02T20:00:00Z', 9), poem('2026-12-02T20:20:00Z')], now)).toBeNull();
+    expect(outageMessage([starts('2026-12-02T20:00:00Z', 4)], now)).toBeNull();
+  });
+
+  it('repeats only on the first check of the hour while it lasts', () => {
+    const rows = [starts('2026-12-02T19:45:00Z', 6), starts('2026-12-02T20:10:00Z', 6)];
+    expect(outageMessage(rows, now)).toBeNull(); // 20:30: the check before saw it too
+    expect(outageMessage([...rows, starts('2026-12-02T20:40:00Z', 1)], at('2026-12-02T21:00:00Z'))).toContain('Still no poems');
+  });
+
+  it('queries and sends one message', async () => {
+    const fetcher = vi.fn(async (url: string) => new Response(url.includes('analytics_engine')
+      ? JSON.stringify({ data: [starts('2026-12-02T20:20:00Z', 5)] })
+      : '{"ok":true}'));
+    const text = await checkOutage({ analyticsToken: 'cf', telegramBotToken: 'bot', telegramChatId: '1' }, now, fetcher as never);
+    expect(text).toContain('🚨');
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
 });
 

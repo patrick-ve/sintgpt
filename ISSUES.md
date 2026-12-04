@@ -723,6 +723,18 @@ Owner steps:
   days before it. Gezin was €4,99 from 23 to 29 Nov, so €6,99 as the
   struck-through price leans on "the usual price that comes back". Not checked
   by a lawyer.
+- Price periods compared (3 Dec 2026, 17:00, webhooks for the real amounts):
+  €6,99 (11 to 23 Nov, 12.5 days): 1 Gezin sale, 95 new poems, 62 payment windows.
+  €4,99 (23 to 29 Nov, 5.9 days): 1 Gezin sale, 134 new poems, 25 windows.
+  €3,99 (29 Nov 20:00 to 3 Dec, 3.9 days): 7 Gezin sales, 321 new poems, 53 windows;
+  €44,90 from 10 payments, €13,99 per 100 new poems (€7,36 and €5,21 before). Traffic
+  grew from 34 to 363 page views a day and previews started on 22 Nov, so the price
+  effect cannot be separated. 9 of the 10 payments at €3,99 opened a preview
+  (`Poem unlocked` new); a preview window led to a payment about 9 times in 16, but only
+  16 of 119 previews opened the window. 3 gedichten sold 0 times while it cost the same
+  as Gezin. The owner asked about an A/B test of Gezin at €2,99: advised against (too
+  few sales to read before 5 Dec, needs 33% more Gezin sales to earn the same, cheaper
+  than 3 gedichten, another price cut under the 30-day rule).
 - After 5 December: remove `TIER_SALES.gezin`, the `payment.sale` texts and the
   dates in the FAQ, terms and `llms.txt`; the e2e tests that expect €3,99
   without a fixed clock fail from 6 December.
@@ -789,6 +801,9 @@ Owner steps:
   `utils/outageNotice.ts`), closable, links to `/contact`. Reuse it for a next outage.
 - **Credit alert:** `server/utils/gatewayCredit.ts` in the alert cron, below $20 (`NUXT_GATEWAY_CREDIT_ALERT`)
   hourly, below $5 every 10 minutes. Balance on 2 Dec at 22:45: $13.37.
+  On 4 Dec the owner lowered it to $7.50 (below $1.88 every 10 minutes), and added a silent
+  outage alert (5 form starts and no finished poem in 45 minutes) and a 3-hourly update with
+  the credit runway. See "Errors and alerts" in `CLAUDE.md`.
 - **Open:** a fallback model when the poem model fails before the first word (AI Gateway
   model list); the owner contacts the two buyers.
 

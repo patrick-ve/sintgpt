@@ -34,6 +34,12 @@ export function sqlTimestamp(at: Date): string {
   return at.toISOString().slice(0, 19).replace('T', ' ');
 }
 
+/** The hour (0–23) in the Netherlands at `at`. */
+export function dutchHour(at: Date | number): number {
+  const ms = typeof at === 'number' ? at : at.getTime();
+  return new Date(dutchWallClock(ms)).getUTCHours();
+}
+
 /** `HH:MM` in Dutch time. */
 export function dutchTime(at: Date): string {
   return new Intl.DateTimeFormat('nl-NL', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(at);

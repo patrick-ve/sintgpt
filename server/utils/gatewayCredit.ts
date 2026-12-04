@@ -3,12 +3,14 @@
 // balance every 10 minutes and sends a Telegram message when it is below
 // NUXT_GATEWAY_CREDIT_ALERT dollars (default CREDIT_ALERT_DEFAULT_USD):
 // once an hour, and on every check when less than a quarter of it is left.
+// From 00:00 to 07:00 Dutch time only the urgent one goes out (quiet night).
 // No state is kept: the hour comes from the time of the check.
+// The level was $20 until 4 Dec 2026; the owner lowered it to $7.50.
 
 import { createGateway } from 'ai';
-import { sendTelegram } from './alerts';
+import { isQuietNight, sendTelegram } from './alerts';
 
-export const CREDIT_ALERT_DEFAULT_USD = 20;
+export const CREDIT_ALERT_DEFAULT_USD = 7.5;
 
 /** The alert level in dollars; the default for an empty or wrong setting. */
 export function creditAlertThreshold(setting: unknown): number {
@@ -20,6 +22,7 @@ export function creditAlertThreshold(setting: unknown): number {
 export function shouldAlertCredit(balance: number, threshold: number, now: number): boolean {
   if (!Number.isFinite(balance) || balance >= threshold) return false;
   if (balance < threshold / 4) return true;
+  if (isQuietNight(now)) return false;
   // The cron runs at :00, :10, ...: the first check of each hour.
   return new Date(now).getUTCMinutes() < 10;
 }
@@ -40,11 +43,16 @@ export interface CreditAlertConfig {
   telegramChatId?: string;
 }
 
+/** The AI Gateway balance in dollars (also for the 3-hourly update). */
+export async function readCreditBalance(apiKey: string): Promise<number> {
+  return Number((await createGateway({ apiKey }).getCredits()).balance);
+}
+
 /** Reads the balance and sends a message if needed. Returns the message or null. */
 export async function checkGatewayCredit(
   config: CreditAlertConfig,
   now = Date.now(),
-  getBalance: (apiKey: string) => Promise<number> = async apiKey => Number((await createGateway({ apiKey }).getCredits()).balance),
+  getBalance: (apiKey: string) => Promise<number> = readCreditBalance,
   fetcher: typeof fetch = fetch,
 ): Promise<string | null> {
   const { apiKey, telegramBotToken, telegramChatId } = config;

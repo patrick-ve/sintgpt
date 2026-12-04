@@ -35,6 +35,19 @@ describe('shouldAlertCredit', () => {
     expect(shouldAlertCredit(4.99, 20, TEN_PAST)).toBe(true);
     expect(shouldAlertCredit(0, 20, TEN_PAST)).toBe(true);
   });
+
+  it('alerts below $7.50 by default', () => {
+    expect(CREDIT_ALERT_DEFAULT_USD).toBe(7.5);
+    expect(shouldAlertCredit(7.49, CREDIT_ALERT_DEFAULT_USD, ON_THE_HOUR)).toBe(true);
+    expect(shouldAlertCredit(7.5, CREDIT_ALERT_DEFAULT_USD, ON_THE_HOUR)).toBe(false);
+  });
+
+  it('sends only the urgent alert in the quiet night (00:00 to 07:00 Dutch time)', () => {
+    const threeAm = Date.parse('2026-12-04T02:00:00Z'); // 03:00 in the Netherlands
+    expect(shouldAlertCredit(5, 7.5, threeAm)).toBe(false);
+    expect(shouldAlertCredit(1.5, 7.5, threeAm)).toBe(true);
+    expect(shouldAlertCredit(5, 7.5, Date.parse('2026-12-04T06:00:00Z'))).toBe(true); // 07:00
+  });
 });
 
 describe('checkGatewayCredit', () => {
@@ -43,7 +56,8 @@ describe('checkGatewayCredit', () => {
   it('sends the balance to Telegram when it is low', async () => {
     const fetcher = vi.fn(async () => new Response('{}', { status: 200 }));
     const text = await checkGatewayCredit(config, ON_THE_HOUR, async () => 3.456, fetcher as unknown as typeof fetch);
-    expect(text).toBe(creditAlertMessage(3.456, 20));
+    expect(text).toBe(creditAlertMessage(3.456, 7.5));
+    expect(text).toContain('alert below $7.50');
     expect(text).toContain('$3.46');
     expect(text).not.toContain('key');
     expect(fetcher).toHaveBeenCalledOnce();

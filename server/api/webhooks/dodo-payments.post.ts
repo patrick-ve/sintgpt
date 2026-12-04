@@ -1,6 +1,8 @@
 import { consola } from 'consola';
 import { Webhook } from 'standardwebhooks';
 import { trackServerEvent } from '../../utils/analytics';
+import { tierForPayment } from '../../utils/paymentAccess';
+import { tierProducts } from '../../utils/paymentsStatus';
 
 // Access is granted by /api/payment/claim-access, which asks the Dodo API
 // directly. This webhook only records payment events in the logs.
@@ -54,7 +56,9 @@ export default defineEventHandler(async (event) => {
   const amount = typeof details.amount === 'number' ? details.amount / 100 : 0;
   if (typeof payload.type === 'string' && /^(payment|refund|dispute)\./.test(payload.type)) {
     // The request comes from Dodo, so its country says nothing about the buyer.
-    trackServerEvent(event, 'Payment webhook', { detail: payload.type, value: amount, country: '' });
+    // The tier comes from the product, for the sale line in Telegram.
+    const tier = tierForPayment(payload.data ?? {}, tierProducts(event)) ?? undefined;
+    trackServerEvent(event, 'Payment webhook', { detail: payload.type, value: amount, country: '', tier });
   }
 
   switch (payload.type) {
