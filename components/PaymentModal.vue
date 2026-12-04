@@ -41,6 +41,7 @@ const {
   refreshPaymentsStatus,
   tier: ownedTier,
   tiersOnSale,
+  salesLeft,
   suggestedTier,
 } = usePaymentTracking();
 
@@ -49,17 +50,21 @@ const {
 const selectedTier = ref<TierId>(RECOMMENDED_TIER);
 const allCards = computed(() => TIER_IDS.filter(id => tiersOnSale.value.includes(id)).map((id) => {
   const tier = TIERS[id];
-  const perPoem = pricePerPoemCents(tier);
+  const perPoem = pricePerPoemCents(tier, salesLeft.value);
+  const sale = activeSale(id, salesLeft.value);
+  const left = salesLeft.value[id];
   const owned = ownedTier.value !== null && TIER_IDS.indexOf(id) <= TIER_IDS.indexOf(ownedTier.value);
   return {
     id,
     name: t(`payment.tiers.${id}.name`),
-    price: formatPrice(currentPriceCents(id), locale.value),
+    price: formatPrice(currentPriceCents(id, salesLeft.value), locale.value),
     // A sale shows the usual price struck through: the price that comes back when the sale ends.
-    regularPrice: activeSale(id) ? formatPrice(tier.priceCents, locale.value) : '',
+    regularPrice: sale ? formatPrice(tier.priceCents, locale.value) : '',
+    // The places left at the sale price: a real count, shown only when the server knows it.
+    saleLeft: sale && left !== undefined ? { left, limit: sale.limit, sold: sale.limit - left } : null,
     note: perPoem
       ? t('payment.tiers.perPoem', { price: formatPrice(perPoem, locale.value) })
-      : t(`payment.tiers.${id}.note`, { count: poemsBelowOneEuro(currentPriceCents(id)) }),
+      : t(`payment.tiers.${id}.note`, { count: poemsBelowOneEuro(currentPriceCents(id, salesLeft.value)) }),
     features: (t(`payment.tiers.${id}.features`) as string[]).map(feature => fillSeasons(feature)),
     missing: t(`payment.tiers.${id}.missing`) as string[],
     recommended: id === RECOMMENDED_TIER,
@@ -90,7 +95,7 @@ const countdownText = computed(() => {
 // "Voor €1 meer schrijf je met Gezin zoveel gedichten als je wilt": plain maths.
 const upgradeNudge = computed(() => {
   const nudge = (from: TierId, to: TierId, key: string) => {
-    const difference = currentPriceCents(to) - currentPriceCents(from);
+    const difference = currentPriceCents(to, salesLeft.value) - currentPriceCents(from, salesLeft.value);
     // During a sale the tier above can cost the same.
     if (difference <= 0) return t(`${key}Same`);
     const amount = difference % 100 === 0 ? `€${difference / 100}` : formatPrice(difference, locale.value);
@@ -319,7 +324,10 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
             <s v-if="card.regularPrice" class="tier-price-regular"><span class="sr-only">{{ t('payment.sale.regular') }} </span>{{ card.regularPrice }}</s>
             <span><span v-if="card.regularPrice" class="sr-only">{{ t('payment.sale.now') }} </span>{{ card.price }}</span>
           </span>
-          <span v-if="card.regularPrice" class="tier-sale">{{ t('payment.sale.label') }} · {{ t('payment.sale.until') }}</span>
+          <span v-if="card.regularPrice" class="tier-sale">
+            {{ t('payment.sale.label') }}<template v-if="card.saleLeft"> · {{ t('payment.sale.left', card.saleLeft) }}</template>
+          </span>
+          <SaleMeter v-if="card.saleLeft" v-bind="card.saleLeft" class="tier-sale-meter" />
           <span class="tier-note">{{ card.note }}</span>
           <ul class="tier-features">
             <li v-for="feature in card.features" :key="feature" class="tier-feature">
@@ -657,6 +665,11 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   font-weight: 700;
   color: #6b5a4a;
   text-decoration-thickness: 2px;
+}
+
+.tier-sale-meter {
+  max-width: 11rem;
+  margin: 0.125rem 0 0.25rem;
 }
 
 .tier-sale {

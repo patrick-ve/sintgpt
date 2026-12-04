@@ -1,5 +1,5 @@
 import { freePoemWindow, type FreePoemState } from '~/utils/freePoem';
-import { CARD_TIER_IDS, currentPriceCents, RECOMMENDED_TIER, TIER_IDS, TIERS, type Tier, type TierId } from '~/utils/pricingTiers';
+import { CARD_TIER_IDS, currentPriceCents, RECOMMENDED_TIER, TIER_IDS, TIERS, type SalesLeft, type Tier, type TierId } from '~/utils/pricingTiers';
 
 export type ClaimStatus = 'granted' | 'pending' | 'denied' | 'expired';
 
@@ -51,6 +51,9 @@ const accessKnown = ref(false);
 let accessChanges = 0;
 
 export const usePaymentTracking = () => {
+  // Places left of each sale: from the server render, then from /api/payment/status.
+  const salesLeft = useSalesLeft();
+
   const loadFromStorage = () => {
     if (import.meta.server) return;
 
@@ -122,7 +125,7 @@ export const usePaymentTracking = () => {
     currentTier.value?.[feature] ?? false;
 
   /** The lowest price on sale now, for "vanaf €…" in the texts. */
-  const lowestPriceCents = computed(() => Math.min(...tiersOnSale.value.map(id => currentPriceCents(id))));
+  const lowestPriceCents = computed(() => Math.min(...tiersOnSale.value.map(id => currentPriceCents(id, salesLeft.value))));
 
   /** Drie with all its poems written. */
   const creditsUsed = computed(() => poemsLeft.value !== null && poemsLeft.value <= 0);
@@ -144,10 +147,11 @@ export const usePaymentTracking = () => {
   /** Asks the server whether a checkout can work now. */
   const refreshPaymentsStatus = async (): Promise<boolean> => {
     try {
-      const { available, tiers } = await $fetch<{ available: boolean; tiers?: TierId[] }>('/api/payment/status');
+      const { available, tiers, sales } = await $fetch<{ available: boolean; tiers?: TierId[]; sales?: SalesLeft }>('/api/payment/status');
       paymentsUnavailable.value = !available;
       // An older server sends no list: then only Gezin is on sale.
       tiersOnSale.value = tiers?.length ? tiers : [RECOMMENDED_TIER];
+      if (sales) salesLeft.value = sales;
     } catch {
       // Unknown: offer payment, and let the checkout give the answer.
       paymentsUnavailable.value = false;
@@ -294,6 +298,7 @@ export const usePaymentTracking = () => {
     creditsUsed,
     hasFeature,
     tiersOnSale: readonly(tiersOnSale),
+    salesLeft: readonly(salesLeft),
     lowestPriceCents,
     suggestedTier,
     refreshAccess: checkServerAccess,

@@ -61,7 +61,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#40](#40-analytics-review-27-november) | High | Analytics review: single poem, English page, form offers | Built 27 Nov; measure from 28 Nov |
 | [#41](#41-poem-counter-in-the-hero) | Medium | Poem counter in the hero | Built 28 Nov; measure `Form started` per home `Page view` |
 | [#42](#42-customer-survey-for-the-landing-page-research) | High | Customer survey for the landing page research | Live 29 Nov (699bcf58); ends 5 Dec |
-| [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); Dodo at €6,99 − €3,00; clean-up after 5 Dec |
+| [#43](#43-sinterklaasprijs-gezin-at-399-until-pakjesavond) | High | Sinterklaasprijs: Gezin at €3,99 until pakjesavond | Live 29 Nov (c78ec793); since 4 Dec built (not deployed): 100 places, counted; Dodo discount must not expire 5 Dec |
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
@@ -738,6 +738,24 @@ Owner steps:
   as Gezin. The owner asked about an A/B test of Gezin at €2,99: advised against (too
   few sales to read before 5 Dec, needs 33% more Gezin sales to earn the same, cheaper
   than 3 gedichten, another price cut under the 30-day rule).
+- Decision (owner, 4 Dec 2026): the sale no longer ends on 5 December; it ends
+  when 100 Gezin purchases at €3,99 are sold, counted from the sales of the 24
+  hours before (3 Dec 10:50 UTC to 4 Dec 10:50 UTC: 3 Gezin sales with
+  `SINT2026`, from Dodo; the €3,99 sale of 4 Dec 00:01 was 3 gedichten). Built
+  (not deployed): `SALE_COUNTER` Durable Object (migration `v2`), counted by the
+  webhook on the discount ID, `sales` in `/api/payment/status`, "nog 97 van
+  100" with a bar on the Gezin card, the sale card and the preview line.
+  Checked in Dodo at 11:03 UTC: no Gezin sales with `SINT2026` since 10:50 UTC,
+  so `soldBefore` stays 3. A sale between that check and the deploy went to the
+  old Worker and is not counted: check Dodo after the deploy.
+  Dodo, 4 Dec 2026 11:03 UTC (the owner's yes): `SINT2026` has no end date any
+  more (was 5 Dec 2026 23:00 UTC); still flat €3,00, only Gezin. Optional
+  backstop: `usage_limit` on the discount (`times_used` was 8 on 4 Dec, 5 of
+  them before the counter).
+- Risk: the reference price of a sale is the lowest price of the 30 days
+  before. If the sale still runs about 30 days after 29 Nov (late December),
+  €3,99 is that lowest price, and "~~€6,99~~" leans on nothing. Not checked by
+  a lawyer.
 - After 5 December: remove `TIER_SALES.gezin`, the `payment.sale` texts and the
   dates in the FAQ, terms and `llms.txt`; the e2e tests that expect €3,99
   without a fixed clock fail from 6 December.

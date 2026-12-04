@@ -331,7 +331,7 @@ export default {
       {
         question: 'Is SintGPT free?',
         answer:
-          'Your first poem is free to read and share. For most visitors copying and saving as a PDF are free too; since 4 December 2026 they come with a purchase for some visitors, because we are testing what works best. The buttons under your poem show what applies to you. After that, you choose what suits you, with one payment including VAT: 1 poem for €1.99, 3 poems for €3.99, Family for €6.99, and until 5 December 2026 for €3.99 (as many poems as you like for a year, rewrites included, with surprise ideas for every poem) or Whole family for €12.99 (everything in Family until pakjesavond next year, with 2 extra PDF designs).',
+          'Your first poem is free to read and share. For most visitors copying and saving as a PDF are free too; since 4 December 2026 they come with a purchase for some visitors, because we are testing what works best. The buttons under your poem show what applies to you. After that, you choose what suits you, with one payment including VAT: 1 poem for €1.99, 3 poems for €3.99, Family for €6.99, and €3.99 while the 100 places at the Sinterklaas price last (as many poems as you like for a year, rewrites included, with surprise ideas for every poem) or Whole family for €12.99 (everything in Family until pakjesavond next year, with 2 extra PDF designs).',
       },
       {
         question: 'What poem styles are available?',
@@ -449,12 +449,13 @@ export default {
     },
     sale: {
       label: 'Sinterklaas price',
-      until: 'until 5 December',
+      left: '{left} of {limit} left',
       regular: 'Usually',
       now: 'Now',
-      previewLine: 'Sinterklaas price until 5 December: Family for {price} instead of {regular}.',
+      previewLine: 'Sinterklaas price: Family for {price} instead of {regular}.',
+      leftLine: '{left} of {limit} left at this price.',
       offerTitle: 'Anyone else on your list?',
-      offerText: 'Sinterklaas price until 5 December: Family lets you write as many poems as you like for {price} instead of {regular}.',
+      offerText: 'Sinterklaas price: Family lets you write as many poems as you like for {price} instead of {regular}.',
       offerButton: 'See Family',
       offerDismiss: 'No, thanks',
     },
@@ -902,7 +903,7 @@ export default {
             'After your free poem, you choose from the options below. The payment window shows which ones are on sale now. You pay once; prices include VAT. There is no subscription.',
             '1 poem costs €1.99. You write 1 poem, until the next pakjesavond (5 December). Rewriting poems with AI is not included.',
             '3 poems costs €3.99. You write 3 poems, until the next pakjesavond (5 December). Rewriting poems with AI is not included.',
-            'Family costs €6.99. Until 5 December 2026 the Sinterklaas price of €3.99 applies. For a year from your payment, you write as many poems as you like. You can rewrite poems and ask for surprise ideas with every poem.',
+            'Family costs €6.99. The Sinterklaas price of €3.99 applies to 100 purchases of Family, counted from 3 December 2026; the payment window shows how many are left. After that, Family costs €6.99 again. For a year from your payment, you write as many poems as you like. You can rewrite poems and ask for surprise ideas with every poem.',
             'Whole family costs €12.99. You get everything in Family, until the second pakjesavond after your payment: if you pay before 6 December 2026, until 5 December 2027. You also get 2 extra PDF designs.',
             'With Family and Whole family you write as many poems as you reasonably need, with a maximum of 100 poems per 24 hours; surprise ideas count too. This keeps the service affordable.',
             'You write in the browser you paid with. In another browser, you continue with your payment ID. If you want more later, you buy another option separately; we do not offset what you already paid.',

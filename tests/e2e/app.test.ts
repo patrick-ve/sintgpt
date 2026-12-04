@@ -991,7 +991,10 @@ describe('when payments do not work', () => {
     const res = await fetch('/api/payment/status');
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('no-store');
-    expect(typeof ((await res.json()) as { available: unknown }).available).toBe('boolean');
+    const status = (await res.json()) as { available: unknown; sales: { gezin?: number } };
+    expect(typeof status.available).toBe('boolean');
+    // The places left at the Sinterklaasprijs: 100 minus the 3 sold before the counter.
+    expect(status.sales.gezin).toBe(97);
   });
 });
 
@@ -2164,7 +2167,7 @@ describe('pricing tiers', () => {
     await page.close();
   }, 30_000);
 
-  it('shows Gezin at the Sinterklaasprijs with the usual price struck through and the days to pakjesavond', async () => {
+  it('shows Gezin at the Sinterklaasprijs with the usual price struck through, the places left and the days to pakjesavond', async () => {
     const page = await createPage();
     await page.clock.setFixedTime(new Date('2026-11-27T10:00:00+01:00'));
     await paymentsWork(page);
@@ -2179,17 +2182,38 @@ describe('pricing tiers', () => {
     await gezin.getByText('€3,99').waitFor();
     // The usual price, which comes back after pakjesavond, struck through.
     expect((await gezin.locator('s').innerText()).replace(/\s+/g, ' ').trim()).toBe('Normaal €6,99');
-    await gezin.getByText('Sinterklaasprijs · t/m 5 december').waitFor();
+    // The real count of the server: 100 minus the 3 sold before the counter, as a line and a bar.
+    await gezin.getByText('Sinterklaasprijs · nog 97 van 100').waitFor();
+    expect(await gezin.locator('.sale-meter[data-left="97"]').count()).toBe(1);
     await gezin.getByText('Bij 4 gedichten minder dan €1 per gedicht').waitFor();
     await dialog.getByText('Nog 8 dagen tot pakjesavond').waitFor();
     // Reciprocity: the free poem was a gift.
     await dialog.getByText('Je eerste gedicht kreeg je van de Sint.').waitFor();
-    // Only Gezin has a struck-through price; never a made-up stock bar.
+    // Only Gezin has a struck-through price and a bar of places left.
     expect(await dialog.locator('s, del, strike').count()).toBe(1);
-    expect(await dialog.locator('.tier-stock').count()).toBe(0);
+    expect(await dialog.locator('.sale-meter').count()).toBe(1);
     await dialog.getByRole('button', { name: 'Verder met Gezin · €3,99' }).waitFor();
     await dialog.locator('[data-tier=drie]').click();
     await dialog.getByText('Voor dezelfde prijs schrijf je met Gezin zoveel gedichten als je wilt.').waitFor();
+    await page.close();
+  }, 30_000);
+
+  it('shows Gezin at the usual price, without a sale or a bar, when its places are sold', async () => {
+    const page = await createPage();
+    await page.route('**/api/payment/status', route =>
+      route.fulfill({ json: { available: true, tiers: ['drie', 'gezin', 'familie'], sales: { gezin: 0 } } }));
+    await page.addInitScript(() => {
+      localStorage.setItem('sinterklaas-payment', JSON.stringify({ poemCount: 1 }));
+    });
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByRole('button', { name: 'Verder met Gezin · €6,99' }).waitFor();
+    expect(await dialog.locator('s, del, strike').count()).toBe(0);
+    expect(await dialog.locator('.sale-meter, .tier-sale').count()).toBe(0);
+    await dialog.locator('[data-tier=drie]').click();
+    await dialog.getByText('Voor €3 meer schrijf je met Gezin zoveel gedichten als je wilt.').waitFor();
     await page.close();
   }, 30_000);
 

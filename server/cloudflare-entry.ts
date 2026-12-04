@@ -3,3 +3,4 @@
 // nuxt.config.ts binds, because Cloudflare needs them exported from the Worker.
 export { default } from 'nitropack/presets/cloudflare/runtime/cloudflare-module';
 export { RateLimitCounter } from './durable/RateLimitCounter';
+export { SaleCounter } from './durable/SaleCounter';

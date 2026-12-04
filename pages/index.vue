@@ -34,6 +34,7 @@ const {
   paymentsUnavailable,
   tiersOnSale,
   refreshPaymentsStatus,
+  salesLeft,
   tier: ownedTier,
   expiresAt: accessExpiresAt,
   poemsLeft,
@@ -481,11 +482,16 @@ function surveyState(): string | null {
 // wait for a copy. The survey offer never shows next to it.
 const SALE_OFFER_KEY = 'sintgpt-sale-offer';
 const saleOffer = ref(false);
-const gezinSale = computed(() => (mounted.value && !isPaid.value && !paymentsUnavailable.value && tiersOnSale.value.includes('gezin') ? activeSale('gezin') : null));
+const gezinSale = computed(() => (mounted.value && !isPaid.value && !paymentsUnavailable.value && tiersOnSale.value.includes('gezin') ? activeSale('gezin', salesLeft.value) : null));
 const salePrices = computed(() => ({
-  price: formatPrice(currentPriceCents('gezin'), locale.value),
+  price: formatPrice(currentPriceCents('gezin', salesLeft.value), locale.value),
   regular: formatPrice(TIERS.gezin.priceCents, locale.value),
 }));
+// The places left at the Sinterklaasprijs: a real count, shown only when the server knows it.
+const gezinSaleLeft = computed(() => {
+  const left = salesLeft.value.gezin;
+  return gezinSale.value && left !== undefined ? { left, limit: gezinSale.value.limit, sold: gezinSale.value.limit - left } : null;
+});
 
 function offerSale(): boolean {
   if (saleOffer.value) return true;
@@ -1101,7 +1107,7 @@ const shownTeaser = computed(() => {
     ? teaser
     : null;
 });
-const gezinPrice = computed(() => formatPrice(currentPriceCents('gezin'), locale.value));
+const gezinPrice = computed(() => formatPrice(currentPriceCents('gezin', salesLeft.value), locale.value));
 
 // After a finished poem. The server refuses when it has no ideas to give (the
 // limit of 3 a day, payments that do not work, the kill switch).
@@ -1516,7 +1522,7 @@ const structuredData = computed(() => ({
         ...(['een', 'drie', 'gezin', 'familie'] as const).map(id => ({
         '@type': 'Offer',
         name: t(`payment.tiers.${id}.name`),
-        price: (currentPriceCents(id) / 100).toFixed(2),
+        price: (currentPriceCents(id, salesLeft.value) / 100).toFixed(2),
         priceCurrency: 'EUR',
         description:
           locale.value === 'nl'
@@ -2208,7 +2214,7 @@ useHead({
                     {{ rateLimitReason === 'credits' ? t('payment.creditsUsedTitle', { count: boughtPoems }) : rateLimitReason === 'rewrite' ? t('payment.rewriteUsedTitle') : t('payment.limitReached') }}
                   </h3>
                   <p class="text-[#5c0f26] mb-8 max-w-md font-medium">
-                    {{ rateLimitReason === 'credits' ? t('payment.creditsUsedMessage') : rateLimitReason === 'rewrite' ? t('payment.rewriteUsedMessage') : `${t('payment.limitReason')} ${t('payment.description', { gezinPrice: gezinPriceText(locale), fromPrice })}` }}
+                    {{ rateLimitReason === 'credits' ? t('payment.creditsUsedMessage') : rateLimitReason === 'rewrite' ? t('payment.rewriteUsedMessage') : `${t('payment.limitReason')} ${t('payment.description', { gezinPrice: gezinPriceText(locale, salesLeft), fromPrice })}` }}
                   </p>
                   <button
                     type="button"
@@ -2278,7 +2284,7 @@ useHead({
                     <button type="button" class="btn-festive px-6 min-h-12 text-lg" @click="openPaymentModal('preview')">
                       {{ t('poem.preview.button', { fromPrice }) }}
                     </button>
-                    <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}</p>
+                    <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
                     <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.keep') }}</p>
                   </div>
                 </div>
@@ -2425,6 +2431,10 @@ useHead({
                 <div v-if="saleOffer && gezinSale" class="sale-offer">
                   <p class="sale-offer-title">{{ t('payment.sale.offerTitle') }}</p>
                   <p class="m-0">{{ t('payment.sale.offerText', salePrices) }}</p>
+                  <template v-if="gezinSaleLeft">
+                    <p class="sale-offer-left">{{ t('payment.sale.leftLine', gezinSaleLeft) }}</p>
+                    <SaleMeter v-bind="gezinSaleLeft" />
+                  </template>
                   <p class="sale-offer-actions">
                     <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('opened')">
                       {{ t('payment.sale.offerButton') }}
@@ -2612,7 +2622,7 @@ useHead({
                     {{ t('poem.surprise.unlock') }}
                   </button>
                   <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.surprise.unlockNote', { price: gezinPrice }) }}</p>
-                  <p v-if="gezinSale" class="m-0 text-sm font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}</p>
+                  <p v-if="gezinSale" class="m-0 text-sm font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
                 </div>
               </section>
 
@@ -3319,6 +3329,12 @@ useHead({
   text-align: center;
   text-wrap: pretty;
 }
+.sale-offer-left {
+  margin: 0;
+  font-weight: 700;
+  color: #8b1538;
+}
+
 .sale-offer-title {
   margin: 0;
   font-family: var(--font-display);

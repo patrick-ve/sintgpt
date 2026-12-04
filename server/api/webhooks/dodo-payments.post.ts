@@ -3,9 +3,11 @@ import { Webhook } from 'standardwebhooks';
 import { trackServerEvent } from '../../utils/analytics';
 import { tierForPayment } from '../../utils/paymentAccess';
 import { tierProducts } from '../../utils/paymentsStatus';
+import { recordSale } from '../../utils/saleCounter';
 
 // Access is granted by /api/payment/claim-access, which asks the Dodo API
-// directly. This webhook only records payment events in the logs.
+// directly. This webhook records payment events in the logs and counts the
+// purchases at a sale price (server/utils/saleCounter.ts).
 export default defineEventHandler(async (event) => {
   const webhookSecret = useRuntimeConfig(event).dodoPaymentsWebhookSecret;
 
@@ -54,11 +56,25 @@ export default defineEventHandler(async (event) => {
 
   // The amount in major units (6.99), for revenue and refunds per day.
   const amount = typeof details.amount === 'number' ? details.amount / 100 : 0;
+  const tier = tierForPayment(payload.data ?? {}, tierProducts(event));
+
+  // A purchase at the sale price takes one of its places. Before the event:
+  // when the counter fails, the webhook fails and Dodo sends it again, and
+  // the event is not written twice.
+  if (payload.type === 'payment.succeeded') {
+    try {
+      const sale = await recordSale(event, payload.data ?? {}, tier);
+      if (sale !== 'skipped') consola.info(`Sale counter: ${sale}`);
+    } catch (error: any) {
+      consola.error('Sale counter failed:', error?.message);
+      throw createError({ statusCode: 503, statusMessage: 'Sale counter failed' });
+    }
+  }
+
   if (typeof payload.type === 'string' && /^(payment|refund|dispute)\./.test(payload.type)) {
     // The request comes from Dodo, so its country says nothing about the buyer.
     // The tier comes from the product, for the sale line in Telegram.
-    const tier = tierForPayment(payload.data ?? {}, tierProducts(event)) ?? undefined;
-    trackServerEvent(event, 'Payment webhook', { detail: payload.type, value: amount, country: '', tier });
+    trackServerEvent(event, 'Payment webhook', { detail: payload.type, value: amount, country: '', tier: tier ?? undefined });
   }
 
   switch (payload.type) {

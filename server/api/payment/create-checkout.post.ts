@@ -8,6 +8,7 @@ import {
   paymentsConfigured,
   tierProducts,
 } from '../../utils/paymentsStatus';
+import { salesLeft } from '../../utils/saleCounter';
 import { activeSale, isTierId, RECOMMENDED_TIER } from '../../../utils/pricingTiers';
 
 interface CheckoutResponse {
@@ -47,8 +48,9 @@ export default defineEventHandler(async (event): Promise<CheckoutResponse> => {
   }
 
   // A sale is a Dodo discount on the product: the server adds it, so the
-  // buyer pays the price the page shows without typing a code.
-  const sale = activeSale(tier);
+  // buyer pays the price the page shows without typing a code. When all its
+  // places are sold, the checkout has the usual price.
+  const sale = activeSale(tier, await salesLeft(event));
 
   const client = createDodoClient(runtimeConfig.dodoPaymentsApiKey);
 

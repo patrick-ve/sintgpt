@@ -62,7 +62,7 @@ export const TIERS: Record<TierId, Tier> = {
   gezin: {
     id: 'gezin',
     // The usual price. €6,99 until 23 Nov 2026, then €4,99; from 29 Nov 2026
-    // the Sinterklaasprijs of TIER_SALES applies until the end of pakjesavond.
+    // the Sinterklaasprijs of TIER_SALES applies until 100 are sold.
     priceCents: 699,
     poems: null,
     rewrites: true,
@@ -85,37 +85,65 @@ export const TIERS: Record<TierId, Tier> = {
 export interface TierSale {
   /** Including VAT, while the sale runs. */
   priceCents: number;
-  /** The sale ends here; from then on the tier costs `Tier.priceCents` again. */
-  endsAt: Date;
+  /** Purchases at the sale price. When they are sold, the tier costs `Tier.priceCents` again. */
+  limit: number;
+  /** Purchases at the sale price that count but came before the counter (`countedFrom`), from Dodo. */
+  soldBefore: number;
+  /** The counter (SALE_COUNTER, server/utils/saleCounter.ts) counts payments from this moment. */
+  countedFrom: Date;
   /** The Dodo discount that the server adds to the checkout. Not a secret: every buyer of the tier gets it. */
   discountCode: string;
+  /** The same discount as Dodo puts it on a payment (`discount_id`): the webhook counts these. */
+  discountId: string;
 }
 
 /**
  * The Sinterklaasprijs (29 Nov 2026, the owner's decision): Gezin for €3,99
- * until the end of pakjesavond, then €6,99 again. The page shows the usual
- * price struck through, so it must be the price that really comes back. The
- * Dodo discount `SINT2026` (flat, only for the Gezin product) ends at the same
- * moment; keep it and the Dodo product price in line with these numbers.
+ * instead of €6,99. Until 4 Dec 2026 it ended with pakjesavond; since then it
+ * ends when 100 are sold (the owner's decision). The count started with the
+ * Gezin sales at this price in the 24 hours before (3 sales, 3 Dec 2026 10:50
+ * UTC to 4 Dec 10:50 UTC); later ones count from the webhook. The page shows
+ * the usual price struck through, so it must be the price that really comes
+ * back, and the places left are a real count: never show a made-up number.
+ * The Dodo discount `SINT2026` (flat, only for the Gezin product) must not
+ * expire while places are left.
  */
 export const TIER_SALES: Partial<Record<TierId, TierSale>> = {
-  gezin: { priceCents: 399, endsAt: new Date(Date.UTC(2026, 11, 5, 23)), discountCode: 'SINT2026' },
+  gezin: {
+    priceCents: 399,
+    limit: 100,
+    soldBefore: 3,
+    countedFrom: new Date('2026-12-04T10:50:00Z'),
+    discountCode: 'SINT2026',
+    discountId: 'dsc_0Nt14dXnoMGPrIHkjOF6B',
+  },
 };
 
-/** The sale of a tier, while it runs. */
-export function activeSale(id: TierId, now = new Date()): TierSale | null {
+/**
+ * Sale places left per tier, from the server's counter. A tier that is not in
+ * it is unknown: then the sale runs, and the page shows no number.
+ */
+export type SalesLeft = Partial<Record<TierId, number>>;
+
+/** Places left of a sale after `sold` purchases that the counter saw. */
+export function saleLeft(sale: TierSale, sold: number): number {
+  return Math.max(0, sale.limit - sale.soldBefore - sold);
+}
+
+/** The sale of a tier, while places are left (or while the count is unknown). */
+export function activeSale(id: TierId, left: SalesLeft = {}): TierSale | null {
   const sale = TIER_SALES[id];
-  return sale && now.getTime() < sale.endsAt.getTime() ? sale : null;
+  return sale && left[id] !== 0 ? sale : null;
 }
 
 /** What a tier costs now: the sale price while a sale runs, the usual price otherwise. */
-export function currentPriceCents(id: TierId, now = new Date()): number {
-  return activeSale(id, now)?.priceCents ?? TIERS[id].priceCents;
+export function currentPriceCents(id: TierId, left: SalesLeft = {}): number {
+  return activeSale(id, left)?.priceCents ?? TIERS[id].priceCents;
 }
 
 /** `{gezinPrice}` in texts outside the payment window (hero, FAQ, examples): "€3,99". */
-export function gezinPriceText(locale: 'nl' | 'en', now = new Date()): string {
-  return formatPrice(currentPriceCents('gezin', now), locale);
+export function gezinPriceText(locale: 'nl' | 'en', left: SalesLeft = {}): string {
+  return formatPrice(currentPriceCents('gezin', left), locale);
 }
 
 /** From this many poems a tier without a poem limit costs less than €1 per poem. */
@@ -140,8 +168,8 @@ export function formatPrice(cents: number, locale: 'nl' | 'en' = 'nl'): string {
 }
 
 /** The price per poem of a tier with a poem limit, rounded up to whole cents, so the page never claims too little. */
-export function pricePerPoemCents(tier: Tier, now = new Date()): number | null {
-  return tier.poems ? Math.ceil(currentPriceCents(tier.id, now) / tier.poems) : null;
+export function pricePerPoemCents(tier: Tier, left: SalesLeft = {}): number | null {
+  return tier.poems ? Math.ceil(currentPriceCents(tier.id, left) / tier.poems) : null;
 }
 
 /**

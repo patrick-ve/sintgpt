@@ -335,7 +335,7 @@ export default {
       {
         question: 'Is SintGPT gratis?',
         answer:
-          'Je eerste gedicht is gratis om te lezen en te delen. Kopiëren en opslaan als PDF zijn bij de meeste bezoekers ook gratis; bij een deel horen ze sinds 4 december 2026 bij een aankoop, omdat we testen wat het beste werkt. Wat bij jou geldt, zie je bij de knoppen onder je gedicht. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en tot en met 5 december 2026 voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven, met surprise-ideeën bij elk gedicht) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen).',
+          'Je eerste gedicht is gratis om te lezen en te delen. Kopiëren en opslaan als PDF zijn bij de meeste bezoekers ook gratis; bij een deel horen ze sinds 4 december 2026 bij een aankoop, omdat we testen wat het beste werkt. Wat bij jou geldt, zie je bij de knoppen onder je gedicht. Daarna kies je wat bij je past, met één betaling inclusief btw: 1 gedicht voor €1,99, 3 gedichten voor €3,99, Gezin voor €6,99, en zolang de 100 plaatsen van de Sinterklaasprijs niet op zijn voor €3,99 (een jaar lang zoveel gedichten als je wilt, ook herschrijven, met surprise-ideeën bij elk gedicht) of Hele familie voor €12,99 (alles van Gezin tot en met pakjesavond volgend jaar, met 2 extra PDF-ontwerpen).',
       },
       {
         question:
@@ -457,12 +457,13 @@ export default {
     },
     sale: {
       label: 'Sinterklaasprijs',
-      until: 't/m 5 december',
+      left: 'nog {left} van {limit}',
       regular: 'Normaal',
       now: 'Nu',
-      previewLine: 'Sinterklaasprijs t/m 5 december: Gezin voor {price} in plaats van {regular}.',
+      previewLine: 'Sinterklaasprijs: Gezin voor {price} in plaats van {regular}.',
+      leftLine: 'Nog {left} van de {limit} voor deze prijs.',
       offerTitle: 'Nog iemand op je lijstje?',
-      offerText: 'Sinterklaasprijs t/m 5 december: met Gezin schrijf je zoveel gedichten als je wilt voor {price} in plaats van {regular}.',
+      offerText: 'Sinterklaasprijs: met Gezin schrijf je zoveel gedichten als je wilt voor {price} in plaats van {regular}.',
       offerButton: 'Bekijk Gezin',
       offerDismiss: 'Nee, dank je',
     },
@@ -908,7 +909,7 @@ export default {
             'Na je gratis gedicht kies je uit de mogelijkheden hieronder. Het betaalvenster toont welke er nu te koop zijn. Je betaalt één keer; de prijzen zijn inclusief btw. Er is geen abonnement.',
             '1 gedicht kost €1,99. Je schrijft 1 gedicht, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
             '3 gedichten kost €3,99. Je schrijft 3 gedichten, tot en met de eerstvolgende pakjesavond (5 december). Gedichten herschrijven met AI hoort er niet bij.',
-            'Gezin kost €6,99. Tot en met 5 december 2026 geldt de Sinterklaasprijs van €3,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt. Je kunt gedichten herschrijven en bij elk gedicht surprise-ideeën vragen.',
+            'Gezin kost €6,99. De Sinterklaasprijs van €3,99 geldt voor 100 aankopen van Gezin, geteld vanaf 3 december 2026; het betaalvenster toont hoeveel er nog over zijn. Daarna kost Gezin weer €6,99. Je schrijft een jaar lang, gerekend vanaf je betaling, zoveel gedichten als je wilt. Je kunt gedichten herschrijven en bij elk gedicht surprise-ideeën vragen.',
             'Hele familie kost €12,99. Je krijgt alles van Gezin, tot en met de tweede pakjesavond na je betaling: betaal je vóór 6 december 2026, dan tot en met 5 december 2027. Je krijgt ook 2 extra PDF-ontwerpen.',
             'Bij Gezin en Hele familie schrijf je zoveel gedichten als je redelijkerwijs nodig hebt, met een maximum van 100 gedichten per 24 uur; surprise-ideeën tellen mee. Zo houden we de dienst betaalbaar.',
             'Je schrijft in de browser waarmee je betaalde. In een andere browser ga je verder met je betalings-ID. Wil je later meer, dan koop je een andere mogelijkheid los; wat je al betaalde, verrekenen we niet.',

@@ -182,10 +182,18 @@ export default defineNuxtConfig({
         // The global poem limits: one counter per IP or buyer
         // (server/durable/RateLimitCounter.ts). The Free plan supports only
         // SQLite-backed Durable Objects.
+        // SALE_COUNTER: the purchases at the sale price, one counter per sale
+        // (server/durable/SaleCounter.ts, server/utils/saleCounter.ts).
         durable_objects: {
-          bindings: [{ name: 'RATE_LIMITER', class_name: 'RateLimitCounter' }],
+          bindings: [
+            { name: 'RATE_LIMITER', class_name: 'RateLimitCounter' },
+            { name: 'SALE_COUNTER', class_name: 'SaleCounter' },
+          ],
         },
-        migrations: [{ tag: 'v1', new_sqlite_classes: ['RateLimitCounter'] }],
+        migrations: [
+          { tag: 'v1', new_sqlite_classes: ['RateLimitCounter'] },
+          { tag: 'v2', new_sqlite_classes: ['SaleCounter'] },
+        ],
         // Analytics events (server/utils/analytics.ts). Cloudflare creates the
         // dataset on the first write.
         analytics_engine_datasets: [{ binding: 'ANALYTICS', dataset: 'sintgpt_events' }],
