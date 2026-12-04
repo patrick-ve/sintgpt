@@ -9,8 +9,9 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 4 December 2026. Live version: `924e3545-a25e-4776-beec-9a7b9b4e1cff` (commit `78d6ebb`: Telegram
-3-hourly update, silent outage alert, short sale lines, quiet night, credit alert below $7.50; #46). Before it,
+Last updated: 4 December 2026. Live version: `8afb51e1-bbea-4cde-910d-98a82cd4c496` (commit `d1b8ec6`: A/B test
+copy gate, #48). Before it, `924e3545` (commit `78d6ebb`: Telegram 3-hourly update, silent outage alert, short
+sale lines, quiet night, credit alert below $7.50; #46). Before that,
 `affd068d` (commit `2f1b1cf`: surprise ideas, one free after a poem and the other two with Gezin; #47). Before that, `65047ad0` (commit `873d4c4`): a failed
 preview gives its count back. Before that, `ec469d8f` (commit `f656a0d`): no import map for the entry chunk, so Safari
 before 16.4 runs the page; 30 `Client error` "Module specifier does not start with …" from 29 Nov to 3 Dec, Safari
@@ -64,7 +65,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#44](#44-one-free-poem-per-7-days) | High | One free poem per 7 days | Live 1 Dec (d48aab22); measure `free:server` and previews |
 | [#45](#45-public-mcp-server) | Medium | Public MCP server | Live 1 Dec (18b84898); registry and directories (owner) |
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
-| [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate built 4 Dec, not deployed; preview test is a plan for Nov 2027 |
+| [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate live 4 Dec (8afb51e1); preview test is a plan for Nov 2027 |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -845,8 +846,9 @@ Owner steps:
 
 ### #48 A/B test copy gate; next season: the first poem as a preview
 
-- **Copy gate, status:** built and tested 4 Dec 2026, **not deployed** (the owner decided to
-  run it, against the advice below, on 4 Dec). See "Copy gate, A/B test" in `CLAUDE.md`.
+- **Copy gate, status:** live since 4 Dec 2026 about 11:10, version `8afb51e1` (commit `d1b8ec6`; the
+  owner decided to run it, against the advice below, on 4 Dec). Checked live in a fresh browser
+  with every poem route mocked: lock, window, return, buyer, new group. See "Copy gate, A/B test" in `CLAUDE.md`.
   - Group A as before. Group B (50% of the browsers, picked once at random): reading and
     sharing free; "Kopieer gedicht" and "Opslaan als PDF" open the payment window
     (trigger `copy`) with the usual tiers and prices. Any purchase opens them.
