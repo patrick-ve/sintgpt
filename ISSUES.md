@@ -70,6 +70,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
 | [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate live 4 Dec (8afb51e1); preview test is a plan for Nov 2027 |
 | [#49](#49-conversion-review-4-december-and-tests-for-november-2027) | High | Conversion review 4 Dec; tests for Nov 2027 | Live 4 Dec (d383df96); measure "Saw the preview" and `Sale offer` `write`; tests for 2027 are a plan |
+| [#50](#50-access-restore-for-buyers-al-betaald) | High | Access restore for buyers ("Al betaald?") | Built 4 Dec: restore by e-mail address (owner accepted the risk); test once live with the owner's own address |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -1013,7 +1014,46 @@ browser as the main number. The rough traffic sum in #48 applies.
 Not proposed: lower prices (AI cost already equals revenue), a ticking timer, "meest
 gekozen", reviews or counts without real data.
 
+### #50 Access restore for buyers ("Al betaald?")
+
+- **Why:** access lives in a cookie in one browser. A buyer on a second device, in a private
+  window or after clearing cookies sees the payment offer again, and the only way back was
+  the payment ID field hidden in the payment window. Season so far: 5 `Payment verified`
+  `restore`, 2 `Restore failed` `invalid`.
+- **Decision (owner, 4 Dec 2026):** restore by the e-mail address of the purchase, looked up
+  on the server in Dodo, without an e-mail check and without sending the buyer to Dodo's
+  site. **Risk accepted by the owner:** anyone who knows a buyer's address can use the
+  purchase, and the answer tells whether an address bought. Advised before: a proof of the
+  address (Dodo's portal login, or a sign-in e-mail); the owner chose the direct lookup.
+- **Built 4 Dec 2026:** "Al betaald?" button in the home header, under the preview and in the
+  limit message, which opens a restore window with one field (e-mail address or payment ID);
+  the same field in the payment window and on `/herstel` (footers, contact page). Server:
+  `POST /api/payment/restore-email`, 10 lookups a day per IP plus `PAYMENT_BURST`; the
+  address is not stored, logged or tracked. A buyer with access gets a link for another
+  device. Details: "Access restore" in `CLAUDE.md`. Terms and privacy text updated.
+- **Checked in Dodo (read-only, 4 Dec):** the email filter is exact and case-sensitive; all 18
+  customers had a lowercase address; the payment list has no product list, so each payment
+  is fetched in full. The receipt e-mail holds the payment ID.
+- **Not tested against live Dodo:** the e2e tests mock the route; the lookup logic has unit
+  tests with a fake Dodo client. First live check: the owner restores with their own address
+  in a private window after the deploy.
+- **Measure:** `Access restored` per detail, `Restore failed`, `Rate limited` `restore limit`,
+  and contact messages about access.
+
 ## Findings
+
+### Webhook revenue in the buyer's currency (5 December 2026)
+
+- **Found:** the 07:00 update and the analytics report showed a Gezin purchase
+  from Sweden as 46.58 euros. Dodo's adaptive pricing charged 4658 SEK cents
+  (tax 896) and settled 4.32 USD. The webhook wrote `total_amount / 100`
+  without its currency. All 23 earlier succeeded payments were in euros
+  (checked read-only in Dodo, 5 Dec 2026).
+- **Fix:** `server/utils/webhookAmount.ts` writes euros (see the Analytics
+  section in `CLAUDE.md`), with unit tests in `tests/unit/webhookAmount.test.ts`.
+- **Left as it is:** the old event stays 46.58 in Analytics Engine (it keeps
+  rows 3 months and the dataset is never changed by hand), so revenue for
+  5 Dec 2026 and the season total in the hourly update are €42,59 too high.
 
 ### Rewrite model and thinking level (15 November 2026)
 
