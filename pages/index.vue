@@ -373,11 +373,10 @@ const uiLanguageItems = [
   { value: 'en', label: '🇬🇧 English' },
 ];
 
-// Compact labels for the narrow mobile header
-const uiLanguageItemsShort = [
-  { value: 'nl', label: '🇳🇱 NL' },
-  { value: 'en', label: '🇬🇧 EN' },
-];
+// The phone header has one button that switches to the other language.
+const otherLocale = computed(() => (locale.value === 'nl'
+  ? { value: 'en' as const, short: 'EN', name: 'EN: English' }
+  : { value: 'nl' as const, short: 'NL', name: 'NL: Nederlands' }));
 
 // Shared looks for Nuxt UI controls on this page.
 const languageSelectUi = {
@@ -1614,11 +1613,12 @@ useHead({
           <button
             v-if="mounted && !isPaid"
             type="button"
-            class="history-trigger size-11 justify-center"
+            class="history-trigger h-11 min-w-11 justify-center px-3 max-[359px]:px-0"
             :aria-label="t('restore.headerButton')"
             @click="openRestore('header')"
           >
-            <UIcon name="i-heroicons-key" class="size-5" />
+            <UIcon name="i-heroicons-key" class="size-5 min-[360px]:hidden" />
+            <span class="max-[359px]:hidden whitespace-nowrap">{{ t('restore.headerButton') }}</span>
           </button>
           <button
             type="button"
@@ -1632,14 +1632,16 @@ useHead({
               class="history-badge"
             >{{ historyEntries.length }}</span>
           </button>
-          <USelect
-            v-model="selectedLocale"
-            :items="uiLanguageItemsShort"
-            class="w-[6.5rem]"
-            size="lg"
-            :aria-label="'Taal / Language'"
-            :ui="languageSelectUi"
-          />
+          <!-- Two languages: one button that switches, not a select. It names the language it switches to. -->
+          <button
+            type="button"
+            class="history-trigger size-11 justify-center language-toggle"
+            :lang="otherLocale.value"
+            :aria-label="otherLocale.name"
+            @click="selectedLocale = otherLocale.value"
+          >
+            {{ otherLocale.short }}
+          </button>
         </div>
 
         <!-- Desktop -->
@@ -1812,7 +1814,7 @@ useHead({
           </p>
           <h1
             id="hero-title"
-            class="font-display font-bold text-[2.25rem] sm:text-5xl lg:text-[clamp(2.5rem,3.6vw,3.25rem)] leading-[1.08] tracking-[-0.01em] text-balance"
+            class="font-display font-bold text-[clamp(1.75rem,9.5vw,2.25rem)] sm:text-5xl lg:text-[clamp(2.5rem,3.6vw,3.25rem)] leading-[1.08] tracking-[-0.01em] text-balance"
           >
             <span class="block">{{ t('hero.question') }}</span>{{ ' ' }}<span class="block mt-3 lg:mt-2 text-[#f4cd60]">{{ t('hero.answer') }}</span>
           </h1>
@@ -2332,10 +2334,8 @@ useHead({
                     <button type="button" class="btn-festive px-6 min-h-12 text-lg" @click="openPaymentModal('preview')">
                       {{ t('poem.preview.button') }}
                     </button>
-                    <p class="preview-price m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.price', { fromPrice }) }}</p>
-                    <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
-                    <p v-if="tiersOnSale.includes('gezin')" class="preview-rewrite m-0 text-[#5c0f26]">{{ t('poem.preview.rewrite') }}</p>
-                    <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.keep') }}</p>
+                    <p class="preview-price m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.price', { fromPrice }) }} {{ t('poem.preview.keep') }}</p>
+                    <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft">{{ ' ' }}{{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
                     <button type="button" class="restore-offer" @click="openRestore('preview')">
                       {{ t('restore.offer') }}
                     </button>
@@ -2481,25 +2481,6 @@ useHead({
                     </template>
                   </p>
                 </div>
-                <div v-if="saleOffer && gezinSale" class="sale-offer">
-                  <p class="sale-offer-title">{{ t('payment.sale.offerTitle') }}</p>
-                  <p class="m-0">{{ t('payment.sale.offerText', salePrices) }}</p>
-                  <template v-if="gezinSaleLeft">
-                    <p class="sale-offer-left">{{ t('payment.sale.leftLine', gezinSaleLeft) }}</p>
-                    <SaleMeter v-bind="gezinSaleLeft" />
-                  </template>
-                  <p class="sale-offer-actions">
-                    <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('write')">
-                      {{ t('payment.sale.offerWrite') }}
-                    </button>
-                    <button type="button" class="survey-offer-dismiss sale-offer-open" @click="closeSaleOffer('opened')">
-                      {{ t('payment.sale.offerButton') }}
-                    </button>
-                    <button type="button" class="survey-offer-dismiss" @click="closeSaleOffer('dismissed')">
-                      {{ t('payment.sale.offerDismiss') }}
-                    </button>
-                  </p>
-                </div>
                 <p v-if="surveyOffer" class="survey-offer">
                   <a href="/vragen" target="_blank" rel="noopener" class="survey-offer-link" @click="closeSurveyOffer('opened')">
                     {{ t('poem.survey.offer') }} →
@@ -2509,60 +2490,8 @@ useHead({
                   </button>
                 </p>
               </div>
-              <div v-if="lastRequest" class="col-span-full grid gap-2">
-                <!-- The wish for the rewrite: above the button that sends it. -->
-                <div v-if="hintOpen" class="rewrite-hint">
-                  <div class="flex items-center justify-between gap-2">
-                    <label for="rewrite-hint-input" class="font-bold text-[#5c0f26]">{{ t('poem.hint.label') }}</label>
-                    <button type="button" class="hint-close" :aria-label="t('poem.hint.close')" @click="closeHint">
-                      <UIcon name="i-heroicons-x-mark" class="size-5" aria-hidden="true" />
-                    </button>
-                  </div>
-                  <input
-                    id="rewrite-hint-input"
-                    ref="hintInputRef"
-                    v-model="rewriteHint"
-                    type="text"
-                    class="hint-input"
-                    autocomplete="off"
-                    enterkeyhint="send"
-                    :maxlength="POEM_INPUT_LIMITS.rewriteHint"
-                    :placeholder="t('poem.hint.placeholder')"
-                    @keydown.enter.prevent="regeneratePoem"
-                  >
-                  <p v-if="freeRewriteOffered" class="m-0 text-sm text-[#5c0f26]">{{ t('poem.hint.free') }}</p>
-                  <div role="group" :aria-label="t('poem.hint.suggestions')" class="flex flex-wrap gap-2">
-                    <button
-                      v-for="chip in (t('poem.hint.chips') as string[])"
-                      :key="chip"
-                      type="button"
-                      class="hint-chip"
-                      :aria-pressed="hasChip(chip)"
-                      @click="toggleChip(chip)"
-                    >
-                      {{ chip }}
-                    </button>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  class="poem-action poem-action-main"
-                  @click="regeneratePoem"
-                >
-                  <UIcon name="i-heroicons-arrow-path" class="size-5" aria-hidden="true" />
-                  {{ rewriteHint.trim() ? t('poem.regenerateWithHint') : freeRewriteOffered ? t('poem.regenerateFree') : t('poem.regenerate') }}
-                </button>
-                <button
-                  v-if="!hintOpen"
-                  type="button"
-                  class="hint-toggle"
-                  aria-expanded="false"
-                  @click="openHint"
-                >
-                  <UIcon name="i-heroicons-pencil-square" class="size-[1.125rem]" aria-hidden="true" />
-                  {{ t('poem.hint.open') }}
-                </button>
-              </div>
+              <!-- Order: copy, share, rewrite, then the offer. The Sinterklaasprijs card sat between copy and share
+                   and got 4 clicks in 478 shows (5 Dec 2026); sharing is what brings new readers. -->
               <button
                 v-if="shareUrl"
                 type="button"
@@ -2620,9 +2549,83 @@ useHead({
                 {{ t('poem.shareFacebook') }}
               </button>
               </template>
+              <div v-if="lastRequest" class="col-span-full grid gap-2">
+                <!-- The wish for the rewrite: above the button that sends it. -->
+                <div v-if="hintOpen" class="rewrite-hint">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="rewrite-hint-input" class="font-bold text-[#5c0f26]">{{ t('poem.hint.label') }}</label>
+                    <button type="button" class="hint-close" :aria-label="t('poem.hint.close')" @click="closeHint">
+                      <UIcon name="i-heroicons-x-mark" class="size-5" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <input
+                    id="rewrite-hint-input"
+                    ref="hintInputRef"
+                    v-model="rewriteHint"
+                    type="text"
+                    class="hint-input"
+                    autocomplete="off"
+                    enterkeyhint="send"
+                    :maxlength="POEM_INPUT_LIMITS.rewriteHint"
+                    :placeholder="t('poem.hint.placeholder')"
+                    @keydown.enter.prevent="regeneratePoem"
+                  >
+                  <p v-if="freeRewriteOffered" class="m-0 text-sm text-[#5c0f26]">{{ t('poem.hint.free') }}</p>
+                  <div role="group" :aria-label="t('poem.hint.suggestions')" class="flex flex-wrap gap-2">
+                    <button
+                      v-for="chip in (t('poem.hint.chips') as string[])"
+                      :key="chip"
+                      type="button"
+                      class="hint-chip"
+                      :aria-pressed="hasChip(chip)"
+                      @click="toggleChip(chip)"
+                    >
+                      {{ chip }}
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="poem-action poem-action-main"
+                  @click="regeneratePoem"
+                >
+                  <UIcon name="i-heroicons-arrow-path" class="size-5" aria-hidden="true" />
+                  {{ rewriteHint.trim() ? t('poem.regenerateWithHint') : freeRewriteOffered ? t('poem.regenerateFree') : t('poem.regenerate') }}
+                </button>
+                <button
+                  v-if="!hintOpen"
+                  type="button"
+                  class="hint-toggle"
+                  aria-expanded="false"
+                  @click="openHint"
+                >
+                  <UIcon name="i-heroicons-pencil-square" class="size-[1.125rem]" aria-hidden="true" />
+                  {{ t('poem.hint.open') }}
+                </button>
+              </div>
+              <div v-if="saleOffer && gezinSale" class="sale-offer col-span-full">
+                <p class="sale-offer-title">{{ t('payment.sale.offerTitle') }}</p>
+                <p class="m-0">{{ t('payment.sale.offerText', salePrices) }}</p>
+                <template v-if="gezinSaleLeft">
+                  <p class="sale-offer-left">{{ t('payment.sale.leftLine', gezinSaleLeft) }}</p>
+                  <SaleMeter v-bind="gezinSaleLeft" />
+                </template>
+                <p class="sale-offer-actions">
+                  <button type="button" class="btn-festive px-5 min-h-11" @click="closeSaleOffer('write')">
+                    {{ t('payment.sale.offerWrite') }}
+                  </button>
+                  <button type="button" class="survey-offer-dismiss sale-offer-open" @click="closeSaleOffer('opened')">
+                    {{ t('payment.sale.offerButton') }}
+                  </button>
+                  <button type="button" class="survey-offer-dismiss" @click="closeSaleOffer('dismissed')">
+                    {{ t('payment.sale.offerDismiss') }}
+                  </button>
+                </p>
+              </div>
               <button
                 type="button"
-                class="poem-action"
+                v-if="!(saleOffer && gezinSale)"
+                class="poem-action col-span-full"
                 @click="startNewPoem"
               >
                 <UIcon name="i-heroicons-plus" class="size-[1.125rem]" aria-hidden="true" />
@@ -2678,7 +2681,7 @@ useHead({
                     {{ t('poem.surprise.unlock') }}
                   </button>
                   <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.surprise.unlockNote', { price: gezinPrice }) }}</p>
-                  <p v-if="gezinSale" class="m-0 text-sm font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
+                  <p v-if="gezinSale" class="m-0 text-sm font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft">{{ ' ' }}{{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
                 </div>
               </section>
 

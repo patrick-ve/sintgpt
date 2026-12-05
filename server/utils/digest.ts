@@ -11,6 +11,7 @@
 // domains, campaigns and countries.
 
 import { dutchHour, dutchTime } from '../../utils/dutchDay';
+import { WEBHOOK_VALUE_SQL } from './webhookAmount';
 import {
   ALERT_ERROR_EVENTS,
   DATASET,
@@ -62,7 +63,7 @@ const between = ({ from, to }: DigestWindow) =>
 /** Every event in the period, with its detail and tier. */
 export function digestEventsQuery(window: DigestWindow): string {
   return `SELECT blob1 AS event, blob9 AS detail, blob17 AS tier, SUM(_sample_interval) AS n,
-  SUM(_sample_interval * double5) AS value, SUM(_sample_interval * double4) AS cost,
+  SUM(_sample_interval * ${WEBHOOK_VALUE_SQL}) AS value, SUM(_sample_interval * double4) AS cost,
   SUM(_sample_interval * double7) AS seconds
 FROM ${DATASET}
 WHERE ${between(window)}
@@ -84,7 +85,7 @@ const COMPARED_EVENTS = [...FINISHED_POEM_EVENTS, 'Page view', 'Payment webhook'
 /** The same hours a week earlier: poems, page views and paid euros. */
 export function digestWeekQuery(window: DigestWindow): string {
   const week = 7 * 24 * HOUR;
-  return `SELECT blob1 AS event, SUM(_sample_interval) AS n, SUM(_sample_interval * double5) AS value
+  return `SELECT blob1 AS event, SUM(_sample_interval) AS n, SUM(_sample_interval * ${WEBHOOK_VALUE_SQL}) AS value
 FROM ${DATASET}
 WHERE ${between({ from: window.from - week, to: window.to - week })}
   AND blob1 IN (${sqlList(COMPARED_EVENTS)})
@@ -96,7 +97,7 @@ FORMAT JSON`;
 /** Payments and refunds since the start of the season. */
 export function digestSeasonQuery(window: DigestWindow): string {
   const start = Math.floor(seasonStart(new Date(window.to * 1000)).getTime() / 1000);
-  return `SELECT blob9 AS detail, SUM(_sample_interval) AS n, SUM(_sample_interval * double5) AS value
+  return `SELECT blob9 AS detail, SUM(_sample_interval) AS n, SUM(_sample_interval * ${WEBHOOK_VALUE_SQL}) AS value
 FROM ${DATASET}
 WHERE timestamp >= toDateTime(${start}) AND timestamp < toDateTime(${Math.floor(window.to)})
   AND blob1 = 'Payment webhook' AND blob9 IN ('payment.succeeded', 'refund.succeeded')

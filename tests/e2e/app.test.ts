@@ -2000,12 +2000,12 @@ describe('free rewrite and write first, then pay', () => {
     await writing.getByText('Over ongeveer een minuut lees je hier gratis het begin van je nieuwe gedicht. Daarna kies je of je het hele gedicht wilt lezen.').waitFor();
     expect(await writing.innerText()).not.toContain('€');
     await page.getByText('Regel twee rijmt erop.').waitFor({ timeout: 15_000 });
-    // The button has no price in it; the price is the line under it, then the
-    // Sinterklaasprijs and what lowers the risk: Gezin rewrites the poem.
+    // The button has no price in it. Under it: the price with the 2 hours,
+    // then the Sinterklaasprijs. No more lines: the button is the decision.
     const offer = page.locator('.preview-offer');
     expect(await offer.locator('button.btn-festive').innerText()).toBe('Lees het hele gedicht');
-    expect(await offer.locator('.preview-price').innerText()).toBe('Vanaf €3,99, eenmalig.');
-    expect(await offer.locator('.preview-rewrite').innerText()).toBe('Nog niet naar wens? Met Gezin herschrijf je het gedicht zo vaak je wilt.');
+    expect(await offer.locator('.preview-price').innerText()).toBe('Vanaf €3,99, eenmalig. We bewaren je gedicht 2 uur.');
+    expect(await offer.locator('.preview-rewrite').count()).toBe(0);
     await expect.poll(() => events).toContainEqual(expect.objectContaining({ name: 'Preview shown', detail: 'visible' }));
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({ name: 'Sanne' });
@@ -3055,7 +3055,7 @@ describe('access restore', () => {
     await page.fill('#poem-name', 'Sanne');
     await page.locator('#poem-form button[type=submit]').click();
     const dialog = page.locator('dialog[open]');
-    await dialog.getByText('Al betaald? Ga verder met je e-mailadres').click();
+    await dialog.getByText('Al betaald? Haal je aankoop terug').click();
     await dialog.locator('.restore-form-input').fill('Betalings-ID: pay_0Nt1AbCdEfGh');
     await dialog.locator('.restore-form-submit').click();
     await page.getByText('Gelukt! Je kunt verder schrijven').waitFor();
@@ -3079,7 +3079,7 @@ describe('access restore', () => {
     await page.getByText('Uw betaling aan SintGPT is geslaagd', { exact: false }).waitFor();
     await page.locator('.restore-form-input').fill('anna@voorbeeld.nl');
     await page.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
-    await page.getByText('Gelukt! Je toegang is terug').waitFor();
+    await page.getByText('Gelukt! Je aankoop is terug').waitFor();
     expect(await page.getByRole('link', { name: 'Schrijf een gedicht' }).getAttribute('href')).toBe('/#poem-form');
     await page.getByText('Op een ander apparaat verder schrijven?').click();
     expect(await page.locator('.access-link-url').inputValue()).toBe(`${new URL(url('/')).origin}/herstel#pay_0Nt1AbCdEfGh`);
@@ -3090,7 +3090,7 @@ describe('access restore', () => {
       return route.fulfill({ json: { status: 'granted', tier: 'gezin' } });
     });
     await other.goto(url('/herstel#pay_0Nt1AbCdEfGh'), { waitUntil: 'networkidle' });
-    await other.getByText('Gelukt! Je toegang is terug').waitFor();
+    await other.getByText('Gelukt! Je aankoop is terug').waitFor();
     expect(byId).toEqual([{ paymentId: 'pay_0Nt1AbCdEfGh', source: 'restore' }]);
     expect(new URL(other.url()).hash).toBe('');
     await expect.poll(() => events.filter(event => event.name === 'Access restored').map(event => event.detail)).toEqual(['page:email']);
@@ -3114,7 +3114,7 @@ describe('access restore', () => {
     expect(await box.getByRole('link', { name: 'Mail de link naar jezelf' }).getAttribute('href')).toContain(encodeURIComponent(link));
 
     await page.goto(url('/herstel'), { waitUntil: 'networkidle' });
-    await page.getByText('Deze browser heeft al toegang').waitFor();
+    await page.getByText('Je aankoop staat al in deze browser').waitFor();
     expect(await page.locator('.restore-form-input').count()).toBe(0);
     await page.close();
   }, 30_000);
@@ -3139,7 +3139,7 @@ describe('access restore', () => {
   it('links to /herstel from the contact page and the footers', async () => {
     const page = await createPage('/contact');
     await page.getByText('Ik heb betaald, maar ik kan niet verder schrijven').click();
-    expect(await page.getByRole('link', { name: 'Haal je toegang terug →' }).getAttribute('href')).toBe('/herstel');
+    expect(await page.getByRole('link', { name: 'Haal je aankoop terug →' }).getAttribute('href')).toBe('/herstel');
     expect(await page.locator('footer').getByRole('link', { name: 'Al betaald?' }).getAttribute('href')).toBe('/herstel');
     await page.goto(url('/'), { waitUntil: 'networkidle' });
     expect(await page.locator('footer').getByRole('link', { name: 'Al betaald?' }).getAttribute('href')).toBe('/herstel');

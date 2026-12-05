@@ -70,7 +70,16 @@ const allCards = computed(() => TIER_IDS.filter(id => tiersOnSale.value.includes
     owned,
   };
 }));
-const tierCards = computed(() => allCards.value.filter(card => CARD_TIER_IDS.includes(card.id)));
+// On a phone the cards stack, and the window is two screens tall: the
+// recommended card comes first there, so the tier that is selected when the
+// window opens is in view with its button. Set when the window opens, in the
+// DOM order (not CSS `order`), so the arrow keys follow what the eye sees.
+const narrow = ref(false);
+const tierCards = computed(() => {
+  const cards = allCards.value.filter(card => CARD_TIER_IDS.includes(card.id));
+  if (!narrow.value) return cards;
+  return [...cards.filter(card => card.recommended && !card.owned), ...cards.filter(card => !card.recommended || card.owned)];
+});
 
 // The single poem: a small option under the cards, for a visitor without a
 // purchase who wants just one more poem. Not for a rewrite or a Hele familie
@@ -136,6 +145,7 @@ const restored = () => {
 watch(isOpen, (newValue) => {
   if (newValue) {
     selectedTier.value = suggestedTier(props.tier);
+    narrow.value = window.matchMedia('(max-width: 719px)').matches;
     dialogRef.value?.showModal();
     track('Show payment modal', { detail: props.trigger });
     // Payments may have stopped or started working since the page loaded.
@@ -150,6 +160,7 @@ watch(isOpen, (newValue) => {
 // Also handle case where isOpen is true on mount
 onMounted(() => {
   if (isOpen.value) {
+    narrow.value = window.matchMedia('(max-width: 719px)').matches;
     dialogRef.value?.showModal();
   }
 });
@@ -233,6 +244,7 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   <dialog
     ref="dialogRef"
     class="payment-dialog"
+    aria-labelledby="payment-title"
     @close="handleDialogClose"
     @cancel="handleCancel"
     @click="handleBackdropClick"
@@ -243,8 +255,8 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
       <div class="ribbon-corner ribbon-br"></div>
 
       <!-- Floating decorative elements -->
-      <div class="floating-gift">🎁</div>
-      <div class="floating-star">✨</div>
+      <div class="floating-gift" aria-hidden="true">🎁</div>
+      <div class="floating-star" aria-hidden="true">✨</div>
 
       <!-- Close button -->
       <button
@@ -263,7 +275,7 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
         <div class="sint-badge">
           <span class="sint-emoji">🎅</span>
         </div>
-        <h3 class="modal-title">{{ t('payment.title') }}</h3>
+        <h3 id="payment-title" class="modal-title">{{ t('payment.title') }}</h3>
         <div class="title-flourish">
           <span class="flourish-line"></span>
           <span class="flourish-diamond">◆</span>
@@ -906,27 +918,18 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   font-size: 1.5rem;
   pointer-events: none;
   z-index: 5;
-  animation: floatBounce 3s ease-in-out infinite;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 .floating-gift {
   top: -10px;
   right: 60px;
-  animation-delay: 0s;
 }
 
 .floating-star {
   top: 40px;
   left: -5px;
   font-size: 1.2rem;
-  animation-delay: 1s;
-}
-
-@keyframes floatBounce {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  25% { transform: translateY(-8px) rotate(5deg); }
-  75% { transform: translateY(4px) rotate(-5deg); }
 }
 
 /* Close button */
@@ -934,8 +937,8 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 36px;
-  height: 36px;
+  width: 2.75rem;
+  height: 2.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -976,12 +979,6 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   box-shadow:
     0 8px 25px rgba(139, 21, 56, 0.4),
     inset 0 2px 0 rgba(255, 255, 255, 0.1);
-  animation: badgePulse 2s ease-in-out infinite;
-}
-
-@keyframes badgePulse {
-  0%, 100% { box-shadow: 0 8px 25px rgba(139, 21, 56, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.1); }
-  50% { box-shadow: 0 8px 35px rgba(139, 21, 56, 0.5), 0 0 20px rgba(212, 168, 83, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.1); }
 }
 
 .sint-emoji {
@@ -1101,7 +1098,8 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   position: relative;
   width: 100%;
   padding: 1rem 1.5rem;
-  background: linear-gradient(135deg, #8b1538 0%, #b91c4a 50%, #8b1538 100%);
+  /* The middle stop sits under the label: #a81a43 gives the gold text 4.75:1. */
+  background: linear-gradient(135deg, #8b1538 0%, #a81a43 50%, #8b1538 100%);
   background-size: 200% auto;
   border: 3px solid #d4a853;
   border-radius: 14px;
@@ -1157,7 +1155,8 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  animation: shimmerSlide 3s ease-in-out infinite;
+  /* Once, when the window opens: motion that never stops pulls the eye from the prices. */
+  animation: shimmerSlide 3s ease-in-out 0.4s 1 both;
 }
 
 @keyframes shimmerSlide {
@@ -1272,7 +1271,28 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
 @media (max-width: 719px) {
   .pay-button {
     position: sticky;
-    bottom: 0;
+    bottom: 0.5rem;
+    /* A strip in the window's colour around the button, so the card under it does not show through beside it. */
+    box-shadow:
+      0 0 0 0.625rem #f3e6c9,
+      0 6px 20px rgba(139, 21, 56, 0.4);
+  }
+
+  .pay-button:hover:not(:disabled) {
+    transform: none;
+    box-shadow:
+      0 0 0 0.625rem #f3e6c9,
+      0 6px 20px rgba(139, 21, 56, 0.4);
+  }
+
+  /* The badge and the flourish cost a fifth of the first screen. */
+  .sint-badge,
+  .title-flourish {
+    display: none;
+  }
+
+  .modal-title {
+    padding-inline: 2.75rem;
   }
 }
 

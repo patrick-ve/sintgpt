@@ -8,7 +8,7 @@ export default {
   hero: {
     question: 'Wil het rijmen met ChatGPT maar niet lukken?',
     answer: 'SintGPT schrijft je sinterklaasgedicht in ongeveer een minuut.',
-    subtitle: 'Een persoonlijk gedicht dat echt rijmt, in ongeveer een minuut.',
+    subtitle: 'Een persoonlijk gedicht dat echt rijmt. Je eerste gedicht is gratis.',
     cta: 'Begin met rijmen',
     moreInfo: 'Hoe werkt het?',
     photoAlt: 'Sinterklaas wijst met een knipoog naar zijn slaap',
@@ -78,8 +78,8 @@ export default {
     funFacts: {
       label: 'Leuke weetjes over de ontvanger',
       placeholder:
-        "Vertel zo uitgebreid mogelijk over hobby's, werk, sport, interesses of andere anekdotes.\n\nBijvoorbeeld: Sinterklaas is een echte paardenliefhebber en brengt uren door met zijn trouwe schimmel Amerigo. Hij houdt van pepernoten en speculaas, maar heeft een hekel aan dropjes. In zijn vrije tijd leest hij graag brieven van kinderen en hij vergeet vaak waar hij zijn mijter heeft neergelegd...",
-      help: 'Hoe meer je vertelt, hoe persoonlijker het gedicht.',
+        'Bijvoorbeeld: gek op paarden, verzot op pepernoten, vergeet altijd waar zijn mijter ligt',
+      help: "Vertel over hobby's, werk, sport of een grappig voorval. Hoe meer je vertelt, hoe persoonlijker het gedicht.",
     },
     writtenBy: {
       label: 'Geschreven door',
@@ -206,7 +206,6 @@ export default {
       text: 'Hierboven zie je hoe het begint. Kies hoe je verder schrijft, dan lees je meteen het hele gedicht.',
       button: 'Lees het hele gedicht',
       price: 'Vanaf {fromPrice}, eenmalig.',
-      rewrite: 'Nog niet naar wens? Met Gezin herschrijf je het gedicht zo vaak je wilt.',
       keep: 'We bewaren je gedicht 2 uur.',
       hidden: 'De andere {count} regels zie je na het betalen.',
       opening: 'Je gedicht wordt geopend…',
@@ -481,7 +480,7 @@ export default {
     errorTitle: 'Dat ging mis',
     dismiss: 'Melding sluiten',
     restore: {
-      title: 'Al betaald? Ga verder met je e-mailadres',
+      title: 'Al betaald? Haal je aankoop terug',
     },
     successTitle: 'Gelukt! Je kunt verder schrijven',
     giftTitle: 'Je hebt Hele familie cadeau gekregen',
@@ -703,9 +702,9 @@ export default {
     title: 'Sinterklaas over sintgpt.com',
   },
   restore: {
-    seoTitle: 'Al betaald? Haal je toegang terug | SintGPT',
+    seoTitle: 'Al betaald? Haal je aankoop terug | SintGPT',
     description: 'Betaald, maar vraagt SintGPT toch om te betalen? Zo haal je je aankoop terug in een andere browser of op een ander apparaat.',
-    title: 'Al betaald? Haal je toegang terug',
+    title: 'Al betaald? Haal je aankoop terug',
     intro: 'Je aankoop is niet weg. De site onthoudt hem per browser. In een andere browser, op een ander apparaat, in een privévenster of na het wissen van cookies vraagt de site daarom opnieuw om te betalen. Met het e-mailadres waarmee je betaalde, schrijf je meteen verder.',
     headerButton: 'Al betaald?',
     dialogTitle: 'Al betaald? Haal je aankoop terug',
@@ -732,9 +731,9 @@ export default {
     stuckText: 'Stuur ons een bericht met het e-mailadres waarmee je betaalde. Dan zoeken we je betaling op.',
     stuckShort: 'Lukt het niet?',
     stuckLink: 'Stuur ons een bericht',
-    successTitle: 'Gelukt! Je toegang is terug',
+    successTitle: 'Gelukt! Je aankoop is terug',
     successText: 'In deze browser schrijf je weer verder.',
-    alreadyTitle: 'Deze browser heeft al toegang',
+    alreadyTitle: 'Je aankoop staat al in deze browser',
     alreadyText: 'Je hoeft niets te doen. Je kunt meteen verder schrijven.',
     write: 'Schrijf een gedicht',
     device: {
@@ -760,7 +759,7 @@ export default {
       {
         question: 'Ik heb betaald, maar ik kan niet verder schrijven',
         answer: 'Schrijf je in een andere browser of op een ander apparaat? Dan weet de site nog niet dat je betaald hebt. Klik bovenaan op "Al betaald?" en vul het e-mailadres in waarmee je betaalde. Je betalings-ID (pay_…, in de e-mail van Dodo Payments) werkt ook.',
-        link: { to: '/herstel', label: 'Haal je toegang terug' },
+        link: { to: '/herstel', label: 'Haal je aankoop terug' },
       },
       {
         question: 'Waar staan mijn gedichten?',

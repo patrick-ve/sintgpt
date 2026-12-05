@@ -16,6 +16,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CLIENT_EVENTS, SERVER_EVENTS } from '../utils/analyticsEvents';
+import { WEBHOOK_VALUE_SQL } from '../server/utils/webhookAmount';
 import { DATASET, analyticsCredentials, analyticsQuery, type Row } from './analyticsSql';
 import { FUNNELS } from './funnels';
 
@@ -51,7 +52,7 @@ const MEASURES = {
   n: '_sample_interval',
   lines: '_sample_interval * double1',
   cost: '_sample_interval * double4',
-  amount: '_sample_interval * double5',
+  amount: `_sample_interval * ${WEBHOOK_VALUE_SQL}`,
   first: '_sample_interval * double6',
   total: '_sample_interval * double7',
 } as const;

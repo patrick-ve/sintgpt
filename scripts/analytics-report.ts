@@ -11,6 +11,7 @@
 // _sample_interval, because Analytics Engine can sample busy datasets.
 
 import { ALERT_ERROR_EVENTS, ALERT_MONEY_EVENTS } from '../server/utils/alerts';
+import { WEBHOOK_VALUE_SQL } from '../server/utils/webhookAmount';
 import { DATASET, analyticsCredentials, analyticsQuery as query } from './analyticsSql';
 import { dutchDayStart, dutchTime, sqlTimestamp } from './dutchDay';
 import { FUNNELS, funnelLines, funnelQuery } from './funnels';
@@ -98,7 +99,7 @@ const QUERIES: Record<string, string> = {
       'Payment verified', 'Restore failed', 'Rate limited')
     GROUP BY event, detail ORDER BY event, count DESC`,
   'Revenue from webhooks': `
-    SELECT blob9 AS type, SUM(_sample_interval) AS count, round(SUM(_sample_interval * double5), 2) AS amount
+    SELECT blob9 AS type, SUM(_sample_interval) AS count, round(SUM(_sample_interval * ${WEBHOOK_VALUE_SQL}), 2) AS amount
     FROM ${DATASET} WHERE ${since} AND blob1 = 'Payment webhook'
     GROUP BY type ORDER BY count DESC`,
   // A/B test copy gate (utils/copyGate.ts, #48): browser events per group.
@@ -160,7 +161,7 @@ if (weekBefore) {
     FROM ${DATASET} WHERE ${weekBefore}
     GROUP BY event ORDER BY count DESC`;
   QUERIES['Timeline (UTC; Dutch time is +1 in winter, +2 in summer)'] = `
-    SELECT timestamp, blob1 AS event, blob9 AS detail, blob17 AS tier, double5 AS value, blob4 AS country
+    SELECT timestamp, blob1 AS event, blob9 AS detail, blob17 AS tier, ${WEBHOOK_VALUE_SQL} AS value, blob4 AS country
     FROM ${DATASET} WHERE ${since} AND blob1 IN (${sqlList(TIMELINE_EVENTS)})
     ORDER BY timestamp LIMIT 300`;
 }

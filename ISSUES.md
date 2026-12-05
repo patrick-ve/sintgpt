@@ -9,8 +9,10 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 5 December 2026. Live version: `2e601df0-c8b5-4f42-afde-f497e53e93c3` (commit `31ce944`: access restore
-by e-mail address, #50, and webhook revenue in euros). Before it, `d383df96` (commit `f8c8774`: conversion
+Last updated: 5 December 2026. Live version: `93d63293-58a4-46a9-a8e5-0ea40eb31223` (UX review fixes, 13 findings,
+and the correction of the old SEK webhook amount in the revenue queries; before it `f3ac824c` with only that
+correction). Before it, `2e601df0` (commit `31ce944`: access restore
+by e-mail address, #50, and webhook revenue in euros). Before that, `d383df96` (commit `f8c8774`: conversion
 changes, #49). Before that, `69697a64` (commit `bbc55d3`: hourly Telegram
 update, #46). Before that, `4bc102e0` (commit `ccd8244`:
 Sinterklaasprijs by count, 100 places, #43). Before that, `8afb51e1` (commit `d1b8ec6`: A/B test
@@ -1043,6 +1045,17 @@ gekozen", reviews or counts without real data.
 
 ## Findings
 
+### UX and UI review (5 December 2026)
+
+- **Review:** https://claude.ai/artifact/1gQ22iz4divNTMw1jRKiwS, 13 findings (2 high: pay button contrast 4.13:1,
+  language switch cut off at 320 px). All fixed and live as `93d63293`; the rules are in `CLAUDE.md` ("Interface rules
+  from the UX review").
+- **Owner's choice to revisit:** the preview offer lost the line "Met Gezin herschrijf je het gedicht zo vaak je wilt"
+  (added 4 Dec) to get from five lines to three under the button.
+- **Not checked live:** the phone order of the three tier cards, and the new order of the buttons under a poem.
+- **Not in the review:** blog, `/voorbeelden`, shared poem pages, history drawer, PDF window, English texts, a real
+  screen reader, Safari on iOS.
+
 - **Live 5 Dec 2026, about 09:00 Dutch time, as `2e601df0` (commit `31ce944`):** all bindings and the cron are
   there; smoke test passed; link check found no problems; `/herstel` is 200 and `noindex`; `restore-email` refuses an
   invalid address with 400 `invalid`; `check-access` returns `paymentId`. In a new browser with the owner cookie and
@@ -1058,9 +1071,10 @@ gekozen", reviews or counts without real data.
   (checked read-only in Dodo, 5 Dec 2026).
 - **Fix:** `server/utils/webhookAmount.ts` writes euros (see the Analytics
   section in `CLAUDE.md`), with unit tests in `tests/unit/webhookAmount.test.ts`.
-- **Left as it is:** the old event stays 46.58 in Analytics Engine (it keeps
-  rows 3 months and the dataset is never changed by hand), so revenue for
-  5 Dec 2026 and the season total in the hourly update are €42,59 too high.
+- **The old event** stays 46.58 in Analytics Engine (rows cannot be changed).
+  The queries that sum revenue correct it to €3,99 (`WEBHOOK_VALUE_FIXES` in
+  `server/utils/webhookAmount.ts`, owner's request). Checked: season total
+  €94,76 = the 24 succeeded payments in Dodo (€90,77 in euros + €3,99).
 
 ### Rewrite model and thinking level (15 November 2026)
 

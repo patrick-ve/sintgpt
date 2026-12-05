@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { needsPaymentForRefund, paymentEurCents, refundEurCents } from '../../server/utils/webhookAmount';
+import { needsPaymentForRefund, paymentEurCents, refundEurCents, WEBHOOK_VALUE_FIXES, WEBHOOK_VALUE_SQL } from '../../server/utils/webhookAmount';
 import { TIER_SALES, TIERS } from '../../utils/pricingTiers';
 
 const saleDiscount = TIER_SALES.gezin!.discountId;
@@ -56,5 +56,17 @@ describe('refundEurCents', () => {
     expect(needsPaymentForRefund('dispute.opened', { currency: 'USD', amount: '500' })).toBe(true);
     expect(needsPaymentForRefund('refund.succeeded', { currency: 'EUR', amount: 399 })).toBe(false);
     expect(needsPaymentForRefund('payment.succeeded', { currency: 'SEK', amount: 4658 })).toBe(false);
+  });
+});
+
+describe('WEBHOOK_VALUE_SQL', () => {
+  it('replaces each wrong old amount and keeps double5 for the rest', () => {
+    for (const fix of WEBHOOK_VALUE_FIXES) {
+      expect(WEBHOOK_VALUE_SQL).toContain(`toDateTime('${fix.at}:00')`);
+      expect(WEBHOOK_VALUE_SQL).toContain(`, ${fix.euros}, `);
+    }
+    expect(WEBHOOK_VALUE_SQL.endsWith('double5' + ')'.repeat(WEBHOOK_VALUE_FIXES.length))).toBe(true);
+    // Analytics Engine SQL has no abs().
+    expect(WEBHOOK_VALUE_SQL).not.toMatch(/abs\(/i);
   });
 });

@@ -8,7 +8,7 @@ export default {
   hero: {
     question: "Can't get ChatGPT to rhyme?",
     answer: 'SintGPT writes your Sinterklaas poem in about a minute.',
-    subtitle: 'A personal poem that really rhymes, in about a minute.',
+    subtitle: 'A personal poem that really rhymes. Your first poem is free.',
     cta: 'Start rhyming',
     moreInfo: 'How does it work?',
     photoAlt: 'Sinterklaas winks and taps his temple',
@@ -74,8 +74,8 @@ export default {
     funFacts: {
       label: 'Fun facts about the recipient',
       placeholder:
-        "Tell as much detail as possible about hobbies, work, sports, interests or other anecdotes.\n\nFor example: Sinterklaas is a true horse lover and spends hours with his faithful white horse Amerigo. He loves gingerbread cookies and speculaas, but dislikes licorice. In his spare time, he enjoys reading letters from children and often forgets where he left his bishop's hat...",
-      help: 'The more you tell, the more personal the poem.',
+        'For example: loves horses, mad about gingerbread, always forgets where his hat is',
+      help: 'Tell about hobbies, work, sports or a funny moment. The more you tell, the more personal the poem.',
     },
     writtenBy: {
       label: 'Written by',
@@ -200,7 +200,6 @@ export default {
       text: 'Above you see how it starts. Choose how to keep writing, and you read the whole poem right away.',
       button: 'Read the whole poem',
       price: 'From {fromPrice}, one payment.',
-      rewrite: 'Not quite right yet? With Family you rewrite the poem as often as you like.',
       keep: 'We keep your poem for 2 hours.',
       hidden: 'You see the other {count} lines after paying.',
       opening: 'Opening your poem…',
@@ -473,7 +472,7 @@ export default {
     errorTitle: 'That did not work',
     dismiss: 'Close message',
     restore: {
-      title: 'Already paid? Continue with your email address',
+      title: 'Already paid? Get your purchase back',
     },
     successTitle: 'Done! You can keep writing',
     giftTitle: 'You received Whole family as a gift',
@@ -697,9 +696,9 @@ export default {
     title: 'Sinterklaas talks about sintgpt.com',
   },
   restore: {
-    seoTitle: 'Already paid? Get your access back | SintGPT',
+    seoTitle: 'Already paid? Get your purchase back | SintGPT',
     description: 'Paid, but SintGPT asks you to pay again? This is how you get your purchase back in another browser or on another device.',
-    title: 'Already paid? Get your access back',
+    title: 'Already paid? Get your purchase back',
     intro: 'Your purchase is not lost. The site remembers it per browser. In another browser, on another device, in a private window or after you cleared cookies, the site asks you to pay again. With the email address you paid with, you keep writing right away.',
     headerButton: 'Already paid?',
     dialogTitle: 'Already paid? Get your purchase back',
@@ -726,9 +725,9 @@ export default {
     stuckText: 'Send us a message with the email address you paid with. We will look up your payment.',
     stuckShort: 'Still stuck?',
     stuckLink: 'Send us a message',
-    successTitle: 'Done! Your access is back',
+    successTitle: 'Done! Your purchase is back',
     successText: 'You can keep writing in this browser.',
-    alreadyTitle: 'This browser already has access',
+    alreadyTitle: 'Your purchase is already in this browser',
     alreadyText: 'You do not have to do anything. You can keep writing right away.',
     write: 'Write a poem',
     device: {
@@ -754,7 +753,7 @@ export default {
       {
         question: 'I paid, but I cannot write more poems',
         answer: 'Are you in another browser or on another device? Then the site does not know yet that you paid. Click "Already paid?" at the top and enter the email address you paid with. Your payment ID (pay_…, in the email from Dodo Payments) works too.',
-        link: { to: '/herstel', label: 'Get your access back' },
+        link: { to: '/herstel', label: 'Get your purchase back' },
       },
       {
         question: 'Where are my poems?',
