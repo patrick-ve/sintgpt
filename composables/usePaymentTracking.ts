@@ -8,6 +8,8 @@ interface AccessResponse {
   tier: TierId | null;
   expiresAt: number | null;
   poemsLeft: number | null;
+  /** The Dodo payment behind the cookie; null for a gift or without access. */
+  paymentId?: string | null;
 }
 
 interface PaymentState extends FreePoemState {
@@ -28,6 +30,8 @@ const tier = ref<TierId | null>(null);
 const expiresAt = ref<number | null>(null);
 // Poems left for a tier with a fixed number (Drie); null for the others.
 const poemsLeft = ref<number | null>(null);
+// The payment behind this browser's access, for the link to another device.
+const paymentId = ref<string | null>(null);
 // The tiers the server can sell now.
 // Until the server says otherwise: the three cards. The single poem shows only once the server lists it.
 const tiersOnSale = ref<TierId[]>([...CARD_TIER_IDS]);
@@ -102,6 +106,7 @@ export const usePaymentTracking = () => {
       tier.value = response.hasAccess ? response.tier : null;
       expiresAt.value = response.expiresAt;
       poemsLeft.value = response.poemsLeft;
+      paymentId.value = response.hasAccess ? response.paymentId ?? null : null;
       accessKnown.value = true;
     } catch (error) {
       console.error('Error checking access:', error);
@@ -114,6 +119,16 @@ export const usePaymentTracking = () => {
     loadFromStorage();
     checkServerAccess();
     isInitialized.value = true;
+    // Back in this tab after a restore in another one (the "Zo vind je je
+    // betalings-ID" link opens /herstel in a new tab): ask again, so this tab
+    // sees the new cookie without a reload. At most every 5 seconds.
+    let lastVisibleCheck = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || tier.value !== null) return;
+      if (Date.now() - lastVisibleCheck < 5000) return;
+      lastVisibleCheck = Date.now();
+      checkServerAccess();
+    });
   }
 
   // Computed properties for reactivity
@@ -206,7 +221,7 @@ export const usePaymentTracking = () => {
   // `source` tells analytics whether a buyer came back from Dodo or typed
   // their payment ID to restore access.
   const claimPayment = async (
-    paymentId: string,
+    id: string,
     source: 'return' | 'restore' = 'return',
   ): Promise<ClaimStatus> => {
     for (let attempt = 0; attempt < CLAIM_ATTEMPTS; attempt++) {
@@ -216,7 +231,7 @@ export const usePaymentTracking = () => {
       try {
         const claim = await $fetch<{ status: ClaimStatus; tier?: TierId; expiresAt?: number }>(
           '/api/payment/claim-access',
-          { method: 'POST', body: { paymentId, source } },
+          { method: 'POST', body: { paymentId: id, source } },
         );
         const { status } = claim;
         if (status === 'granted') {
@@ -226,6 +241,7 @@ export const usePaymentTracking = () => {
           accessKnown.value = true;
           expiresAt.value = claim.expiresAt ?? null;
           poemsLeft.value = TIERS[tier.value].poems;
+          paymentId.value = id;
           // A Drie payment may have poems written already; the server knows.
           if (poemsLeft.value !== null) checkServerAccess();
           // Clear trial poem when user upgrades
@@ -239,6 +255,34 @@ export const usePaymentTracking = () => {
       }
     }
     return 'pending';
+  };
+
+  // Access back by the e-mail address of the purchase: the server looks it up
+  // in Dodo (server/utils/emailRestore.ts). `none`: no purchase with that
+  // address; `limit`: too many lookups from this connection today.
+  const claimByEmail = async (email: string): Promise<'granted' | 'none' | 'expired' | 'limit' | 'failed'> => {
+    try {
+      const claim = await $fetch<{ status: 'granted' | 'none' | 'expired'; tier?: TierId; expiresAt?: number; paymentId?: string }>(
+        '/api/payment/restore-email',
+        { method: 'POST', body: { email } },
+      );
+      if (claim.status !== 'granted' || !claim.tier) return claim.status === 'expired' ? 'expired' : 'none';
+      accessChanges += 1;
+      tier.value = claim.tier;
+      accessKnown.value = true;
+      expiresAt.value = claim.expiresAt ?? null;
+      poemsLeft.value = TIERS[claim.tier].poems;
+      paymentId.value = claim.paymentId ?? null;
+      if (poemsLeft.value !== null) checkServerAccess();
+      storedTrialPoem.value = null;
+      storedTrialPoemName.value = null;
+      saveToStorage();
+      return 'granted';
+    } catch (error: any) {
+      if (error?.statusCode === 429 || error?.response?.status === 429) return 'limit';
+      console.error('Error restoring by e-mail:', error?.statusCode);
+      return 'failed';
+    }
   };
 
   // A gift link (?cadeau=<code>). The server checks the code and sets the
@@ -257,6 +301,7 @@ export const usePaymentTracking = () => {
       accessKnown.value = true;
       expiresAt.value = claim.expiresAt ?? null;
       poemsLeft.value = TIERS[claim.tier].poems;
+      paymentId.value = null;
       storedTrialPoem.value = null;
       storedTrialPoemName.value = null;
       saveToStorage();
@@ -281,6 +326,7 @@ export const usePaymentTracking = () => {
     accessChanges += 1;
     tier.value = null;
     poemsLeft.value = null;
+    paymentId.value = null;
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (error) {
@@ -295,6 +341,7 @@ export const usePaymentTracking = () => {
     currentTier,
     expiresAt: readonly(expiresAt),
     poemsLeft: readonly(poemsLeft),
+    paymentId: readonly(paymentId),
     creditsUsed,
     hasFeature,
     tiersOnSale: readonly(tiersOnSale),
@@ -309,6 +356,7 @@ export const usePaymentTracking = () => {
     incrementPoemCount,
     markFreePoemsUsed,
     claimPayment,
+    claimByEmail,
     claimGift,
     resetPaymentState,
     maxFreePoems: MAX_FREE_POEMS,

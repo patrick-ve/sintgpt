@@ -4,8 +4,7 @@ import { createDodoClient } from '../../utils/dodo';
 import { decidePaymentAccess } from '../../utils/paymentAccess';
 import { setAccessCookie } from '../../utils/paymentCookie';
 import { tierProducts } from '../../utils/paymentsStatus';
-
-const PAYMENT_ID = /^pay_[A-Za-z0-9]+$/;
+import { PAYMENT_ID_PATTERN as PAYMENT_ID } from '../../../utils/accessRestore';
 
 // The return URL only tells us which payment to look at. Dodo is the source
 // of truth: access is granted only if its API says this payment succeeded

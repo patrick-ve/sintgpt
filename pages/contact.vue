@@ -212,6 +212,14 @@ function writeAnother() {
           <details v-for="(item, index) in t('contact.quick')" :key="index" class="quick">
             <summary>{{ item.question }}</summary>
             <p class="mt-2 font-text text-lg leading-relaxed text-pretty">{{ item.answer }}</p>
+            <NuxtLink
+              v-if="item.link"
+              :to="item.link.to"
+              class="inline-link mt-2 inline-flex min-h-11 items-center"
+              @click="track('Restore help', { detail: 'contact' })"
+            >
+              {{ item.link.label }} →
+            </NuxtLink>
           </details>
         </div>
       </section>

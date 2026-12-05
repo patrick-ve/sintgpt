@@ -38,6 +38,7 @@ const {
   tier: ownedTier,
   expiresAt: accessExpiresAt,
   poemsLeft,
+  paymentId: accessPaymentId,
   creditsUsed,
   hasFeature,
   canFreeRewrite,
@@ -566,6 +567,16 @@ function closeSurveyOffer(how: 'opened' | 'dismissed') {
 // tier it selects.
 const paymentTrigger = ref<PaymentTrigger>('submit');
 const paymentTier = ref<TierId | undefined>();
+// "Al betaald?": the restore window (components/RestoreAccessDialog.vue), from
+// the header, the preview and the limit message.
+const restoreOpen = ref(false);
+const restoreWhere = ref<'header' | 'preview' | 'limit'>('header');
+const openRestore = (where: 'header' | 'preview' | 'limit') => {
+  restoreWhere.value = where;
+  restoreOpen.value = true;
+  track('Restore help', { detail: where });
+};
+
 const openPaymentModal = (trigger: PaymentTrigger, tier?: TierId) => {
   paymentTrigger.value = trigger;
   paymentTier.value = tier;
@@ -1601,6 +1612,15 @@ useHead({
         <!-- Mobile: icon-only history button and short language names -->
         <div class="flex md:hidden items-center gap-2 flex-shrink-0">
           <button
+            v-if="mounted && !isPaid"
+            type="button"
+            class="history-trigger size-11 justify-center"
+            :aria-label="t('restore.headerButton')"
+            @click="openRestore('header')"
+          >
+            <UIcon name="i-heroicons-key" class="size-5" />
+          </button>
+          <button
             type="button"
             class="history-trigger size-11 justify-center"
             :aria-label="t('history.open')"
@@ -1624,6 +1644,15 @@ useHead({
 
         <!-- Desktop -->
         <div class="hidden md:flex items-center gap-2">
+          <button
+            v-if="mounted && !isPaid"
+            type="button"
+            class="history-trigger h-11 px-4"
+            @click="openRestore('header')"
+          >
+            <UIcon name="i-heroicons-key" class="size-5" />
+            <span>{{ t('restore.headerButton') }}</span>
+          </button>
           <button
             type="button"
             class="history-trigger h-11 px-4"
@@ -1686,6 +1715,7 @@ useHead({
             <p class="text-sm text-green-700 mt-1">
               {{ successMessage }}
             </p>
+            <AccessLink v-if="accessPaymentId" :payment-id="accessPaymentId" class="mt-3" />
             <button
               v-if="restoredDraft && formData.name.trim() && !previewUnlocked && !previewState"
               type="button"
@@ -2189,6 +2219,7 @@ useHead({
                 {{ t('form.submit.time') }}
               </p>
             </div>
+            <AccessLink v-if="mounted && isPaid && accessPaymentId && paymentStatus !== 'success'" :payment-id="accessPaymentId" class="mt-4" />
           </form>
 
           <!-- The poem, as a letter -->
@@ -2236,6 +2267,9 @@ useHead({
                     @click="openPaymentModal(rateLimitReason === 'credits' ? 'credits' : rateLimitReason === 'rewrite' ? 'rewrite' : 'limit')"
                   >
                     {{ t('payment.unlimitedAccess') }}
+                  </button>
+                  <button v-if="rateLimitReason !== 'credits'" type="button" class="restore-offer mt-3" @click="openRestore('limit')">
+                    {{ t('restore.offer') }}
                   </button>
                 </template>
               </div>
@@ -2302,6 +2336,9 @@ useHead({
                     <p v-if="gezinSale" class="m-0 font-bold text-[#8b1538]">{{ t('payment.sale.previewLine', salePrices) }}<template v-if="gezinSaleLeft"> {{ t('payment.sale.leftLine', gezinSaleLeft) }}</template></p>
                     <p v-if="tiersOnSale.includes('gezin')" class="preview-rewrite m-0 text-[#5c0f26]">{{ t('poem.preview.rewrite') }}</p>
                     <p class="m-0 text-sm text-[#5c0f26]">{{ t('poem.preview.keep') }}</p>
+                    <button type="button" class="restore-offer" @click="openRestore('preview')">
+                      {{ t('restore.offer') }}
+                    </button>
                   </div>
                 </div>
 
@@ -2858,6 +2895,13 @@ useHead({
           >
             {{ t('footer.terms') }}
           </NuxtLink>
+          <NuxtLink
+            to="/herstel"
+            class="inline-flex items-center min-h-11 px-4 rounded-md border-2 border-[#d4a853] text-[#f4cd60] font-bold hover:bg-[#d4a853]/15"
+            @click="track('Restore help', { detail: 'footer' })"
+          >
+            {{ t('footer.restore') }}
+          </NuxtLink>
           <UButton
             to="/contact"
             size="lg"
@@ -2896,6 +2940,7 @@ useHead({
 
     <!-- Payment Modal -->
     <ClientOnly>
+      <RestoreAccessDialog v-model="restoreOpen" :where="restoreWhere" @restored="paymentStatus = 'success'" />
       <PaymentModal
         v-model="showPaymentModal"
         :trigger="paymentTrigger"
@@ -3336,6 +3381,21 @@ useHead({
   border: 1.5px dashed #d4a853;
   border-radius: 10px;
   text-align: center;
+}
+.restore-offer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: #8b1538;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.restore-offer:focus-visible {
+  outline: 3px solid #8b1538;
+  outline-offset: 2px;
 }
 .sale-offer {
   display: grid;

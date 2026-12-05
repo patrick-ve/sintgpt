@@ -898,9 +898,9 @@ describe('restoring access', () => {
       calls++;
       return route.abort();
     });
-    await page.fill('#restore-payment-id', 'hallo');
-    await page.locator('.restore-submit').click();
-    await page.locator('.restore-error').waitFor();
+    await page.fill('dialog[open] .restore .restore-form-input', 'hallo');
+    await page.locator('dialog[open] .restore .restore-form-submit').click();
+    await page.locator('dialog[open] .restore .restore-form-error').waitFor();
     expect(calls).toBe(0);
     await page.close();
   }, 30_000);
@@ -909,9 +909,9 @@ describe('restoring access', () => {
     const page = await openPaymentModal();
     await page.route('**/api/payment/claim-access', route =>
       route.fulfill({ json: { status: 'denied' } }));
-    await page.fill('#restore-payment-id', 'pay_unknown');
-    await page.locator('.restore-submit').click();
-    await page.locator('.restore-error').waitFor();
+    await page.fill('dialog[open] .restore .restore-form-input', 'pay_unknown');
+    await page.locator('dialog[open] .restore .restore-form-submit').click();
+    await page.locator('dialog[open] .restore .restore-form-error').waitFor();
     expect(await page.locator('dialog[open]').count()).toBe(1);
     await page.close();
   }, 30_000);
@@ -920,8 +920,8 @@ describe('restoring access', () => {
     const page = await openPaymentModal();
     await page.route('**/api/payment/claim-access', route =>
       route.fulfill({ json: { status: 'granted' } }));
-    await page.fill('#restore-payment-id', 'pay_valid');
-    await page.locator('.restore-submit').click();
+    await page.fill('dialog[open] .restore .restore-form-input', 'pay_valid123');
+    await page.locator('dialog[open] .restore .restore-form-submit').click();
     await page.getByText('Gelukt! Je kunt verder schrijven').waitFor();
     expect(await page.locator('dialog[open]').count()).toBe(0);
     await page.close();
@@ -2003,7 +2003,7 @@ describe('free rewrite and write first, then pay', () => {
     // The button has no price in it; the price is the line under it, then the
     // Sinterklaasprijs and what lowers the risk: Gezin rewrites the poem.
     const offer = page.locator('.preview-offer');
-    expect(await offer.getByRole('button').innerText()).toBe('Lees het hele gedicht');
+    expect(await offer.locator('button.btn-festive').innerText()).toBe('Lees het hele gedicht');
     expect(await offer.locator('.preview-price').innerText()).toBe('Vanaf €3,99, eenmalig.');
     expect(await offer.locator('.preview-rewrite').innerText()).toBe('Nog niet naar wens? Met Gezin herschrijf je het gedicht zo vaak je wilt.');
     await expect.poll(() => events).toContainEqual(expect.objectContaining({ name: 'Preview shown', detail: 'visible' }));
@@ -2926,4 +2926,223 @@ describe('A/B test copy gate', () => {
     expect(await page.locator('.copy-gate-note').count()).toBe(0);
     await page.close();
   }, 45_000);
+});
+
+describe('access restore', () => {
+  async function collect(page: TestPage) {
+    const events: Record<string, unknown>[] = [];
+    // Chromium shows a beacon's body only to a routed request.
+    await page.route('**/api/events', route => route.continue());
+    page.on('request', (request) => {
+      if (request.url().endsWith('/api/events')) events.push(JSON.parse(request.postData() ?? '{}'));
+    });
+    return events;
+  }
+  const grantedByEmail = { status: 'granted', tier: 'gezin', expiresAt: Date.now() + 86_400_000, paymentId: 'pay_0Nt1AbCdEfGh' };
+
+  it('restores access from the header button with the e-mail address, on the same page', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    const sent: unknown[] = [];
+    await page.route('**/api/payment/restore-email', (route) => {
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({ json: grantedByEmail });
+    });
+    const events = await collect(page);
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.locator('.site-header').getByRole('button', { name: 'Al betaald?' }).click();
+    const dialog = page.locator('dialog.restore-dialog[open]');
+    await dialog.getByRole('heading', { name: 'Al betaald? Haal je aankoop terug' }).waitFor();
+    // The field has the focus, and nothing usable sends nothing.
+    await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.className ?? '')).toContain('restore-form-input');
+    await dialog.locator('.restore-form-input').fill('anna');
+    await dialog.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await dialog.locator('.restore-form-error').getByText('Vul het e-mailadres in waarmee je betaalde', { exact: false }).waitFor();
+    expect(sent).toHaveLength(0);
+
+    await dialog.locator('.restore-form-input').fill(' Anna@Voorbeeld.nl ');
+    await dialog.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await page.getByText('Gelukt! Je kunt verder schrijven').waitFor();
+    expect(sent).toEqual([{ email: 'Anna@Voorbeeld.nl' }]);
+    expect(await page.locator('dialog.restore-dialog[open]').count()).toBe(0);
+    // The buyer has access now: no header button, and a link for another device.
+    expect(await page.locator('.site-header').getByRole('button', { name: 'Al betaald?' }).count()).toBe(0);
+    await page.getByText('Op een ander apparaat verder schrijven?').first().waitFor();
+    // The address never goes into an event.
+    await expect.poll(() => events.filter(event => event.name === 'Access restored').map(event => event.detail)).toEqual(['header:email']);
+    expect(JSON.stringify(events)).not.toContain('oorbeeld');
+    await page.close();
+  }, 30_000);
+
+  it('says when no purchase belongs to the address, and when there were too many tries', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    let answer: { status: number; json: unknown } = { status: 200, json: { status: 'none' } };
+    await page.route('**/api/payment/restore-email', route => route.fulfill(answer));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.locator('.site-header').getByRole('button', { name: 'Al betaald?' }).click();
+    const dialog = page.locator('dialog.restore-dialog[open]');
+    await dialog.locator('.restore-form-input').fill('niemand@voorbeeld.nl');
+    await dialog.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await dialog.getByText('We vonden geen aankoop bij dit e-mailadres.', { exact: false }).waitFor();
+    answer = { status: 429, json: { statusCode: 429, data: { reason: 'limit', retryAfterSeconds: 3600 } } };
+    await dialog.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await dialog.getByText('Je hebt het vandaag al vaak geprobeerd.', { exact: false }).waitFor();
+    expect(await dialog.getByRole('link', { name: 'Stuur ons een bericht' }).getAttribute('href')).toBe('/contact');
+    await page.close();
+  }, 30_000);
+
+  it('opens the restore window from the preview, and the poem opens after the restore', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('sinterklaas-payment', JSON.stringify({ poemCount: 1 }));
+    });
+    await page.route('**/api/poem/preview', route => route.fulfill({ json: {
+      id: 'abcdefghijklmnopqrstuv',
+      shown: ['Lieve Sanne,', '', 'Regel een van het gedicht,', 'Regel twee rijmt erop.'],
+      hidden: [30, 28],
+      expiresAt: Date.now() + 2 * 60 * 60 * 1000,
+    } }));
+    let unlocked = 0;
+    await page.route('**/api/poem/unlock', (route) => {
+      unlocked += 1;
+      return route.fulfill({ json: {
+        poem: 'Lieve Sanne,\n\nRegel een van het gedicht,\nRegel twee rijmt erop.\nRegel drie is nu te zien,\nen regel vier is ook nog fijn.',
+        share: null, style: 'funny', rhymeScheme: 'AABB', language: 'dutch', lines: 4,
+      } });
+    });
+    await page.route('**/api/payment/restore-email', route => route.fulfill({ json: grantedByEmail }));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.getByText('Regel twee rijmt erop.').waitFor({ timeout: 15_000 });
+    await page.locator('.preview-offer').getByRole('button', { name: 'Al betaald? Haal je aankoop terug' }).click();
+    const dialog = page.locator('dialog.restore-dialog[open]');
+    await dialog.locator('.restore-form-input').fill('anna@voorbeeld.nl');
+    await dialog.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await page.getByText('Regel drie is nu te zien,').waitFor({ timeout: 15_000 });
+    expect(unlocked).toBe(1);
+    await page.close();
+  }, 45_000);
+
+  it('opens the restore window from the limit message', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.route('**/api/poem/generate', route =>
+      route.fulfill({ status: 429, json: { statusCode: 429, data: { reason: 'limit', retryAfterSeconds: 3600 } } }));
+    await page.route('**/api/poem/preview', route => route.fulfill({ status: 503, json: {} }));
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    await page.getByRole('button', { name: 'Al betaald? Haal je aankoop terug' }).click({ timeout: 15_000 });
+    await page.locator('dialog.restore-dialog[open]').getByRole('heading', { name: 'Al betaald? Haal je aankoop terug' }).waitFor();
+    await page.close();
+  }, 45_000);
+
+  it('takes an e-mail address or a pasted receipt line in the payment window', async () => {
+    const page = await createPage();
+    await paymentsWork(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('sinterklaas-payment', JSON.stringify({ poemCount: 1 }));
+    });
+    const byId: unknown[] = [];
+    await page.route('**/api/payment/claim-access', (route) => {
+      byId.push(route.request().postDataJSON());
+      return route.fulfill({ json: { status: 'granted', tier: 'gezin' } });
+    });
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    await page.fill('#poem-name', 'Sanne');
+    await page.locator('#poem-form button[type=submit]').click();
+    const dialog = page.locator('dialog[open]');
+    await dialog.getByText('Al betaald? Ga verder met je e-mailadres').click();
+    await dialog.locator('.restore-form-input').fill('Betalings-ID: pay_0Nt1AbCdEfGh');
+    await dialog.locator('.restore-form-submit').click();
+    await page.getByText('Gelukt! Je kunt verder schrijven').waitFor();
+    expect(byId).toEqual([{ paymentId: 'pay_0Nt1AbCdEfGh', source: 'restore' }]);
+    await page.close();
+  }, 45_000);
+
+  it('restores access on /herstel, and from a link of another device without the ID in the address bar', async () => {
+    const page = await createPage();
+    await page.route('**/api/payment/restore-email', route => route.fulfill({ json: grantedByEmail }));
+    const byId: unknown[] = [];
+    await page.route('**/api/payment/claim-access', (route) => {
+      byId.push(route.request().postDataJSON());
+      return route.fulfill({ json: { status: 'granted', tier: 'gezin' } });
+    });
+    const events = await collect(page);
+    await page.goto(url('/herstel'), { waitUntil: 'networkidle' });
+    expect(await page.locator('meta[name=robots]').getAttribute('content')).toContain('noindex');
+    // No link to Dodo's site: the buyer stays on SintGPT.
+    expect(await page.locator('a[href*="dodopayments.com"]').count()).toBe(0);
+    await page.getByText('Uw betaling aan SintGPT is geslaagd', { exact: false }).waitFor();
+    await page.locator('.restore-form-input').fill('anna@voorbeeld.nl');
+    await page.getByRole('button', { name: 'Haal mijn aankoop terug' }).click();
+    await page.getByText('Gelukt! Je toegang is terug').waitFor();
+    expect(await page.getByRole('link', { name: 'Schrijf een gedicht' }).getAttribute('href')).toBe('/#poem-form');
+    await page.getByText('Op een ander apparaat verder schrijven?').click();
+    expect(await page.locator('.access-link-url').inputValue()).toBe(`${new URL(url('/')).origin}/herstel#pay_0Nt1AbCdEfGh`);
+
+    const other = await createPage();
+    await other.route('**/api/payment/claim-access', (route) => {
+      byId.push(route.request().postDataJSON());
+      return route.fulfill({ json: { status: 'granted', tier: 'gezin' } });
+    });
+    await other.goto(url('/herstel#pay_0Nt1AbCdEfGh'), { waitUntil: 'networkidle' });
+    await other.getByText('Gelukt! Je toegang is terug').waitFor();
+    expect(byId).toEqual([{ paymentId: 'pay_0Nt1AbCdEfGh', source: 'restore' }]);
+    expect(new URL(other.url()).hash).toBe('');
+    await expect.poll(() => events.filter(event => event.name === 'Access restored').map(event => event.detail)).toEqual(['page:email']);
+    await other.close();
+    await page.close();
+  }, 45_000);
+
+  it('gives a buyer with access a link for another device, and /herstel says the browser has access', async () => {
+    const page = await createPage();
+    await page.context().addCookies([{ name: 'sintgpt-access', value: await buyerToken('pay_device123'), url: url('/') }]);
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    expect(await page.locator('.site-header').getByRole('button', { name: 'Al betaald?' }).count()).toBe(0);
+    const box = page.locator('#poem-form .access-link');
+    await box.getByText('Op een ander apparaat verder schrijven?').click();
+    const link = `${new URL(url('/')).origin}/herstel#pay_device123`;
+    expect(await box.locator('.access-link-url').inputValue()).toBe(link);
+    await box.getByRole('button', { name: 'Kopieer je link' }).click();
+    await box.getByRole('button', { name: 'Gekopieerd!' }).waitFor();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(link);
+    expect(await box.getByRole('link', { name: 'Mail de link naar jezelf' }).getAttribute('href')).toContain(encodeURIComponent(link));
+
+    await page.goto(url('/herstel'), { waitUntil: 'networkidle' });
+    await page.getByText('Deze browser heeft al toegang').waitFor();
+    expect(await page.locator('.restore-form-input').count()).toBe(0);
+    await page.close();
+  }, 30_000);
+
+  it('returns the payment ID only to the browser that holds the cookie', async () => {
+    const anonymous = await fetch('/api/payment/check-access').then(res => res.json());
+    expect(anonymous).toMatchObject({ hasAccess: false, paymentId: null });
+    const buyer = await fetch('/api/payment/check-access', {
+      headers: { cookie: `sintgpt-access=${await buyerToken('pay_cookie123')}` },
+    }).then(res => res.json());
+    expect(buyer).toMatchObject({ hasAccess: true, paymentId: 'pay_cookie123' });
+  });
+
+  it('refuses a lookup without a valid address, and without Dodo it says so', async () => {
+    const bad = await fetch('/api/payment/restore-email', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'geen-adres' }),
+    });
+    // The test server has no live Dodo key: 503 before it reads the address, else 400.
+    expect([400, 503]).toContain(bad.status);
+  });
+
+  it('links to /herstel from the contact page and the footers', async () => {
+    const page = await createPage('/contact');
+    await page.getByText('Ik heb betaald, maar ik kan niet verder schrijven').click();
+    expect(await page.getByRole('link', { name: 'Haal je toegang terug →' }).getAttribute('href')).toBe('/herstel');
+    expect(await page.locator('footer').getByRole('link', { name: 'Al betaald?' }).getAttribute('href')).toBe('/herstel');
+    await page.goto(url('/'), { waitUntil: 'networkidle' });
+    expect(await page.locator('footer').getByRole('link', { name: 'Al betaald?' }).getAttribute('href')).toBe('/herstel');
+    await page.close();
+  }, 30_000);
 });

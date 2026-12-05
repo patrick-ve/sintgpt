@@ -64,8 +64,15 @@ export const CLIENT_EVENTS = [
   'Switch language',
   'Payment succeeded',
   'Payment returned',
+  // Access back with a payment ID: detail modal (payment window), page (the
+  // form on /herstel) or link (a /herstel#pay_… link from another device).
   'Access restored',
   'Restore failed',
+  // A way to /herstel or to Dodo's customer portal (detail: modal, limit,
+  // preview, footer, contact, portal), and the buyer's link for another
+  // device (Restore link: open, copy, copy failed, mail).
+  'Restore help',
+  'Restore link',
   'Show payment modal',
   'Close payment modal',
   'Continue after payment',

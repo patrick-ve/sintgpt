@@ -36,7 +36,6 @@ const error = ref<string | null>(null);
 // `edit` asks the page to open the poem editor.
 const emit = defineEmits<{ restored: []; checkout: []; edit: [] }>();
 const {
-  claimPayment,
   paymentsUnavailable,
   refreshPaymentsStatus,
   tier: ownedTier,
@@ -125,33 +124,12 @@ const intro = computed(() => {
 });
 const { track } = useAnalytics();
 
-// Buyers on another browser, or with a cookie from before Nov 2026, can get
-// access back with their payment ID. The server verifies it with Dodo.
-const restoreId = ref('');
-const restoreError = ref<string | null>(null);
-const isRestoring = ref(false);
-
-const handleRestore = async () => {
-  const paymentId = restoreId.value.trim();
-  if (!/^pay_[A-Za-z0-9]+$/.test(paymentId)) {
-    restoreError.value = t('payment.restore.invalid');
-    track('Restore failed', { detail: 'invalid' });
-    return;
-  }
-
-  restoreError.value = null;
-  isRestoring.value = true;
-  const status = await claimPayment(paymentId, 'restore');
-  isRestoring.value = false;
-
-  if (status === 'granted') {
-    track('Access restored');
-    isOpen.value = false;
-    emit('restored');
-  } else {
-    restoreError.value = t(`payment.restore.${status === 'pending' ? 'pending' : 'failed'}`);
-    track('Restore failed', { detail: status });
-  }
+// Buyers on another browser, or with a cookie from before Nov 2026, get the
+// access back with the e-mail address of the purchase or the payment ID
+// (components/RestoreAccessForm.vue). The server checks it with Dodo.
+const restored = () => {
+  isOpen.value = false;
+  emit('restored');
 };
 
 // Sync dialog element with isOpen state
@@ -434,29 +412,9 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
       <!-- Restore access for earlier buyers -->
       <details class="restore">
         <summary>{{ t('payment.restore.title') }}</summary>
-        <form novalidate class="restore-form" @submit.prevent="handleRestore">
-          <label for="restore-payment-id" class="restore-label">{{ t('payment.restore.label') }}</label>
-          <div class="restore-row">
-            <input
-              id="restore-payment-id"
-              v-model="restoreId"
-              type="text"
-              class="restore-input"
-              placeholder="pay_…"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              :aria-invalid="restoreError ? true : undefined"
-              aria-describedby="restore-message"
-            />
-            <button type="submit" class="restore-submit" :disabled="isRestoring">
-              {{ isRestoring ? t('payment.restore.checking') : t('payment.restore.submit') }}
-            </button>
-          </div>
-          <p id="restore-message" class="restore-message" :class="{ 'restore-error': restoreError }" aria-live="polite">
-            {{ restoreError || t('payment.restore.help') }}
-          </p>
-        </form>
+        <div class="restore-body">
+          <RestoreAccessForm where="modal" @granted="restored" />
+        </div>
       </details>
 
       <p v-if="!paymentsUnavailable" class="legal-note">
@@ -1277,69 +1235,9 @@ const closeModal = (how: 'button' | 'backdrop' | 'continue free' | 'edit') => {
   cursor: pointer;
 }
 
-.restore-label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #5c0f26;
+.restore-body {
+  padding: 0.25rem 0 0.75rem;
 }
-
-.restore-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.restore-input {
-  flex: 1 1 10rem;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding-inline: 0.75rem;
-  font-size: 1rem;
-  background: #fff;
-  border: 2px solid #a08850;
-  border-radius: 0.5rem;
-}
-
-.restore-input[aria-invalid='true'] {
-  border-color: #8b1538;
-}
-
-.restore-submit {
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-  font-weight: 700;
-  color: #8b1538;
-  background: transparent;
-  border: 2px solid #8b1538;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition-property: background-color;
-  transition-duration: 150ms;
-}
-
-.restore-submit:enabled:hover {
-  background: rgba(139, 21, 56, 0.1);
-}
-
-.restore-submit:disabled {
-  cursor: wait;
-  opacity: 0.7;
-}
-
-.restore-message {
-  margin-top: 0.375rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #5c0f26;
-}
-
-.restore-error {
-  font-weight: 700;
-  color: #8b1538;
-}
-
 .trust-footer {
   display: flex;
   flex-direction: column;

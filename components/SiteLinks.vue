@@ -12,6 +12,7 @@ const links = computed(() => [
   { to: '/privacy', label: t('footer.privacy') },
   { to: '/voorwaarden', label: t('footer.terms') },
   { to: '/contact', label: t('footer.contact') },
+  { to: '/herstel', label: t('footer.restore') },
 ].filter(link => link.to !== route.path));
 </script>
 
