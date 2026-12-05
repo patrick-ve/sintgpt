@@ -9,8 +9,9 @@ findings worth keeping. Newest information first within each section.
   `docs/pricing-tiers.md`.
 - Never put API keys, webhook secrets or gift codes in this file.
 
-Last updated: 4 December 2026. Live version: `d383df96-9a48-411c-92e0-f9e6c5539aa4` (commit `f8c8774`: conversion
-changes, #49). Before it, `69697a64` (commit `bbc55d3`: hourly Telegram
+Last updated: 5 December 2026. Live version: `2e601df0-c8b5-4f42-afde-f497e53e93c3` (commit `31ce944`: access restore
+by e-mail address, #50, and webhook revenue in euros). Before it, `d383df96` (commit `f8c8774`: conversion
+changes, #49). Before that, `69697a64` (commit `bbc55d3`: hourly Telegram
 update, #46). Before that, `4bc102e0` (commit `ccd8244`:
 Sinterklaasprijs by count, 100 places, #43). Before that, `8afb51e1` (commit `d1b8ec6`: A/B test
 copy gate, #48). Before that, `924e3545` (commit `78d6ebb`: Telegram 3-hourly update, silent outage alert, short
@@ -70,7 +71,7 @@ before 16.4 runs the page; 30 `Client error` "Module specifier does not start wi
 | [#47](#47-surprise-ideas-one-free-two-with-gezin) | High | Surprise ideas: one free, two with Gezin | Live 3 Dec (affd068d); measure the "Surprise ideas" funnel |
 | [#48](#48-ab-test-copy-gate-and-next-season-the-first-poem-as-a-preview) | High | A/B test copy gate; next season: the first poem as a preview | Copy gate live 4 Dec (8afb51e1); preview test is a plan for Nov 2027 |
 | [#49](#49-conversion-review-4-december-and-tests-for-november-2027) | High | Conversion review 4 Dec; tests for Nov 2027 | Live 4 Dec (d383df96); measure "Saw the preview" and `Sale offer` `write`; tests for 2027 are a plan |
-| [#50](#50-access-restore-for-buyers-al-betaald) | High | Access restore for buyers ("Al betaald?") | Built 4 Dec: restore by e-mail address (owner accepted the risk); test once live with the owner's own address |
+| [#50](#50-access-restore-for-buyers-al-betaald) | High | Access restore for buyers ("Al betaald?") | Live 5 Dec (2e601df0): restore by e-mail address (owner accepted the risk); test once live with the owner's own address |
 | [#46](#46-poem-outage-on-2-december) | High | Poem outage on 2 December | Notice live 2 Dec (3f0fefb1, until end of 3 Dec); credit alert live (30b53d77); fallback model open. Rewrite-with-wish 400 fixed (009d751a) |
 
 ## Open
@@ -1041,6 +1042,12 @@ gekozen", reviews or counts without real data.
   and contact messages about access.
 
 ## Findings
+
+- **Live 5 Dec 2026, about 09:00 Dutch time, as `2e601df0` (commit `31ce944`):** all bindings and the cron are
+  there; smoke test passed; link check found no problems; `/herstel` is 200 and `noindex`; `restore-email` refuses an
+  invalid address with 400 `invalid`; `check-access` returns `paymentId`. In a new browser with the owner cookie and
+  the restore route mocked, the header button opened the window and showed the "none" error. Not yet tested: a real
+  lookup against live Dodo.
 
 ### Webhook revenue in the buyer's currency (5 December 2026)
 
